@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "FedHetX: Federated Explanations Are a Meta-Analysis"
+message: >-
+  This repository accompanies a manuscript under preparation. Please do not
+  cite or redistribute pending submission and review.
+type: software
+authors:
+  - alias: adeliusa486
+abstract: >-
+  Federated learning produces one explanation per client, and those explanations
+  disagree. Existing federated-XAI pipelines aggregate them, implicitly treating
+  all disagreement as genuine heterogeneity. Client explanations in fact vary for
+  three reasons: true between-client heterogeneity, finite-sample noise in each
+  client's local data, and algorithmic noise internal to the explainer.
+  Separating these is a variance-decomposition problem, and federated learning is
+  structurally a meta-analysis: only per-site estimates are observable. We show
+  the split is unidentifiable from a single point explanation per client, and
+  that a lightweight local replication protocol (explainer reseeding plus data
+  bootstrapping) restores identifiability.
+keywords:
+  - federated learning
+  - explainable AI
+  - meta-analysis
+  - heterogeneity
+  - variance components
+license-url: "https://example.org/unreleased"
+repository-code: "https://github.com/adeliusa486/FEDHTEX"
