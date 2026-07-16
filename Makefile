@@ -37,6 +37,7 @@ real:
 figures:
 	cd $(C) && $(PY) make_figures.py
 	cd $(C) && $(PY) make_figures2.py
+	cd $(C) && $(PY) make_fig_mnist.py
 
 paper:
 	pdflatex -interaction=nonstopmode main.tex

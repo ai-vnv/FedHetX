@@ -93,9 +93,12 @@ identifiability (Prop 2), and gives an informal finite-replication bias rate
   MNIST flags. **Keep BH.**
 - **IG Assumption 1:** Var scales as 1/m — log-log slope **−0.94** (predicted −1),
   corr 0.999. Verified for a 2nd explainer family.
-- **ε–ξ independence:** mean |r| = 0.213 vs **0.225 expected under exact
-  independence** (p=0.56). **No evidence of violation.** Underpowered at B=14;
-  excludes the severe ρ≈0.6–0.9 regime only.
+- **ε–ξ independence (POWERED, 2026-07-16):** rerun at **B=60** with permutation
+  inference (`eps_xi_powered.json`): pooled mean |r| = **0.081**, *below* the
+  0.104 expected under exact independence (p=0.79); no feature significant
+  (min p_BH = 0.80). Supersedes the underpowered B=14 run. The paper's
+  Limitations paragraph still cites the B=14 numbers — update it during the
+  rewrite.
 
 ## KNOWN WEAKNESSES (do not paper over)
 
@@ -140,8 +143,21 @@ identifiability (Prop 2), and gives an informal finite-replication bias rate
 5. Find 1–2 real FL-XAI citations for the aggregation practice, or keep the
    honest "no published method does this" framing.
 
-**An AI may legitimately do (not yet done):**
-- Bayesian hierarchical comparator (kills "only self-built baselines").
-- Shift-magnitude power curve on Adult (scale ∈ {1.1…2.5}).
-- Properly powered ε–ξ test at B ≥ 50.
-- Full-covariance T pilot (multivariate I²).
+**AI-legitimate extras — ALL DONE 2026-07-16** (results in `results/`, honest
+summaries in `PAPER_EXPLAINED.md`):
+- Bayesian hierarchical comparator (`q1_bayes.json`): published method, WORSE
+  than REML on bias/RMSE, marginally better AUROC (0.884 vs 0.878, p=0.002).
+- Power curve (`power_curve_adult.json`): injected shift detected down to
+  1.1× scaling, 33/36 cases. "false_flags" field is a misnomer — see its note.
+- Powered ε–ξ test (`eps_xi_powered.json`): see above.
+- Full-covariance T pilot (`mv_T_pilot.json`): estimator validated at K=200;
+  fails at cross-silo K=20 → justifies the per-feature design. Adult injected
+  pair het-corr 0.95 as predicted (suggestive only, K=10).
+
+**Also done 2026-07-16:** figures restyled (fig_style.py; semantic colors,
+legends out of data, MNIST single colormap); missing fig_mnist generator
+written (make_fig_mnist.py); 6 escape-corruption bugs in main.tex fixed
+(TAB/CR bytes eating \texttt, \to, \times, \ref); proofs of Props 1–2 moved
+to the supplement (technical content now ends at page 7 under the FALLBACK
+preamble — will grow when the official kit replaces it); PAPER_EXPLAINED.md
+added (study guide for the author; not manuscript prose).

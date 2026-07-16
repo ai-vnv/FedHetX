@@ -111,6 +111,24 @@ Cyan box marks the injected-shift region.}
 \end{figure}
 
 
+\section{Deferred proofs from the main text}
+
+\paragraph{Proof of Proposition 1 (Non-identifiability from point explanations).}
+Write $\Sigma_k := T + V_k$ for the marginal covariance of $\phi_k$. Under Definition~1 of the main text with Gaussian level noise, the $\phi_k$ are independent with $\phi_k \sim \mathcal{N}(\mu, \Sigma_k)$, so the log-likelihood of the observed sample is
+\begin{equation*}
+\ell(\mu, T, \{V_k\}) = -\tfrac12\sum_{k=1}^{K}\!\Big[\log\det(2\pi\Sigma_k) + (\phi_k-\mu)^\top \Sigma_k^{-1}(\phi_k-\mu)\Big],
+\end{equation*}
+which depends on $(T,\{V_k\})$ \emph{only} through the collection $\{\Sigma_k\}_{k=1}^K$. Fix any admissible ground truth $(T,\{V_k\})$ with each $V_k\succeq0$, and let $\mathcal{I}=\{\,T'\succeq 0 : T'\preceq \Sigma_k \ \forall k\,\}$. For any $T'\in\mathcal I$ define $V_k' := \Sigma_k - T' \succeq 0$. Then $T'+V_k' = \Sigma_k$ for every $k$, so $(\mu,T',\{V_k'\})$ induces exactly the same $\{\Sigma_k\}$ and hence the identical likelihood for \emph{every} realisation of the data. Thus all members of $\mathcal I$ are observationally equivalent. The set $\mathcal I$ is non-degenerate: it contains the true $T$ (since $V_k\succeq0\Rightarrow T\preceq\Sigma_k$) and the origin $0$. In particular, taking the $(j,j)$ entry, $\tau^2_j = T_{jj}$ is only constrained to the interval $[\,0,\ \min_k (\Sigma_k)_{jj}\,]$, so the data cannot separate $\tau^2_j=0$ (all disagreement is noise) from the case $V_{k,jj}=0$ (all disagreement is signal). Finally, non-Gaussian higher cumulants cannot rescue identification in the regime of interest: each $\phi_k$ is an average of $n_k$ i.i.d.\ per-example attribution contributions, so by the Berry--Esseen bound its standardised third cumulant is $O(n_k^{-1/2})\to 0$; the information any higher moment carries about the $T$/$V_k$ split vanishes as $n_k\to\infty$ under Assumption~1 of the main text. \hfill$\square$
+
+\paragraph{Proof of Proposition 2 (Identifiability under replication).}
+Fix a feature $j$ and a client $k$; write $\omega_{k,j}:=\Omega_{k,jj}/m_k$ and $\sigma_{k,j}:=\Sigma_{k,jj}/n_k$.
+
+\emph{(i) Explainer noise.} The $R$ reseeded runs share the same data, hence the same $\bar\phi_{k,j}^{\infty}$, and differ only through independent seeds: $\phi_{k,j}^{(r)} = \bar\phi_{k,j}^{\infty} + \xi_{k,j}^{(r)}$ with $\xi^{(r)}_{k,j}$ i.i.d.\ mean-zero variance $\omega_{k,j}$. The sample variance $\hat\omega_{k,j}=\frac{1}{R-1}\sum_r(\phi_{k,j}^{(r)}-\bar\phi_{k,j})^2$ is therefore unbiased, $\mathbb E[\hat\omega_{k,j}]=\omega_{k,j}$ for any $R\ge2$, and consistent as $R\to\infty$.
+
+\emph{(ii) Total local noise.} Each bootstrap run draws a resample $D_k^{*b}$ and a fresh seed, so $\tilde\phi_{k,j}^{(b)} = \theta_{k,j} + \varepsilon_{k,j}^{(b)} + \xi_{k,j}^{(b)}$, where under bootstrap consistency for the attribution functional the resampling variance satisfies $\mathrm{Var}^*(\varepsilon_{k,j}^{(b)}) = \sigma_{k,j}\,(1+o_P(1))$ and $\xi^{(b)}$ is independent with variance $\omega_{k,j}$. Hence the bootstrap sample variance $\hat u_{k,j}$ estimates $\sigma_{k,j}+\omega_{k,j}$, and $\hat\sigma_{k,j}:=\hat u_{k,j}-\hat\omega_{k,j}$ identifies the finite-sample component. The variance of the reported summary $\bar\phi_{k,j}$ (a mean of $R$ reseeds on fixed data) is $v_{k,j}=\sigma_{k,j}+\omega_{k,j}/R$, consistently estimated by $\hat v_{k,j}=\hat\sigma_{k,j}+\hat\omega_{k,j}/R$.
+
+\emph{(iii) Heterogeneity.} Given $\hat v_{k,j}\xrightarrow{P}v_{k,j}$, the per-feature observations obey $\bar\phi_{k,j}\sim(\mu_j,\,\tau^2_j+v_{k,j})$ with $v_{k,j}$ now known up to $o_P(1)$. The DerSimonian--Laird and REML estimators are consistent for $\tau^2_j$ as $K\to\infty$ with known within-unit variances (Viechtbauer 2005); substituting $\hat v_{k,j}$ perturbs the moment/likelihood equations by $o_P(1)$ uniformly, preserving consistency provided $R,B\to\infty$. Thus $\tau^2_j$ is identifiable and consistently estimable, establishing (iii). \hfill$\square$
+
 \section{Derivation for Proposition 3 (informal)}
 Write $\hat v_{k,j}=v_{k,j}+\delta_{k,j}$ with $\psi_{k,j}:=\mathrm{Var}(\delta_{k,j})$.
 Since $\hat u_{k,j}$ and $\hat\omega_{k,j}$ are sample variances of $B$ and $R$

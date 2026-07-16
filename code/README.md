@@ -37,6 +37,11 @@ The two real datasets are fetched automatically from OpenML at run time
 | **Communication / runtime** (41 vs 20 floats; 52 ms/round) | `python deep_experiments.py` | `results/e8_cost.json` |
 | **FedAvg audit stability** (Jaccard 0.62 over 3 seeds) | see `fedavg_experiment.run(seed=s)` for s=0,1,2 | `results/fedavg_stability.json` |
 | **Reference verification** (CrossRef + arXiv + doi.org) | `python verify_refs.py` | `results/ref_verification.json` |
+| **Powered eps-xi independence test** (B=60, permutation p) | `python eps_xi_powered.py` | `results/eps_xi_powered.json` |
+| **Bayesian comparator on Q1** (published external baseline) | `python bayes_comparator.py` | `results/q1_bayes.json` |
+| **Shift-magnitude power curve** (Adult, scale 1.1–2.5) | `python power_curve_adult.py` | `results/power_curve_adult.json` |
+| **Full-covariance T pilot** (multivariate heterogeneity) | `python mv_T_pilot.py` | `results/mv_T_pilot.json` |
+| **MNIST panel figure** | `python make_fig_mnist.py` | `figs/fig_mnist.pdf` |
 
 Full suite:
 

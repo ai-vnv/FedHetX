@@ -1,0 +1,99 @@
+{
+  "synthetic": {
+    "config": {
+      "reps": 200,
+      "K": 20,
+      "d": 6,
+      "tau2": 0.05,
+      "rho": 0.8,
+      "m": 200,
+      "R": 5,
+      "B": 20
+    },
+    "true": {
+      "T00": 0.05,
+      "T01": 0.04000000000000001,
+      "corr01": 0.8,
+      "T22": 0.0
+    },
+    "recovered": {
+      "corr01_mean": 0.426889855420193,
+      "corr01_sd": 0.5452360800447938,
+      "T00_mean": 0.08421252595483171,
+      "T00_sd": 0.07415278553478669,
+      "T22_mean": 0.05677561096898558,
+      "T22_sd": 0.09112058999433292,
+      "trace_I2_mean": 0.2778401109640407
+    }
+  },
+  "adult": {
+    "config": {
+      "seed": 0,
+      "K": 10,
+      "shift_features": [
+        "hours-per-week",
+        "education-num"
+      ]
+    },
+    "injected_pair_het_corr": 0.9526519419978359,
+    "trace_I2": 0.8611748003006799,
+    "T_diag": {
+      "age": 0.00047649010765766836,
+      "education-num": 0.005193179141615197,
+      "hours-per-week": 0.00029058298077087836,
+      "capital-gain": 0.0004534655763416105,
+      "capital-loss": 5.598180592880362e-05,
+      "workclass": 6.85333380924803e-06,
+      "marital-status": 0.00045183175998889417,
+      "sex": 2.3052805889459444e-06
+    },
+    "het_corr_above_0p3": {
+      "age~education-num": 0.98,
+      "age~hours-per-week": 0.992,
+      "age~capital-gain": -0.685,
+      "age~sex": 0.83,
+      "education-num~hours-per-week": 0.953,
+      "education-num~capital-gain": -0.531,
+      "education-num~marital-status": 0.449,
+      "education-num~sex": 0.864,
+      "hours-per-week~capital-gain": -0.763,
+      "hours-per-week~sex": 0.791,
+      "capital-gain~capital-loss": 0.83,
+      "capital-gain~workclass": 0.446,
+      "capital-gain~marital-status": 0.519,
+      "capital-gain~sex": -0.366,
+      "capital-loss~workclass": 0.56,
+      "capital-loss~marital-status": 0.907,
+      "workclass~marital-status": 0.534,
+      "marital-status~sex": 0.488
+    }
+  },
+  "synthetic_easy_regime": {
+    "config": {
+      "reps": 60,
+      "K": 200,
+      "d": 6,
+      "tau2": 0.05,
+      "rho": 0.8,
+      "m": 200,
+      "R": 5,
+      "B": 20
+    },
+    "true": {
+      "T00": 0.05,
+      "T01": 0.04000000000000001,
+      "corr01": 0.8,
+      "T22": 0.0
+    },
+    "recovered": {
+      "corr01_mean": 0.8254577221798052,
+      "corr01_sd": 0.07868042833568968,
+      "T00_mean": 0.048044310727137066,
+      "T00_sd": 0.0068114392639216995,
+      "T22_mean": 0.002432194166853092,
+      "T22_sd": 0.0032843335520644458,
+      "trace_I2_mean": 0.39843912647158125
+    }
+  },
+  "conclusion": "Estimator validated: at K=200/low noise it recovers the planted T (corr 0.83 vs 0.8, null diag ~0). At the paper regime (K=20, 12x noise spread) recovery fails (corr 0.43+-0.55, null diag 0.057) -> full-covariance T needs far more clients than cross-silo provides; supports the per-feature (diagonal) design. Adult K=10: injected pair het-corr 0.95 as predicted, but 18/28 pairs >|0.3| -> treat as suggestive pilot only."
+}

@@ -167,7 +167,8 @@ def run(K_max=10, per_client=25, background=30, nsamples=100, R=3, B=6,
                     per_client=per_client, background=background,
                     nsamples=nsamples, R=R, B=B,
                     model="HistGradientBoosting", acc=float(model.score(X.values, y))),
-        features=feats, runtime_s=time.time() - t0)
+        features=feats, runtime_s=time.time() - t0,
+        Y=Y.tolist(), Vhat=Vhat.tolist())
     return out
 
 
