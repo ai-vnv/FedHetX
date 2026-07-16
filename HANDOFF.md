@@ -1,0 +1,147 @@
+# HANDOFF — FedHetX / AAAI paper
+
+**Read this first if you are a new AI session or a collaborator.**
+Location: `C:\Users\adeel\OneDrive\Desktop\AAAI`
+Last updated: 2026-07-16.
+
+---
+
+## ⚠️ READ BEFORE YOU DO ANYTHING
+
+**1. Do NOT write or rewrite the manuscript prose.** Every sentence in `main.tex`
+is already AI-generated. AAAI prohibits LLM-generated text. Writing more — or
+"humanising"/paraphrasing what is there — does not fix it; it makes the same
+violation harder to see and leaves the author unable to defend the paper. The
+only remedy is the author rewriting it from `REWRITE_WORKSHEET.md`. If asked to
+do this, decline and point at that worksheet.
+
+**2. Do NOT trust the propositions.** Propositions 1–2 were machine-written and
+have never been checked by a human. Treat them as unverified.
+
+**3. Do NOT create a public GitHub repo.** AAAI is double-blind; a named repo
+linked to the paper risks desk rejection. The repo is committed locally only, on
+purpose. Ship an anonymised zip instead. Also: `PROVENANCE.md` must be **stripped
+from the submission bundle** (it discusses authorship).
+
+**4. The numbers are real — verify rather than assume.** `code/README.md` maps
+every table and figure to the command that makes it. Seeds are fixed; re-running
+reproduces the values. If a number looks convenient, re-run it.
+
+---
+
+## What this paper is
+
+Federated learning yields one explanation per client; those explanations
+disagree. Current federated-XAI averages the disagreement away, assuming it is
+all genuine heterogeneity. It is not — it is (i) true heterogeneity, (ii)
+finite-sample noise, (iii) explainer noise. The paper formalises this as a
+random-effects meta-analysis, proves the split is **unidentifiable from one
+explanation per client** (Prop 1), shows a replication protocol restores
+identifiability (Prop 2), and gives an informal finite-replication bias rate
+(Prop 3). Protocol = FedHetX (Algorithm 1).
+
+---
+
+## STATUS
+
+| item | state |
+|---|---|
+| Code / experiments | ✅ real, seeded, reproducible (~5 min, CPU, no GPU) |
+| References (25) | ✅ all verified vs doi.org / CrossRef / arXiv; 0 fabricated |
+| Figures / tables / labels / refs | ✅ audited clean (`code/audit_tex.py`) |
+| **Manuscript prose** | ❌ **AI-written — SUBMISSION BLOCKER** |
+| **Propositions 1–2 verified** | ❌ **never checked by a human** |
+| **AAAI kit + 7-page limit** | ❌ ~1 page over; kit not installed |
+| Advisor meeting | ❌ never happened (was required at Phase 0) |
+| **Science rating** | **7.5/10** |
+| **Submittable** | **NO** |
+
+---
+
+## KEY RESULTS (all in `results/`)
+
+- **Q1 recovery:** naive bias +0.152±.003, AUROC 0.65; FedHetX-REML +0.007±.001,
+  AUROC 0.88; oracle +0.001, 0.92. *Paired* test: REML's **RMSE** edge is real
+  (t=−3.5); its **bias** edge is NOT (t=−0.4). Claim only RMSE.
+- **Q2 small-K:** DL truncates τ̂²→0 in **16.3%** of K=5 federations; Knapp–Hartung
+  lifts μ-coverage 85.8% → 91.3%.
+- **Prop 3 rate:** |bias|·min(R,B) ≈ 0.015, constant → confirms O(1/min(R,B)).
+- **Adult (KernelSHAP, K=10):** `capital-gain` has 2nd-highest naive dispersion
+  but I²=0.010 → correctly not flagged. *The flagship anecdote.*
+- **MNIST + real FedAvg + Integrated Gradients:** injected region I²=0.89,
+  p=7.9e-18, rank 1/49. Model acc 0.927.
+- **Genuine FedAvg (Adult):** acc 0.81; injected features recovered 5/5 seeds.
+- **credit-g (K=6):** underpowered, strongest injected feature p_adj=0.08.
+  Reported honestly, not hidden.
+- **Communication:** 2d+1 vs d floats (2.05×); server 52 ms/round.
+
+## RESULTS THAT DEFEND AGAINST REVIEWERS (already run — don't redo)
+
+- **Bootstrap validity (Hole 2):** tested at M=B=100 × 3 seeds. Ratio
+  **1.072±0.040** for null features, 0.985±0.058 for signal. **No failure.**
+  ⚠️ An early single-cell value of **0.71 in `hole2.json` was Monte-Carlo noise**
+  and did NOT replicate — **do not cite it as kink evidence.**
+- **Truncation:** fires 0–2% at ρ=0.1 but **42% at ρ=0.98** (v̂ inflated 2.3×,
+  τ̂² biased down). On Adult it fires for one feature (`sex`), flips no verdict.
+  **`capital-gain` has ρ≈0** → the anecdote is NOT a truncation artifact.
+- **Explainer budget:** at the paper's config, m=100→2000 (20×) changes **no
+  verdict** (Jaccard 1.0). Refutes "m=100 was chosen to inflate explainer noise."
+  ⚠️ A reduced K=8 sweep gave Jaccard 0.62 — that is the **small-K power effect**,
+  not budget sensitivity. Do not conflate.
+- **FDR under dependence:** BH realised FDR **0.038** at feature correlation 0.7
+  (equicorrelation is PRDS → BH valid). BY over-controls (0.011) and drops 7
+  MNIST flags. **Keep BH.**
+- **IG Assumption 1:** Var scales as 1/m — log-log slope **−0.94** (predicted −1),
+  corr 0.999. Verified for a 2nd explainer family.
+- **ε–ξ independence:** mean |r| = 0.213 vs **0.225 expected under exact
+  independence** (p=0.56). **No evidence of violation.** Underpowered at B=14;
+  excludes the severe ρ≈0.6–0.9 regime only.
+
+## KNOWN WEAKNESSES (do not paper over)
+
+- Props 1–2 are classical machinery transplanted; Prop 3 is **informal** (a rate,
+  constants open). Reviewers may call novelty limited.
+- **Correlated ε–ξ is the load-bearing assumption:** AUROC 0.88 → **0.64** at
+  ρ=0.9, i.e. down to the naive baseline. Our own explainer shows no evidence of
+  triggering it, but this is the paper's real vulnerability.
+- **I² and Q are scale-free** → flag negligible-magnitude features (9/25 on
+  MNIST). The magnitude gate (g=0.05) fixes it: 9→0, injected retained.
+- **Stability rule mitigates but does not cure:** Jaccard 0.62 → **0.83** over two
+  disjoint 5-seed groups. One boundary feature still flips. Not a cure.
+- Naive baseline is **our construct**, not a published method — a real search
+  found none. The paper says so; keep it saying so.
+- No formal privacy claim. Scope is **cross-silo only**.
+
+---
+
+## FILES
+
+| file | purpose |
+|---|---|
+| `main.tex` / `main.pdf` | the paper (9pp; needs to reach 7 technical) |
+| `supplementary.tex` / `.pdf` | supplement (4pp) |
+| `references.bib` | 25 entries, per-entry verification comments |
+| `PROVENANCE.md` | honest status — **strip from blind submission** |
+| `REWRITE_WORKSHEET.md` | the author's rewrite guide (facts, not prose) |
+| `IMPLEMENTATION_PLAN.md` | phased plan to submission |
+| `code/README.md` | artifact → command map |
+| `code/*.py` (20) | all experiments |
+| `results/*.json` (28) | every number in the paper |
+
+## WHAT'S LEFT
+
+**Author only (nothing an AI can do):**
+1. Rewrite the prose from `REWRITE_WORKSHEET.md`.
+2. Re-derive Propositions 1–2 by hand.
+3. Advisor meeting + AI-involvement disclosure.
+4. Install the official AAAI kit (aaai.org/authorkit26 — never a mirror), remove
+   the fallback's margin hack (it violates "do not modify" and **costs pages**),
+   cut ~1 page to reach 7 technical.
+5. Find 1–2 real FL-XAI citations for the aggregation practice, or keep the
+   honest "no published method does this" framing.
+
+**An AI may legitimately do (not yet done):**
+- Bayesian hierarchical comparator (kills "only self-built baselines").
+- Shift-magnitude power curve on Adult (scale ∈ {1.1…2.5}).
+- Properly powered ε–ξ test at B ≥ 50.
+- Full-covariance T pilot (multivariate I²).
