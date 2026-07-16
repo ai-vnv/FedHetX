@@ -29,7 +29,30 @@ def _weighted_mean(y, w):
     return np.sum(w * y) / np.sum(w)
 
 
+def _check(y, v):
+    """
+    Validate (y, v) before any estimator touches them.
+
+    Without this, a zero/negative variance silently produces inf weights and the
+    estimators return nan rather than failing. Callers clamp v in practice, but
+    the library should not depend on the caller being careful.
+    """
+    y = np.asarray(y, dtype=float)
+    v = np.asarray(v, dtype=float)
+    if y.ndim != 1 or v.ndim != 1 or y.shape != v.shape:
+        raise ValueError("y and v must be 1-D arrays of equal length; got "
+                         f"{y.shape} and {v.shape}")
+    if y.size < 2:
+        raise ValueError(f"need at least 2 units to estimate heterogeneity; got {y.size}")
+    if not np.all(np.isfinite(y)) or not np.all(np.isfinite(v)):
+        raise ValueError("y and v must be finite")
+    if np.any(v <= 0):
+        raise ValueError("within-unit variances v must be strictly positive")
+    return y, v
+
+
 def cochran_Q(y, v):
+    y, v = _check(y, v)
     w = 1.0 / v
     mu = _weighted_mean(y, w)
     Q = float(np.sum(w * (y - mu) ** 2))
@@ -40,6 +63,7 @@ def cochran_Q(y, v):
 
 def dl_tau2(y, v):
     """DerSimonian-Laird moment estimator of tau^2 (truncated at 0)."""
+    y, v = _check(y, v)
     w = 1.0 / v
     Q, df, _ = cochran_Q(y, v)
     C = np.sum(w) - np.sum(w ** 2) / np.sum(w)
@@ -48,6 +72,7 @@ def dl_tau2(y, v):
 
 def pm_tau2(y, v, tol=1e-8, max_iter=200):
     """Paule-Mandel: solve sum w_k(tau2)(y_k-mu)^2 = K-1."""
+    y, v = _check(y, v)
     k = y.size
     df = k - 1
 
@@ -86,6 +111,7 @@ def _reml_negll(t2, y, v):
 
 def reml_tau2(y, v):
     """REML estimator of tau^2 via bounded 1-D optimisation of the restricted LL."""
+    y, v = _check(y, v)
     hi = max(1e-6, 10.0 * np.var(y))
     res = optimize.minimize_scalar(_reml_negll, bounds=(0.0, hi),
                                    args=(y, v), method="bounded")

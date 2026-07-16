@@ -72,3 +72,20 @@ python make_figures.py && python make_figures2.py
 - Reported variability: Table 1 gives AUROC $\pm$ std over repetitions.
 - No GPU. No training beyond `fedavg_experiment.py` (40 rounds, logistic
   regression) and one HistGradientBoosting fit.
+
+## Tests
+
+```bash
+python test_estimators.py      # or: make test
+```
+
+Ten correctness tests pin each estimator to a value derived independently of the
+implementation: Cochran's Q and DerSimonian-Laird against closed-form algebra,
+Paule-Mandel against its own defining equation (generalised Q = df), plus
+monotonicity, truncation-at-zero, interval bracketing, and input validation.
+
+## One-command reproduction
+
+`make all` runs tests, all synthetic experiments, all real-data experiments,
+regenerates every figure, and compiles the paper (~15 min, CPU only).
+`make anon` builds the anonymised double-blind supplement.
