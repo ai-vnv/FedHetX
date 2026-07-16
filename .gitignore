@@ -1,0 +1,24 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.synctex.gz
+*.spl
+*.fdb_latexmk
+*.fls
+*.toc
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Packaged artifacts (rebuildable)
+*.zip
+
+# Scratch / editor
+.DS_Store
+Thumbs.db
+*.swp

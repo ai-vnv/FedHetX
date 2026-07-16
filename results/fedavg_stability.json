@@ -1,0 +1,51 @@
+[
+  {
+    "seed": 0,
+    "acc": 0.810068848684925,
+    "flagged": [
+      "age",
+      "capital-gain",
+      "education-num",
+      "hours-per-week",
+      "marital-status",
+      "sex",
+      "workclass"
+    ],
+    "inj_recovered": [
+      "education-num",
+      "hours-per-week"
+    ]
+  },
+  {
+    "seed": 1,
+    "acc": 0.810068848684925,
+    "flagged": [
+      "capital-gain",
+      "capital-loss",
+      "education-num",
+      "hours-per-week",
+      "marital-status",
+      "sex",
+      "workclass"
+    ],
+    "inj_recovered": [
+      "education-num",
+      "hours-per-week"
+    ]
+  },
+  {
+    "seed": 2,
+    "acc": 0.810068848684925,
+    "flagged": [
+      "education-num",
+      "hours-per-week",
+      "marital-status",
+      "sex",
+      "workclass"
+    ],
+    "inj_recovered": [
+      "education-num",
+      "hours-per-week"
+    ]
+  }
+]

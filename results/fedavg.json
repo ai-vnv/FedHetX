@@ -1,0 +1,90 @@
+{
+  "config": {
+    "model": "FedAvg-LogReg",
+    "rounds": 40,
+    "acc": 0.810068848684925,
+    "K": 10,
+    "shift_clients": [
+      "Adm-clerical",
+      "Exec-managerial",
+      "Other-service",
+      "Sales",
+      "Transport-moving"
+    ]
+  },
+  "features": [
+    {
+      "feature": "age",
+      "I2": 0.4288454751572736,
+      "naive": 0.012955870281549256,
+      "pQ": 0.014642258807856058,
+      "injected": false,
+      "p_adj": 0.01673401006612121,
+      "flag": true
+    },
+    {
+      "feature": "education-num",
+      "I2": 0.9674277431310406,
+      "naive": 0.08597587493571303,
+      "pQ": 3.477058672449386e-52,
+      "injected": true,
+      "p_adj": 1.3908234689797545e-51,
+      "flag": true
+    },
+    {
+      "feature": "hours-per-week",
+      "I2": 0.9396286236279354,
+      "naive": 0.04100648287206896,
+      "pQ": 1.970277458919967e-54,
+      "injected": true,
+      "p_adj": 1.5762219671359737e-53,
+      "flag": true
+    },
+    {
+      "feature": "capital-gain",
+      "I2": 0.40537693314586465,
+      "naive": 0.012619178092857737,
+      "pQ": 6.717625088176164e-05,
+      "injected": false,
+      "p_adj": 8.956833450901552e-05,
+      "flag": true
+    },
+    {
+      "feature": "capital-loss",
+      "I2": 0.20111766112946436,
+      "naive": 0.005263898184091695,
+      "pQ": 0.23799837630327808,
+      "injected": false,
+      "p_adj": 0.23799837630327808,
+      "flag": false
+    },
+    {
+      "feature": "workclass",
+      "I2": 0.785649413800763,
+      "naive": 0.0033060208705167986,
+      "pQ": 3.430062979652666e-16,
+      "injected": false,
+      "p_adj": 6.860125959305332e-16,
+      "flag": true
+    },
+    {
+      "feature": "marital-status",
+      "I2": 0.758556944170543,
+      "naive": 0.010100595881370673,
+      "pQ": 1.062751838598879e-07,
+      "injected": false,
+      "p_adj": 1.7004029417582063e-07,
+      "flag": true
+    },
+    {
+      "feature": "sex",
+      "I2": 0.9214814279203531,
+      "naive": 0.019385648349934018,
+      "pQ": 2.0236215222323178e-47,
+      "injected": false,
+      "p_adj": 5.39632405928618e-47,
+      "flag": true
+    }
+  ],
+  "runtime_s": 6.246021747589111
+}

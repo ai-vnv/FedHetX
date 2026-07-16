@@ -1,0 +1,12 @@
+{
+  "baseline_floats": 20,
+  "fedhetx_floats": 41,
+  "overhead_ratio": 2.05,
+  "server_ms_per_round": 51.92153453826904,
+  "config": {
+    "K": 20,
+    "d": 20,
+    "R": 5,
+    "B": 20
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "config": {
+    "dataset": "adult",
+    "client_key": "occupation",
+    "K": 10,
+    "clients": [
+      "Prof-specialty",
+      "Craft-repair",
+      "Exec-managerial",
+      "Adm-clerical",
+      "Sales",
+      "Other-service",
+      "Machine-op-inspct",
+      "Transport-moving",
+      "Handlers-cleaners",
+      "Farming-fishing"
+    ],
+    "shift_clients": [
+      "Adm-clerical",
+      "Farming-fishing",
+      "Machine-op-inspct",
+      "Other-service",
+      "Transport-moving"
+    ],
+    "shift_features": [
+      "hours-per-week",
+      "education-num"
+    ],
+    "shift_scale": 1.8,
+    "per_client": 25,
+    "background": 30,
+    "nsamples": 100,
+    "R": 3,
+    "B": 6,
+    "model": "HistGradientBoosting",
+    "acc": 0.8658210802945073
+  },
+  "features": [
+    {
+      "feature": "age",
+      "tau2": 0.000493434617475614,
+      "I2": 0.8802756986314209,
+      "I2lo": 0.7510469763925555,
+      "I2hi": 0.9616964878351039,
+      "pQ": 1.1423615511442422e-29,
+      "naive": 0.02279834382467343,
+      "injected": false,
+      "p_adj": 4.5694462045769686e-29,
+      "flag_fedhetx": true,
+      "naive_norm": 0.31013733392531395
+    },
+    {
+      "feature": "education-num",
+      "tau2": 0.005259746715715957,
+      "I2": 0.9607238496221983,
+      "I2lo": 0.9171191772385939,
+      "I2hi": 0.988084524559674,
+      "pQ": 6.492832251974312e-68,
+      "naive": 0.07351047852292313,
+      "injected": true,
+      "p_adj": 5.1942658015794496e-67,
+      "flag_fedhetx": true,
+      "naive_norm": 1.0
+    },
+    {
+      "feature": "hours-per-week",
+      "tau2": 0.000270452405436125,
+      "I2": 0.8835797322084035,
+      "I2lo": 0.7565696843893545,
+      "I2hi": 0.9633614504296402,
+      "pQ": 4.60096398316764e-24,
+      "naive": 0.01702069047959293,
+      "injected": true,
+      "p_adj": 1.226923728844704e-23,
+      "flag_fedhetx": true,
+      "naive_norm": 0.23154101050077217
+    },
+    {
+      "feature": "capital-gain",
+      "tau2": 6.468227625208738e-06,
+      "I2": 0.01020158930220634,
+      "I2lo": 0.0,
+      "I2hi": 0.7458383983809462,
+      "pQ": 0.3247066781053469,
+      "naive": 0.03130968473329428,
+      "injected": false,
+      "p_adj": 0.3247066781053469,
+      "flag_fedhetx": false,
+      "naive_norm": 0.42592138375933475
+    },
+    {
+      "feature": "capital-loss",
+      "tau2": 5.53408603054029e-06,
+      "I2": 0.08049259468687063,
+      "I2lo": 0.0,
+      "I2hi": 0.745012257870461,
+      "pQ": 0.30272221855329334,
+      "naive": 0.008696407854924796,
+      "injected": false,
+      "p_adj": 0.3247066781053469,
+      "flag_fedhetx": false,
+      "naive_norm": 0.1183016085552069
+    },
+    {
+      "feature": "workclass",
+      "tau2": 6.470839864397623e-06,
+      "I2": 0.6596263643071273,
+      "I2lo": 0.37931606172784277,
+      "I2hi": 0.8796975084947404,
+      "pQ": 3.379223727450418e-12,
+      "naive": 0.002823762536737867,
+      "injected": false,
+      "p_adj": 6.758447454900836e-12,
+      "flag_fedhetx": true,
+      "naive_norm": 0.03841306155907174
+    },
+    {
+      "feature": "marital-status",
+      "tau2": 0.00025887309272255995,
+      "I2": 0.714484497714574,
+      "I2lo": 0.43855378670725925,
+      "I2hi": 0.9339606464105593,
+      "pQ": 7.011935892207751e-05,
+      "naive": 0.022149548973323184,
+      "injected": false,
+      "p_adj": 9.349247856277001e-05,
+      "flag_fedhetx": true,
+      "naive_norm": 0.3013114513520162
+    },
+    {
+      "feature": "sex",
+      "tau2": 4.737416800860304e-06,
+      "I2": 0.7131829906087833,
+      "I2lo": 0.25459317857062624,
+      "I2hi": 0.8530624485970895,
+      "pQ": 2.5543407779802435e-06,
+      "naive": 0.0019490238783370923,
+      "injected": false,
+      "p_adj": 4.086945244768389e-06,
+      "flag_fedhetx": true,
+      "naive_norm": 0.026513551775197857
+    }
+  ],
+  "runtime_s": 22.989120960235596
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "key": "dersimonian1986meta",
+    "title": "Meta-analysis in Clinical Trials",
+    "cr": {
+      "title": "Meta-analysis in clinical trials",
+      "doi": "10.1016/0197-2456(86)90046-2",
+      "year": 1986,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1016/0197-2456(86)90046-2"
+  },
+  {
+    "key": "cochran1954combination",
+    "title": "The Combination of Estimates from Different Experiments",
+    "cr": {
+      "title": "The Combination of Estimates from Different Experiments",
+      "doi": "10.2307/3001666",
+      "year": 1954,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.2307/3001666"
+  },
+  {
+    "key": "higgins2002quantifying",
+    "title": "Quantifying Heterogeneity in a Meta-analysis",
+    "cr": {
+      "title": "getmstatistic: Quantifying Systematic Heterogeneity in Meta-Analysis",
+      "doi": "10.32614/cran.package.getmstatistic",
+      "year": 2017,
+      "score": 0.7522935779816514
+    },
+    "ax": {},
+    "verdict": "*** UNVERIFIED \u2014 open by hand ***"
+  },
+  {
+    "key": "paule1982consensus",
+    "title": "Consensus Values and Weighting Factors",
+    "cr": {
+      "title": "Consensus Values and Weighting Factors",
+      "doi": "10.6028/jres.087.022",
+      "year": 1982,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.6028/jres.087.022"
+  },
+  {
+    "key": "knapp2003improved",
+    "title": "Improved Tests for a Random Effects Meta-regression with a Single Covariate",
+    "cr": {
+      "title": "Improved tests for a random effects meta\u2010regression with a single covariate",
+      "doi": "10.1002/sim.1482",
+      "year": 2003,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1002/sim.1482"
+  },
+  {
+    "key": "viechtbauer2005bias",
+    "title": "Bias and Efficiency of Meta-analytic Variance Estimators in the Random-Effects Model",
+    "cr": {
+      "title": "Bias and Efficiency of Meta-Analytic Variance Estimators in the Random-Effects Model",
+      "doi": "10.3102/10769986030003261",
+      "year": 2005,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.3102/10769986030003261"
+  },
+  {
+    "key": "inthout2014hartung",
+    "title": "The {Hartung--Knapp--Sidik--Jonkman} Method for Random Effects Meta-analysis Is Straightforward and Considerably Outperforms the Standard {DerSimonian--Laird} Method",
+    "cr": {
+      "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+      "doi": "10.1186/1471-2288-14-25",
+      "year": 2014,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1186/1471-2288-14-25"
+  },
+  {
+    "key": "veroniki2016methods",
+    "title": "Methods to Estimate the Between-Study Variance and Its Uncertainty in Meta-analysis",
+    "cr": {
+      "title": "Methods to estimate the between\u2010study variance and its uncertainty in meta\u2010analysis",
+      "doi": "10.1002/jrsm.1164",
+      "year": 2016,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1002/jrsm.1164"
+  },
+  {
+    "key": "langan2019comparison",
+    "title": "A Comparison of Heterogeneity Variance Estimators in Simulated Random-Effects Meta-analyses",
+    "cr": {
+      "title": "A comparison of heterogeneity variance estimators in simulated random\u2010effects meta\u2010analyses",
+      "doi": "10.1002/jrsm.1316",
+      "year": 2019,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1002/jrsm.1316"
+  },
+  {
+    "key": "rucker2008undue",
+    "title": "Undue Reliance on {$I^2$} in Assessing Heterogeneity May Mislead",
+    "cr": {
+      "title": "Undue reliance on I\n2 in assessing heterogeneity may mislead",
+      "doi": "10.1186/1471-2288-8-79",
+      "year": 2008,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1186/1471-2288-8-79"
+  },
+  {
+    "key": "borenstein2009introduction",
+    "title": "Introduction to Meta-Analysis",
+    "cr": {
+      "title": "Cumulative Meta\u2010Analysis",
+      "doi": "10.1002/9781119558378.ch47",
+      "year": 2021,
+      "score": 0.6274509803921569
+    },
+    "ax": {},
+    "verdict": "*** UNVERIFIED \u2014 open by hand ***"
+  },
+  {
+    "key": "mcmahan2017communication",
+    "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "cr": {
+      "title": "Dominating Set Model Aggregation for communication-efficient decentralized deep learning",
+      "doi": "10.1016/j.neunet.2023.11.057",
+      "year": 2024,
+      "score": 0.49056603773584906
+    },
+    "ax": {
+      "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+      "id": "http://arxiv.org/abs/1602.05629v4",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv  [YEAR MISMATCH: bib=2017 upstream=2024]"
+  },
+  {
+    "key": "kairouz2021advances",
+    "title": "Advances and Open Problems in Federated Learning",
+    "cr": {
+      "title": "Advances and Open Problems in Federated Learning",
+      "doi": "10.1561/2200000083",
+      "year": 2021,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1561/2200000083"
+  },
+  {
+    "key": "li2020federated",
+    "title": "Federated Optimization in Heterogeneous Networks",
+    "cr": {
+      "title": "Factor-Assisted Federated Learning for Personalized Optimization with Heterogeneous Data_supp1-3712213.pdf",
+      "doi": "10.1109/tpami.2026.3712213/mm1",
+      "year": null,
+      "score": 0.5466666666666666
+    },
+    "ax": {
+      "title": "Federated Optimization in Heterogeneous Networks",
+      "id": "http://arxiv.org/abs/1812.06127v5",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv"
+  },
+  {
+    "key": "zhao2018federated",
+    "title": "Federated Learning with Non-{IID} Data",
+    "cr": {
+      "title": "Expediting Federated Learning on Non-IID Data by Maximizing Communication Channel Utilization_supp1-3565822.pdf",
+      "doi": "10.1109/ton.2025.3565822/mm1",
+      "year": null,
+      "score": 0.43661971830985913
+    },
+    "ax": {
+      "title": "Federated Learning with Non-IID Data",
+      "id": "http://arxiv.org/abs/1806.00582v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv"
+  },
+  {
+    "key": "caldas2018leaf",
+    "title": "{LEAF}: A Benchmark for Federated Settings",
+    "cr": {
+      "title": "Table 2: Statistics of data used for the two benchmark settings.",
+      "doi": "10.7717/peerj-cs.2123/table-2",
+      "year": null,
+      "score": 0.49504950495049505
+    },
+    "ax": {
+      "title": "LEAF: A Benchmark for Federated Settings",
+      "id": "http://arxiv.org/abs/1812.01097v3",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv"
+  },
+  {
+    "key": "lundberg2017unified",
+    "title": "A Unified Approach to Interpreting Model Predictions",
+    "cr": {
+      "title": "Interpreting Uncertainty in Model Predictions for Covid-19 Diagnosis",
+      "doi": "10.32920/22734407.v1",
+      "year": 2023,
+      "score": 0.5042016806722689
+    },
+    "ax": {
+      "title": "A Unified Approach to Interpreting Model Predictions",
+      "id": "http://arxiv.org/abs/1705.07874v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv  [YEAR MISMATCH: bib=2017 upstream=2023]"
+  },
+  {
+    "key": "ribeiro2016should",
+    "title": "``{Why} Should {I} Trust You?'': Explaining the Predictions of Any Classifier",
+    "cr": {
+      "title": "\u201cWhy Should I Trust You?\u201d: Explaining the Predictions of Any Classifier",
+      "doi": "10.18653/v1/n16-3020",
+      "year": 2016,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.18653/v1/n16-3020"
+  },
+  {
+    "key": "sundararajan2017axiomatic",
+    "title": "Axiomatic Attribution for Deep Networks",
+    "cr": {
+      "title": "Improving performance of deep learning models with axiomatic attribution priors and expected gradients",
+      "doi": "10.1038/s42256-021-00343-w",
+      "year": 2021,
+      "score": 0.45390070921985815
+    },
+    "ax": {
+      "title": "Axiomatic Attribution for Deep Networks",
+      "id": "http://arxiv.org/abs/1703.01365v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv  [YEAR MISMATCH: bib=2017 upstream=2021]"
+  },
+  {
+    "key": "sundararajan2020many",
+    "title": "The Many {Shapley} Values for Model Explanation",
+    "cr": {
+      "title": "Figure 2: Shapley values from our random forest model.",
+      "doi": "10.7717/peerj-cs.3398/fig-2",
+      "year": null,
+      "score": 0.5567010309278351
+    },
+    "ax": {
+      "title": "The many Shapley values for model explanation",
+      "id": "http://arxiv.org/abs/1908.08474v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv"
+  },
+  {
+    "key": "covert2021improving",
+    "title": "Improving {KernelSHAP}: Practical {Shapley} Value Estimation Using Linear Regression",
+    "cr": {
+      "title": "Missing Value Estimation in DNA Microarrays using Linear Regression and Fuzzy Approach",
+      "doi": "10.1515/9783110450101-024",
+      "year": 2016,
+      "score": 0.5454545454545454
+    },
+    "ax": {},
+    "verdict": "*** UNVERIFIED \u2014 open by hand ***"
+  },
+  {
+    "key": "slack2020fooling",
+    "title": "Fooling {LIME} and {SHAP}: Adversarial Attacks on Post Hoc Explanation Methods",
+    "cr": {
+      "title": "Interpretability Analysis And Ethical Evaluation Of Artificial Intelligence Models Using Post-Hoc Explanation Techniques: SHAP And LIME",
+      "doi": "10.70082/rwnfgq38",
+      "year": 2025,
+      "score": 0.4563106796116505
+    },
+    "ax": {
+      "title": "Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods",
+      "id": "http://arxiv.org/abs/1911.02508v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv  [YEAR MISMATCH: bib=2020 upstream=2025]"
+  },
+  {
+    "key": "krishna2022disagreement",
+    "title": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective",
+    "cr": {
+      "title": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective",
+      "doi": "10.21203/rs.3.rs-2963888/v1",
+      "year": 2023,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.21203/rs.3.rs-2963888/v1  [YEAR MISMATCH: bib=2022 upstream=2023]"
+  },
+  {
+    "key": "rodriguezbarroso2026trust",
+    "title": "From Privacy to Trust in the Agentic Era: A Taxonomy of Challenges in Trustworthy Federated Learning Through the Lens of Trust Report 2.0",
+    "cr": {
+      "title": "From privacy to trust in the agentic era: a taxonomy of challenges in trustworthy federated learning through the lens of trust report 2.0",
+      "doi": "10.1016/j.inffus.2026.104236",
+      "year": 2026,
+      "score": 1.0
+    },
+    "ax": null,
+    "verdict": "VERIFIED via CrossRef  doi:10.1016/j.inffus.2026.104236"
+  },
+  {
+    "key": "tursucular2026crossclient",
+    "title": "Federated Learning of Nonlinear Temporal Dynamics with Graph Attention-based Cross-Client Interpretability",
+    "cr": {
+      "title": "Enhancing Federated Learning-Based Social Recommendations with Graph Attention Networks",
+      "doi": "10.2139/ssrn.4978530",
+      "year": 2024,
+      "score": 0.5473684210526316
+    },
+    "ax": {
+      "title": "Federated Learning of Nonlinear Temporal Dynamics with Graph Attention-based Cross-Client Interpretability",
+      "id": "http://arxiv.org/abs/2602.13485v2",
+      "score": 1.0
+    },
+    "verdict": "VERIFIED via arXiv  [YEAR MISMATCH: bib=2026 upstream=2024]"
+  }
+]

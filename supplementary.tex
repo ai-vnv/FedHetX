@@ -1,0 +1,115 @@
+%% Supplementary Material for
+%% "Federated Explanations Are a Meta-Analysis"
+%% Compiles standalone; shares the figs/ directory with main.tex.
+\documentclass[letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{booktabs}
+\frenchspacing
+\title{Supplementary Material\\\emph{Federated Explanations Are a Meta-Analysis:\\Separating Signal from Noise in Client Disagreement}}
+\date{}
+\begin{document}
+\maketitle
+
+This supplement collects experiments and figures deferred from the main paper for
+space. All synthetic experiments are Monte-Carlo simulations from the paper's
+generative model (Definition~1 of the main text) with ground truth set by
+construction; code and seeds are released for exact reproduction.
+
+\section{Additional synthetic experiments}
+
+\paragraph{Consistency in $K$.}
+Sweeping the number of clients $K\in\{5,10,20,50,100\}$ at fixed per-feature
+noise, \textsc{FedHetX}'s detection AUROC rises monotonically from $0.70$
+($K{=}5$) to $0.98$ ($K{=}100$), tracking the oracle, while the naive measure
+stays biased---the finite-sample face of the $K\to\infty$ consistency.
+
+\paragraph{Calibration of $\hat\tau^2$.}
+Against true $\tau^2\in\{0,\dots,0.2\}$, \textsc{FedHetX} lies on the identity
+line ($\hat\tau^2=0.053$ at truth $0.05$; $0.200$ at $0.20$), whereas naive
+dispersion is biased upward at every level ($0.034$ at true $0$). The
+\emph{uncorrected} per-feature $Q$-test rejects at $17\%$ under $\tau^2{=}0$
+(nominal $5\%$) because the plug-in $\hat v_k$ are noisy at small $K$; this
+anti-conservatism motivates the Benjamini--Hochberg correction.
+
+\paragraph{Component recovery.}
+Varying the explainer-noise share $\rho=\omega^2/(\sigma^2+\omega^2)$, the
+reseeding estimator recovers the explainer-variance component almost exactly;
+the bootstrap-differenced sample component is accurate except when it is a small
+fraction of the total ($\rho\ge0.75$), where differencing two noisy variances
+induces a mild upward bias.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_ksweep.pdf}\\{\small(a) Consistency in $K$}\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_calibration.pdf}\\{\small(b) Calibration}\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_components.pdf}\\{\small(c) Component recovery}\end{minipage}
+\caption{Additional synthetic experiments.}
+\end{figure}
+
+\paragraph{Non-IID severity.}
+Sweeping client-size imbalance from balanced ($n_k$ all $2000$) to extreme
+($n_k\in[100,50000]$), the naive measure degrades toward chance (AUROC
+$0.75\to0.60$) while \textsc{FedHetX} improves ($0.83\to0.89$): its advantage is
+largest in the most non-IID federations.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{fig_noniid.pdf}
+\caption{Robustness to non-IID severity.}
+\end{figure}
+
+\paragraph{Finite-$(R,B)$ bias.}
+The bias of $\hat\tau^2_j$ from replication-estimated within-client variances
+decays as $1/\min(R,B)$ (the product $|\text{bias}|\cdot\min(R,B)\approx0.015$ is
+constant to Monte-Carlo error), confirming Proposition~3 of the main text.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{fig_rb.pdf}
+\caption{Finite-$(R,B)$ bias decay.}
+\end{figure}
+
+\section{Non-tabular benchmark: MNIST, FedAvg, Integrated Gradients}
+MNIST ($0$--$4$ vs $5$--$9$), $K{=}10$ clients by a Dirichlet$(\alpha{=}0.5)$ split
+over digit classes; a $784$--$64$--$1$ MLP trained by genuine FedAvg ($25$ rounds,
+accuracy $0.927$); Integrated Gradients with random baselines (a stochastic,
+gradient-based third explainer family); attributions pooled to $49$ superpixels;
+a covariate shift injected into one region for half the clients.
+
+The injected region (cyan) is recovered with $\hat I^2 = 0.89$,
+$p_{\mathrm{adj}} = 7.9\times10^{-18}$, ranking first of $49$ on raw dispersion.
+Panel (b) shows the scale-free failure mode discussed in the main text: the
+highest $\hat I^2$ values sit on near-zero-magnitude background regions (panel
+(a)), and $9$ of the $25$ post-BH flags fall on regions with $<\!5\%$ of the
+maximum attribution magnitude. $\hat I^2$ must therefore be read together with
+magnitude and $\hat\tau^2$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_mnist.pdf}
+\caption{MNIST audit on a genuinely FedAvg-trained model. (a) attribution
+magnitude per superpixel; (b) $\hat I^2_j$, which is scale-free and is dominated
+by negligible background regions; (c) regions flagged after Benjamini--Hochberg.
+Cyan box marks the injected-shift region.}
+\end{figure}
+
+\section{Robustness: second benchmark and second explainer}
+We repeat the audit on German Credit (\textsc{credit-g}, $K{=}6$ silos by loan
+purpose) and with permutation importance replacing KernelSHAP on Adult. The
+permutation run reproduces the Adult conclusions (explainer-agnostic); on the
+tiny \textsc{credit-g} federation the method is underpowered, matching the
+small-$K$ analysis (the strongest injected feature reaches only
+$p_{\mathrm{adj}}=0.08$).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_robustness.pdf}
+\caption{(a) credit-g ($K{=}6$, KernelSHAP); (b) Adult ($K{=}8$, permutation importance).}
+\end{figure}
+
+\end{document}

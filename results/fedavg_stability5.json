@@ -1,0 +1,119 @@
+{
+  "per_feature": {
+    "age": {
+      "flag_freq": 0.6,
+      "injected": false,
+      "I2_mean": 0.4111203263842073,
+      "I2_sd": 0.1754565932681737
+    },
+    "education-num": {
+      "flag_freq": 1.0,
+      "injected": true,
+      "I2_mean": 0.9691505584503328,
+      "I2_sd": 0.01814754026208014
+    },
+    "hours-per-week": {
+      "flag_freq": 1.0,
+      "injected": true,
+      "I2_mean": 0.9507495116671804,
+      "I2_sd": 0.010586212543679897
+    },
+    "capital-gain": {
+      "flag_freq": 0.4,
+      "injected": false,
+      "I2_mean": 0.17960967606761077,
+      "I2_sd": 0.1642191260181732
+    },
+    "capital-loss": {
+      "flag_freq": 0.6,
+      "injected": false,
+      "I2_mean": 0.4012281092036142,
+      "I2_sd": 0.12828303289509121
+    },
+    "workclass": {
+      "flag_freq": 1.0,
+      "injected": false,
+      "I2_mean": 0.6910028755653908,
+      "I2_sd": 0.10370287388523214
+    },
+    "marital-status": {
+      "flag_freq": 1.0,
+      "injected": false,
+      "I2_mean": 0.5622842349378536,
+      "I2_sd": 0.16342362827671333
+    },
+    "sex": {
+      "flag_freq": 1.0,
+      "injected": false,
+      "I2_mean": 0.9046905624969657,
+      "I2_sd": 0.03125885368851047
+    }
+  },
+  "jaccard": 0.625,
+  "always": [
+    "education-num",
+    "hours-per-week",
+    "marital-status",
+    "sex",
+    "workclass"
+  ],
+  "ever": [
+    "age",
+    "capital-gain",
+    "capital-loss",
+    "education-num",
+    "hours-per-week",
+    "marital-status",
+    "sex",
+    "workclass"
+  ],
+  "ensemble": {
+    "age": {
+      "median_p": 0.01673401006612121,
+      "I2_mean": 0.4111203263842073,
+      "flag": true
+    },
+    "education-num": {
+      "median_p": 1.6710253460739287e-107,
+      "I2_mean": 0.9691505584503328,
+      "flag": true
+    },
+    "hours-per-week": {
+      "median_p": 5.27787804051386e-65,
+      "I2_mean": 0.9507495116671804,
+      "flag": true
+    },
+    "capital-gain": {
+      "median_p": 0.24512749955096613,
+      "I2_mean": 0.17960967606761077,
+      "flag": false
+    },
+    "capital-loss": {
+      "median_p": 0.017741499357033647,
+      "I2_mean": 0.4012281092036142,
+      "flag": true
+    },
+    "workclass": {
+      "median_p": 5.655850089735686e-07,
+      "I2_mean": 0.6910028755653908,
+      "flag": true
+    },
+    "marital-status": {
+      "median_p": 0.017741499357033647,
+      "I2_mean": 0.5622842349378536,
+      "flag": true
+    },
+    "sex": {
+      "median_p": 5.39632405928618e-47,
+      "I2_mean": 0.9046905624969657,
+      "flag": true
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
