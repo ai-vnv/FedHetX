@@ -43,12 +43,15 @@ the bootstrap-differenced sample component is accurate except when it is a small
 fraction of the total ($\rho\ge0.75$), where differencing two noisy variances
 induces a mild upward bias.
 
+Figure~\ref{fig:supp-synth} collects these three studies.
+
 \begin{figure}[h]
 \centering
 \begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_ksweep.pdf}\\{\small(a) Consistency in $K$}\end{minipage}\hfill
 \begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_calibration.pdf}\\{\small(b) Calibration}\end{minipage}\hfill
 \begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{fig_components.pdf}\\{\small(c) Component recovery}\end{minipage}
 \caption{Additional synthetic experiments.}
+\label{fig:supp-synth}
 \end{figure}
 
 \paragraph{Non-IID severity.}
@@ -57,10 +60,13 @@ Sweeping client-size imbalance from balanced ($n_k$ all $2000$) to extreme
 $0.75\to0.60$) while \textsc{FedHetX} improves ($0.83\to0.89$): its advantage is
 largest in the most non-IID federations.
 
+Figure~\ref{fig:supp-noniid} shows the sweep.
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.5\linewidth]{fig_noniid.pdf}
 \caption{Robustness to non-IID severity.}
+\label{fig:supp-noniid}
 \end{figure}
 
 \paragraph{Finite-$(R,B)$ bias.}
@@ -68,10 +74,13 @@ The bias of $\hat\tau^2_j$ from replication-estimated within-client variances
 decays as $1/\min(R,B)$ (the product $|\text{bias}|\cdot\min(R,B)\approx0.015$ is
 constant to Monte-Carlo error), confirming Proposition~3 of the main text.
 
+Figure~\ref{fig:supp-rb} plots the decay.
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.5\linewidth]{fig_rb.pdf}
 \caption{Finite-$(R,B)$ bias decay.}
+\label{fig:supp-rb}
 \end{figure}
 
 \section{Non-tabular benchmark: MNIST, FedAvg, Integrated Gradients}
@@ -89,6 +98,8 @@ highest $\hat I^2$ values sit on near-zero-magnitude background regions (panel
 maximum attribution magnitude. $\hat I^2$ must therefore be read together with
 magnitude and $\hat\tau^2$.
 
+Figure~\ref{fig:supp-mnist} shows the three per-superpixel maps.
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{fig_mnist.pdf}
@@ -96,7 +107,32 @@ magnitude and $\hat\tau^2$.
 magnitude per superpixel; (b) $\hat I^2_j$, which is scale-free and is dominated
 by negligible background regions; (c) regions flagged after Benjamini--Hochberg.
 Cyan box marks the injected-shift region.}
+\label{fig:supp-mnist}
 \end{figure}
+
+
+\section{Derivation for Proposition 3 (informal)}
+Write $\hat v_{k,j}=v_{k,j}+\delta_{k,j}$ with $\psi_{k,j}:=\mathrm{Var}(\delta_{k,j})$.
+Since $\hat u_{k,j}$ and $\hat\omega_{k,j}$ are sample variances of $B$ and $R$
+asymptotically-Gaussian replicates,
+\[
+\psi_{k,j} \;=\; \frac{2(\sigma_{k,j}+\omega_{k,j})^2}{B-1} \;+\; \frac{2\omega_{k,j}^2}{R^2(R-1)}
+\;=\; O\!\left(\tfrac{1}{\min(R,B)}\right).
+\]
+The random-effects weight $w(v)=(\tau^2_j+v)^{-1}$ is convex with
+$w''(v)=2(\tau^2_j+v)^{-3}$, so a second-order expansion gives
+$\mathbb{E}[w(\hat v_{k,j})] = w(v_{k,j}) + (\tau^2_j+v_{k,j})^{-3}\psi_{k,j} + o(\psi_{k,j})$.
+Propagating through the DL/REML estimating equation for $\hat\tau^2_j$,
+\[
+\mathbb{E}[\hat\tau^2_j]-\tau^2_j \;=\; \sum_k c_k \psi_{k,j} + o\big(\max_k \psi_{k,j}\big)
+\;=\; O\!\left(\tfrac{1}{\min(R,B)}\right),
+\]
+with $c_k$ depending only on $\{\tau^2_j, v_{k,j}\}$.
+
+\emph{Caveats.} This establishes the rate only. It assumes the estimating equation
+is smooth in a neighbourhood of $\{v_{k,j}\}$, leaves the $c_k$ unspecified, and is
+not a uniform non-asymptotic bound. It should be read as a conjecture supported by
+the empirical constancy of $|\text{bias}|\cdot\min(R,B)$, not as a theorem.
 
 \section{Robustness: second benchmark and second explainer}
 We repeat the audit on German Credit (\textsc{credit-g}, $K{=}6$ silos by loan
@@ -106,10 +142,13 @@ tiny \textsc{credit-g} federation the method is underpowered, matching the
 small-$K$ analysis (the strongest injected feature reaches only
 $p_{\mathrm{adj}}=0.08$).
 
+Figure~\ref{fig:supp-robust} shows both panels.
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{fig_robustness.pdf}
 \caption{(a) credit-g ($K{=}6$, KernelSHAP); (b) Adult ($K{=}8$, permutation importance).}
+\label{fig:supp-robust}
 \end{figure}
 
 \end{document}

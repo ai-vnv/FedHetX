@@ -1,0 +1,32 @@
+{
+  "raw_jaccard_all10": 0.625,
+  "group1": [
+    "education-num",
+    "hours-per-week",
+    "marital-status",
+    "sex",
+    "workclass"
+  ],
+  "group2": [
+    "age",
+    "education-num",
+    "hours-per-week",
+    "marital-status",
+    "sex",
+    "workclass"
+  ],
+  "amended_jaccard": 0.8333333333333334,
+  "stab": 0.8,
+  "per_seed_sizes": [
+    7,
+    7,
+    5,
+    7,
+    7,
+    6,
+    8,
+    7,
+    6,
+    8
+  ]
+}

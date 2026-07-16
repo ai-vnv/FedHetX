@@ -33,7 +33,7 @@ def fig_nonident():
             label="truth", zorder=5)
     ax.set_xlabel(r"assumed within-client var. $v_0$")
     ax.set_ylabel(r"implied $\hat\tau^2$")
-    ax.set_title("Prop.~1: signal/noise split\nunidentified without replication", fontsize=7.5)
+    ax.set_title("Prop. 1: signal/noise split\nunidentified without replication", fontsize=7.5)
     ax.legend(fontsize=6.3, loc="upper right")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig_nonident.pdf"), bbox_inches="tight"); plt.close(fig)
 
@@ -84,7 +84,7 @@ def fig_components():
     ax.plot(rho, es, "s", color=C["naive"], ms=4, label="sample (est.)")
     ax.set_xlabel(r"explainer-noise share $\rho$")
     ax.set_ylabel("variance component")
-    ax.set_title("Component recovery (Prop.~2)", fontsize=8); ax.legend(fontsize=6.3, loc="center left")
+    ax.set_title("Component recovery (Prop. 2)", fontsize=8); ax.legend(fontsize=6.3, loc="center left")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig_components.pdf"), bbox_inches="tight"); plt.close(fig)
 
 

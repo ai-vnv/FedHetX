@@ -1,0 +1,38 @@
+[
+  {
+    "gate": 0.0,
+    "flagged": 25,
+    "negligible": 9,
+    "injected_kept": true
+  },
+  {
+    "gate": 0.01,
+    "flagged": 18,
+    "negligible": 2,
+    "injected_kept": true
+  },
+  {
+    "gate": 0.05,
+    "flagged": 16,
+    "negligible": 0,
+    "injected_kept": true
+  },
+  {
+    "gate": 0.1,
+    "flagged": 14,
+    "negligible": 0,
+    "injected_kept": true
+  },
+  {
+    "gate": 0.2,
+    "flagged": 13,
+    "negligible": 0,
+    "injected_kept": true
+  },
+  {
+    "gate": 0.3,
+    "flagged": 7,
+    "negligible": 0,
+    "injected_kept": true
+  }
+]

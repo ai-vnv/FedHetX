@@ -74,7 +74,7 @@ def fig_smallK():
         vals = [q2["trunc"][e][str(k)] for k in Ks]
         ax[0].plot(Ks, vals, marker=mk, color=c, label=e, lw=1.2, ms=4)
     ax[0].set_xlabel("number of clients $K$")
-    ax[0].set_ylabel(r"$P(\hat\tau^2_j = 0)$  (\%)")
+    ax[0].set_ylabel(r"$P(\hat\tau^2_j = 0)$  (%)")
     ax[0].set_xticks(Ks)
     ax[0].set_title("(a) Zero-truncation of heterogeneity", fontsize=8)
     ax[0].legend(fontsize=7)
@@ -82,11 +82,11 @@ def fig_smallK():
     # (b) mu CI coverage KH vs Wald
     kh = [q2["mu_cover_kh"][str(k)] for k in Ks]
     wa = [q2["mu_cover_wald"][str(k)] for k in Ks]
-    ax[1].plot(Ks, kh, marker="o", color=C["kh"], label="Knapp--Hartung", lw=1.2, ms=4)
+    ax[1].plot(Ks, kh, marker="o", color=C["kh"], label="Knapp–Hartung", lw=1.2, ms=4)
     ax[1].plot(Ks, wa, marker="s", color=C["wald"], label="Wald", lw=1.2, ms=4)
     ax[1].axhline(95, ls="--", lw=0.6, color="black")
     ax[1].set_xlabel("number of clients $K$")
-    ax[1].set_ylabel(r"95\% CI coverage of $\mu_j$ (\%)")
+    ax[1].set_ylabel(r"95% CI coverage of $\mu_j$ (%)")
     ax[1].set_xticks(Ks); ax[1].set_ylim(83, 100)
     ax[1].set_title("(b) Interval calibration", fontsize=8)
     ax[1].legend(fontsize=7)
@@ -154,7 +154,7 @@ def fig_rb():
     ax.loglog(minrb, ref, "--", color="0.5", lw=0.9, label=r"$\propto 1/\min(R,B)$")
     ax.set_xlabel(r"$\min(R,B)$")
     ax.set_ylabel(r"$|\mathrm{bias}(\hat\tau^2_j)|$")
-    ax.set_title("Finite-$(R,B)$ bias (Cor.~1)", fontsize=8)
+    ax.set_title("Finite-$(R,B)$ bias (Prop. 3)", fontsize=8)
     ax.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "fig_rb.pdf"), bbox_inches="tight")

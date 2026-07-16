@@ -93,6 +93,72 @@ arXiv (`code/verify_refs.py`, output in `results/ref_verification.json`).
 - Format: the fallback LaTeX style approximates AAAI density; the official
   `aaai2026.sty` author kit has not been applied and page counts will shift.
 
+- Protocol amendments (reviewer Tier 2.1) were implemented and evaluated:
+  (a) MAGNITUDE GATE -- promoted into Algorithm 1. On MNIST it resolves the
+      scale-free pathology outright: at gate=0.05 the nine negligible-magnitude
+      flags drop to ZERO while the injected region is retained, and the same
+      holds for every gate in [0.05, 0.30] (results/amended_mnist_gate.json).
+  (b) STABILITY RULE -- promoted into Algorithm 1 as optional/recommended. It
+      MITIGATES BUT DOES NOT REMOVE the instability: over ten seeds, applying
+      the rule (c=0.8) within two DISJOINT groups of five raises agreement
+      between the two outputs from Jaccard 0.62 to 0.83. The five-feature core
+      is identical in both; one boundary feature (age, seed-frequency 0.6)
+      clears the threshold in one group only. Residual instability is pushed
+      from per-seed to per-group, not eliminated. Cost is S x explainer runs.
+      (results/amended_adult_stability.json)
+- Table 1 now carries Monte-Carlo standard errors. A PAIRED test (both
+  estimators see identical federations) shows REML's RMSE advantage is real
+  (-0.0018 +/- 0.0005, t=-3.5) but its apparent BIAS advantage is not
+  (-0.0001 +/- 0.0003, t=-0.4). Only the RMSE claim is made.
+- Truncation (Algorithm 1) measured: fires 0-2% at rho=0.1 but 42% at rho=0.98,
+  inflating v_hat up to 2.3x and biasing tau^2 downward. On Adult it fires for
+  one feature (sex), shifts I^2 by 0.012, flips no verdict; capital-gain has
+  rho~0 and is unaffected -- so the headline anecdote is NOT a truncation
+  artifact (results/truncation.json, truncation_adult.json).
+- PAGE COUNT: main.pdf is currently 9 pages in the fallback style after adding
+  the reviewer-mandated content. Reaching 8 requires the official AAAI kit
+  (denser) or moving a result to the supplement. Do not assume 8.
+
+- MISSPECIFICATION (reviewer Tier 1.1) -- Definition 1 was deliberately broken
+  (results/misspecification.json):
+  (a) HEAVY TAILS: benign. Replacing Gaussian eta_k with t_3 or a centred
+      lognormal of equal variance leaves bias unchanged (+0.005 / +0.007 vs
+      +0.006) and costs modest detection (AUROC 0.87 -> 0.82).
+  (b) CORRELATED eps-xi: SERIOUS. Definition 1 assumes independence. As the
+      correlation grows the estimator degrades sharply:
+          rho   = 0.0    0.3    0.6    0.9
+          bias  = +.006  +.032  +.069  +.117
+          AUROC = 0.876  0.814  0.739  0.640
+      At rho=0.9 detection is no better than the naive measure FedHetX exists
+      to correct. Perturbation-based explainers (KernelSHAP) resample local
+      data internally and plausibly induce this correlation.
+      MEASURED (results/eps_xi_correlation.json): on the Adult flagship client,
+      a crossed design (B=14 bootstrap resamples x R=8 seeds, KernelSHAP m=100)
+      gives mean|corr(|eps|, sd_xi)| = 0.213 and max = 0.501. Against a NULL
+      simulation (true correlation = 0, same B and feature count) which predicts
+      mean|r| = 0.225 (95% range 0.121-0.344) and max|r| = 0.484, these give
+      p = 0.56 and p = 0.43. => NO EVIDENCE of eps-xi correlation; the observed
+      values are indistinguishable from pure noise. CAVEAT: the test is
+      UNDERPOWERED at B=14 -- it cannot exclude moderate correlation (~0.3), but
+      it does exclude the severe rho ~ 0.6-0.9 regime that collapses FedHetX to
+      the naive baseline. A properly powered test needs B >= 50.
+- FDR UNDER DEPENDENCE (reviewer Tier 2.3) -- measured, not assumed
+  (results/fdr_dependence.json). Benjamini-Hochberg's realised FDR is 0.038
+  against a nominal 0.05 even at feature equicorrelation 0.7; equicorrelation
+  is positive dependence (PRDS), the condition under which BH is provably
+  valid. Benjamini-Yekutieli over-controls (realised FDR 0.011) and discards 7
+  MNIST flags for no benefit, so BH is retained. Scope: this covers POSITIVE
+  dependence, not arbitrary dependence.
+- AAAI FORMAT (corrected understanding): the real limit is 7 pages of technical
+  content with references SEPARATE/unlimited -- not "8 including references".
+  main.pdf is currently 9 pages (~8 technical + ~1 references), i.e. about one
+  page OVER on technical content. Also: the AAAI kit states it may not be
+  modified for any reason. The fallback preamble here tightens geometry
+  (top=0.6in, linespread 0.97) to mimic AAAI density; that tightening MUST be
+  removed when the official kit is installed, and doing so will COST pages.
+  Download the kit only from https://aaai.org/authorkit26/ -- do not use an
+  unofficial mirror, since a modified .sty triggers rejection.
+
 ## 5. Anonymity
 
 Prepared for double-blind review. Ship as a stripped zip or via Anonymous
