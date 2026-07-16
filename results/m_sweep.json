@@ -1,0 +1,73 @@
+{
+  "runs": [
+    {
+      "m": 100,
+      "flags": [
+        "age",
+        "capital-loss",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex"
+      ],
+      "runtime_s": 145.27846884727478,
+      "I2": {
+        "age": 0.894,
+        "education-num": 0.973,
+        "hours-per-week": 0.862,
+        "capital-gain": 0.147,
+        "capital-loss": 0.475,
+        "workclass": 0.497,
+        "marital-status": 0.85,
+        "sex": 0.869
+      }
+    },
+    {
+      "m": 500,
+      "flags": [
+        "age",
+        "capital-gain",
+        "capital-loss",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex",
+        "workclass"
+      ],
+      "runtime_s": 138.9248332977295,
+      "I2": {
+        "age": 0.935,
+        "education-num": 0.97,
+        "hours-per-week": 0.838,
+        "capital-gain": 0.789,
+        "capital-loss": 0.789,
+        "workclass": 0.386,
+        "marital-status": 0.75,
+        "sex": 0.649
+      }
+    },
+    {
+      "m": 2000,
+      "flags": [
+        "age",
+        "capital-gain",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex"
+      ],
+      "runtime_s": 138.50361156463623,
+      "I2": {
+        "age": 0.92,
+        "education-num": 0.948,
+        "hours-per-week": 0.803,
+        "capital-gain": 0.325,
+        "capital-loss": 0.101,
+        "workclass": 0.376,
+        "marital-status": 0.785,
+        "sex": 0.435
+      }
+    }
+  ],
+  "jaccard": 0.625
+}

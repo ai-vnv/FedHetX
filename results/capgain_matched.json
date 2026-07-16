@@ -1,0 +1,108 @@
+[
+  {
+    "m": 100,
+    "features": {
+      "age": {
+        "I2": 0.88,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.0228
+      },
+      "education-num": {
+        "I2": 0.961,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.07351
+      },
+      "hours-per-week": {
+        "I2": 0.884,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.01702
+      },
+      "capital-gain": {
+        "I2": 0.01,
+        "p_adj": 0.3247,
+        "flag": false,
+        "naive": 0.03131
+      },
+      "capital-loss": {
+        "I2": 0.08,
+        "p_adj": 0.3247,
+        "flag": false,
+        "naive": 0.0087
+      },
+      "workclass": {
+        "I2": 0.66,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.00282
+      },
+      "marital-status": {
+        "I2": 0.714,
+        "p_adj": 0.0001,
+        "flag": true,
+        "naive": 0.02215
+      },
+      "sex": {
+        "I2": 0.713,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.00195
+      }
+    }
+  },
+  {
+    "m": 2000,
+    "features": {
+      "age": {
+        "I2": 0.883,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.02288
+      },
+      "education-num": {
+        "I2": 0.961,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.07391
+      },
+      "hours-per-week": {
+        "I2": 0.882,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.0171
+      },
+      "capital-gain": {
+        "I2": 0.01,
+        "p_adj": 0.301,
+        "flag": false,
+        "naive": 0.03129
+      },
+      "capital-loss": {
+        "I2": 0.08,
+        "p_adj": 0.301,
+        "flag": false,
+        "naive": 0.00863
+      },
+      "workclass": {
+        "I2": 0.663,
+        "p_adj": 0.0,
+        "flag": true,
+        "naive": 0.00309
+      },
+      "marital-status": {
+        "I2": 0.724,
+        "p_adj": 0.0002,
+        "flag": true,
+        "naive": 0.02224
+      },
+      "sex": {
+        "I2": 0.689,
+        "p_adj": 0.0014,
+        "flag": true,
+        "naive": 0.00188
+      }
+    }
+  }
+]

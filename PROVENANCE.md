@@ -159,6 +159,19 @@ arXiv (`code/verify_refs.py`, output in `results/ref_verification.json`).
   Download the kit only from https://aaai.org/authorkit26/ -- do not use an
   unofficial mirror, since a modified .sty triggers rejection.
 
+- EXPLAINER-BUDGET SWEEP (reviewer Tier 2.4) -- results/capgain_matched.json.
+  At the PAPER'S EXACT config (K=10, 25 instances/client), raising KernelSHAP's
+  budget 20x (m=100 -> 2000) changes NO verdict (Jaccard 1.0). capital-gain stays
+  unflagged (I2=0.010; p_adj 0.325 -> 0.301). This refutes the objection that
+  m=100 was chosen to inflate explainer noise. NOTE: a reduced sweep at K=8 with
+  20 instances (results/m_sweep.json) gave Jaccard 0.62 across m -- that is the
+  small-K power effect, not budget sensitivity, and must not be conflated.
+- IG ASSUMPTION 1 (reviewer Tier 2.2) -- results/ig_variance_scaling.json.
+  Integrated Gradients' explainer variance scales as 1/m in the number of random
+  baselines: log-log slope -0.94 (predicted -1.00), corr(Var, 1/m)=0.999 over a
+  32x range. Assumption 1's 1/m term is therefore verified for a SECOND explainer
+  family with a different noise mechanism, not just KernelSHAP.
+
 ## 5. Anonymity
 
 Prepared for double-blind review. Ship as a stripped zip or via Anonymous
