@@ -5,7 +5,7 @@
 #   make real        Adult, credit-g, permutation explainer, FedAvg, MNIST+IG
 #   make figures     regenerate every figure from results/
 #   make paper       compile main.pdf and supplementary.pdf
-#   make anon        build the anonymised, double-blind supplementary zip
+#   make anon        build AND leak-check the anonymised supplementary zip
 #   make all         everything (~15 min, CPU only)
 #
 # Datasets are fetched from OpenML on first run; an internet connection is
@@ -47,6 +47,7 @@ paper:
 
 anon:
 	cd $(C) && $(PY) make_anon_bundle.py
+	cd $(C) && $(PY) check_anon.py
 
 clean:
 	rm -f *.aux *.log *.out *.blg *.bbl *.synctex.gz *.spl

@@ -17,7 +17,8 @@ OUT = os.path.join(ROOT, "anon")
 
 # Docs that must NOT ship: they discuss authorship, the advisor, or AI involvement.
 EXCLUDE_DOCS = {"PROVENANCE.md", "HANDOFF.md", "REWRITE_WORKSHEET.md",
-                "IMPLEMENTATION_PLAN.md", "README.md"}
+                "IMPLEMENTATION_PLAN.md", "README.md", "AI_SESSION_MEMORY.md",
+                "CITATION.cff"}
 EXCLUDE_EXT = (".pyc", ".aux", ".log", ".out", ".synctex.gz", ".blg", ".spl",
                ".bak", ".prewrap", ".zip")
 
@@ -98,8 +99,9 @@ def main():
             for fn in files:
                 if fn.endswith(EXCLUDE_EXT) or fn in EXCLUDE_DOCS:
                     continue
-                if fn == "make_anon_bundle.py":
-                    continue
+                if fn in ("make_anon_bundle.py", "check_anon.py",
+                          "fix_wrap.py", "audit_tex.py", "update_prov.py"):
+                    continue   # author-side tooling: not part of the artifact
                 src = os.path.join(r, fn)
                 rel = os.path.relpath(src, ROOT)
                 dst = os.path.join(OUT, rel)

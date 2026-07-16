@@ -78,6 +78,8 @@ python make_figures.py && python make_figures2.py
 - `audit_tex.py` — LaTeX audit: captions, labels, refs, unescaped %, wrapping.
 - `fix_wrap.py` — enforces one-paragraph-per-line in a .tex file.
 - `make_anon_bundle.py` — builds the anonymised double-blind supplement.
+- `check_anon.py` — leak-checks that bundle before you submit it. Run it every
+  time you rebuild: it fails loudly on any identifying string or sensitive doc.
 
 ## Reproducibility notes
 
