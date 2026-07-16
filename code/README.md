@@ -49,21 +49,35 @@ python make_figures.py && python make_figures2.py
 
 ## Files
 
-- `estimators.py` — DerSimonian–Laird, Paule–Mandel, REML, Cochran's $Q$,
-  Knapp–Hartung, $Q$-profile and profile-likelihood intervals. Textbook
-  machinery, cited in-file. Verified against a hand-computed example
-  (`python estimators.py`).
+**Core**
+- `estimators.py` — DerSimonian-Laird, Paule-Mandel, REML, Cochran's Q,
+  Knapp-Hartung, Q-profile and profile-likelihood intervals. Textbook machinery,
+  cited in-file, input-validated, covered by `test_estimators.py`.
 - `run_experiments.py` — generative model (Definition 1), FedHetX client
-  replication, Q1/Q2, and the $(R,B)$ sweep.
-- `deep_experiments.py` — non-identifiability set, $K$-sweep, component
-  recovery, calibration, cost.
+  replication, Q1/Q2, and the (R,B) sweep.
+- `test_estimators.py` — correctness tests (see Tests below).
+
+**Experiments**
+- `deep_experiments.py` — non-identifiability set, K-sweep, component recovery,
+  calibration, communication/runtime cost.
 - `real_data_experiment.py` — Adult audit (KernelSHAP).
-- `real_data_general.py` — credit-g, and permutation-importance explainer.
-- `fedavg_experiment.py` — real FedAvg training, then the audit.
-- `hole2_bootstrap.py` — bootstrap-consistency check for mean-absolute SHAP.
-- `femnist_experiment.py` — MNIST + Dirichlet split + genuine FedAvg + Integrated Gradients.
+- `real_data_general.py` — German Credit, and the permutation-importance explainer.
+- `fedavg_experiment.py` — genuine FedAvg training, then the audit.
 - `fedavg_stability.py` — 5-seed per-feature flag-frequency stability.
-- `make_figures.py`, `make_figures2.py` — all figures from `results/*.json`.
+- `femnist_experiment.py` — MNIST + Dirichlet split + FedAvg + Integrated Gradients.
+- `hole2_bootstrap.py` — bootstrap-consistency check for mean-absolute SHAP.
+- `measure_eps_xi.py` — measures the eps-xi correlation KernelSHAP induces.
+- `misspecification.py` — breaks Definition 1 (correlated noise, heavy tails).
+- `fdr_dependence.py` — realised FDR of BH vs BY under feature dependence.
+- `amended_protocol.py` — magnitude gate and stability rule evaluation.
+- `remaining_experiments.py` — explainer-budget sweep; IG variance scaling.
+
+**Figures and tooling**
+- `make_figures.py`, `make_figures2.py` — every figure, from `results/*.json`.
+- `verify_refs.py` — checks references.bib against CrossRef / arXiv / doi.org.
+- `audit_tex.py` — LaTeX audit: captions, labels, refs, unescaped %, wrapping.
+- `fix_wrap.py` — enforces one-paragraph-per-line in a .tex file.
+- `make_anon_bundle.py` — builds the anonymised double-blind supplement.
 
 ## Reproducibility notes
 
