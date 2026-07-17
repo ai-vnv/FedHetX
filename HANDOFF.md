@@ -159,12 +159,14 @@ A step-by-step read of Prop 1 turned up three problems. The core argument
    `[0, min_k (Σ_k)_jj]`", implying every point is attainable. **False for d>1.**
    `T′ ⪯ Σ_k` is a *matrix* constraint; off-diagonals bind across clients.
 
-   Counterexample (d=2, K=2), computed here 2026-07-17:
+   Counterexample (d=2, K=2), computed 2026-07-17:
    ```
    Σ₁ = [1.00  0.99; 0.99  1.00]   Σ₂ = [1.01 -0.99; -0.99  1.01]   (both PSD)
    outer bound  min_k (Σ_k)₁₁              = 1.0000
-   true max T′₁₁ over I (bisection, 2x2)   = 0.0225   <-- 44x smaller
-   witness T′ = [0.02246 0.00256; 0.00256 0.00256]; S₁−T′ has a zero eigenvalue
+   true max T′₁₁ over I                    = 0.028937   <-- 35x smaller
+   witness T′ = [0.028937 0.005001; 0.005001 0.000864]  (all 3 mins ~ 0)
+   hand-checkable witness at a=0.0286: T′ = [0.0286 0.005; 0.005 0.000875]
+     det(T′)=+2.5e-8, det(Σ₁−T′)=+3.25e-4, det(Σ₂−T′)=+3.30e-4  -> all PSD
    ```
    Mechanism: forcing T′₁₁ → (Σ₁)₁₁ makes Σ₁−T′ have a zero diagonal entry, so
    PSD-ness zeroes its whole first row/column, pinning T′₁₂ = 0.99 — which then
@@ -175,10 +177,21 @@ A step-by-step read of Prop 1 turned up three problems. The core argument
    need an SDP over `I`. Fig. 2 is d=1, where interval = identified set, so it
    is unaffected. Impossibility itself survives (T and 0 are both in `I`).
 
-   ⚠️ **Verification status:** computed by grid + bisection with an explicit
-   witness. **No SDP solver was used** (cvxpy is not installed here). If any
-   text claims "verified by SDP with two independent solvers", that claim is
-   FALSE and must not enter the manuscript.
+   ⚠️ **Verification record — state exactly what ran, nothing more.**
+   The feasible region here is razor-thin (min eigenvalues ~1e-4), so coarse
+   methods silently under-report the maximum. History, kept as a warning:
+   - coarse grid → 0.0184. **Wrong** (grid too coarse).
+   - bisection w/ 400x400 inner scan → 0.0225, "witness verified". **Wrong** —
+     the witness proved *feasibility*, not *optimality*; the scan missed the
+     thin feasible region above it. Feasibility witnesses never prove a max.
+   - SLSQP, 400 random starts → **0.028937** (witness: all three min-eigs ~0).
+   - independent bisection w/ analytic c-range → 0.028917. Agrees.
+   - hand-checkable witness at a=0.0286 (three 2x2 determinants, above).
+   **Settled: 0.028937.** No `cvxpy`/SDP solver is installed in this
+   environment, so any claim of "verified by SDP" or "two independent solvers
+   agreeing" describes something that did not run here — do not repeat such a
+   claim in the manuscript. The qualitative finding (outer bound, ~35x gap) is
+   robust across every method above.
 
 **Berry–Esseen note.** The proof's final paragraph closes the higher-moment
 escape by arguing φ_k is an average of n_k i.i.d. contributions. But
