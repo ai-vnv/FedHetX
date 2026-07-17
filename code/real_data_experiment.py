@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 from sklearn.datasets import fetch_openml
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OrdinalEncoder
 import shap
 
@@ -65,11 +66,19 @@ def run(K_max=10, per_client=25, background=30, nsamples=100, R=3, B=6,
     X, y, occ = load_adult()
     d = len(FEATURES)
 
-    # global fixed model
-    model = HistGradientBoostingClassifier(max_depth=4, max_iter=150,
-                                           learning_rate=0.1, random_state=0)
+    # global fixed model. The paper studies explanations OF a given f, so f is
+    # fit on all data; accuracy is reported only as context. Report both an
+    # in-sample figure and an honest held-out estimate from an identically
+    # configured model, so neither is mistaken for the other.
+    hp = dict(max_depth=4, max_iter=150, learning_rate=0.1, random_state=0)
+    model = HistGradientBoostingClassifier(**hp)
     model.fit(X.values, y)
     f = lambda A: model.predict_proba(A)[:, 1]
+
+    Xtr, Xte, ytr, yte = train_test_split(X.values, y, test_size=0.2,
+                                          random_state=0, stratify=y)
+    acc_heldout = float(HistGradientBoostingClassifier(**hp)
+                        .fit(Xtr, ytr).score(Xte, yte))
 
     # background summary for KernelSHAP
     bg_idx = rng.choice(len(X), size=background, replace=False)
@@ -166,7 +175,9 @@ def run(K_max=10, per_client=25, background=30, nsamples=100, R=3, B=6,
                     shift_features=SHIFT_FEATURES, shift_scale=shift_scale,
                     per_client=per_client, background=background,
                     nsamples=nsamples, R=R, B=B,
-                    model="HistGradientBoosting", acc=float(model.score(X.values, y))),
+                    model="HistGradientBoosting",
+                    acc_insample=float(model.score(X.values, y)),
+                    acc_heldout=acc_heldout),
         features=feats, runtime_s=time.time() - t0,
         Y=Y.tolist(), Vhat=Vhat.tolist())
     return out

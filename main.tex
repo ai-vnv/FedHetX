@@ -296,7 +296,7 @@ Q1--Q2 are computed by Monte-Carlo simulation from the generative model of Defin
 
 \begin{table}[t]
 \centering
-\caption{Heterogeneity recovery on synthetic federations ($K{=}20$, $d{=}20$, $6$ heterogeneous features, true $\tau^2_j{=}0.05$; mean over $400$ repetitions, AUROC $\pm$ std). Per-feature noise scales span $12\times$ and client sizes span $n_k\!\in\![200,20000]$. Bias and RMSE are computed on the heterogeneous features.}
+\caption{Heterogeneity recovery on synthetic federations ($K{=}20$, $d{=}20$, $6$ heterogeneous features, true $\tau^2_j{=}0.05$; mean over $400$ repetitions; Bias and RMSE $\pm$ standard error, AUROC $\pm$ std). Per-feature noise scales span $12\times$ and client sizes span $n_k\!\in\![200,20000]$. Bias and RMSE are computed on the heterogeneous features.}
 \label{tab:results}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -306,7 +306,8 @@ Method & Bias($\hat\tau^2$) & RMSE($\hat\tau^2$) & AUROC($S$) \\
 Naive dispersion      & $+0.152{\scriptstyle\,\pm.003}$ & $0.192{\scriptstyle\,\pm.005}$ & $0.65 \pm 0.13$ \\
 Size regression       & $+0.024{\scriptstyle\,\pm.001}$ & $0.058{\scriptstyle\,\pm.001}$ & $0.74 \pm 0.13$ \\
 \textsc{FedHetX}-DL   & $+0.008{\scriptstyle\,\pm.001}$ & $0.041{\scriptstyle\,\pm.001}$ & $0.87 \pm 0.10$ \\
-\textsc{FedHetX}-REML & $+0.007{\scriptstyle\,\pm.001}$ & $0.039{\scriptstyle\,\pm.001}$ & $\mathbf{0.88 \pm 0.10}$ \\
+\textsc{FedHetX}-REML & $+0.007{\scriptstyle\,\pm.001}$ & $\mathbf{0.039{\scriptstyle\,\pm.001}}$ & $0.88 \pm 0.10$ \\
+Bayesian RE           & $+0.023{\scriptstyle\,\pm.001}$ & $0.047{\scriptstyle\,\pm.001}$ & $0.88 \pm 0.09$ \\
 Oracle $v_k$          & $+0.001{\scriptstyle\,\pm.001}$ & $0.034{\scriptstyle\,\pm.001}$ & $0.92 \pm 0.09$ \\
 \bottomrule
 \end{tabular}

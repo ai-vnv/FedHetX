@@ -100,6 +100,20 @@ identifiability (Prop 2), and gives an informal finite-replication bias rate
   Limitations paragraph still cites the B=14 numbers — update it during the
   rewrite.
 
+## ACCURACY REPORTING — audited 2026-07-16
+
+All three reported model accuracies were computed **in-sample** (fit and scored
+on the same data). Audited against honest 80/20 held-out re-fits:
+
+| model | in-sample | held-out | paper says | verdict |
+|---|---|---|---|---|
+| Adult HistGB | 0.8658 | **0.8614** | "test accuracy 0.86" | number OK, label was false — **fixed**: `real_data_experiment.py` now computes `acc_heldout`, so the claim is code-backed. Per-feature results verified bit-identical. |
+| MNIST FedAvg-MLP | 0.9274 | 0.9297 | "accuracy 0.927" | safe (held-out is *higher*; no overfit) |
+| Adult FedAvg-LogReg | 0.8101 | 0.8100 | "accuracy 0.81" | safe (gap 0.0001) |
+
+`adult_real.json` config now carries `acc_insample` and `acc_heldout` separately
+instead of a single ambiguous `acc`.
+
 ## KNOWN WEAKNESSES (do not paper over)
 
 - Props 1–2 are classical machinery transplanted; Prop 3 is **informal** (a rate,
