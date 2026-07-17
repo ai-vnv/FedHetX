@@ -203,6 +203,42 @@ rescue the τ²=0 claim either. **Do not accept an AI-written repair of this
 without a human check — one was attempted this session and contained a subtle
 error (see item 2).**
 
+## ALGORITHM 1 PSEUDOCODE BUG — FOUND & FIXED 2026-07-17
+
+`main.tex` Algorithm 1 printed `v̂_{k,j} ← max(û_{k,j}, ω̂_{k,j}/R)`. That
+estimates **σ + ω**, contradicting BOTH Prop 2(ii) (which derives
+`v_k = σ_k + ω_k/R`) AND the released code:
+  `run_experiments.py:58`      samp_hat = max(0, total_hat - omega_hat)
+                               vhat_k   = samp_hat + omega_hat/R
+  `real_data_experiment.py:134` same
+Divergence measured at up to **4×** on realistic (û, ω̂, R). Anyone
+implementing FedHetX from the paper would have built the wrong estimator.
+
+**Results are unaffected** — the code was always correct; only the printed line
+was wrong. Fixed to `max(û − ω̂, 0) + ω̂/R`, matching code and proof.
+Verification: pseudocode vs. implementation diffed numerically on 8 random
+(û, ω̂, R) triples; algebra confirmed for the û ≥ ω̂ branch.
+
+## OPEN: 3× vs 4× FRAMING (author must pick one)
+
+Abstract says the naive measure "overstates heterogeneity roughly **threefold**".
+Arithmetic: true τ²=0.05, naive bias +0.152, so the naive *estimate* ≈ 0.202
+= **4.04× the truth**, while the *excess* is 3.04× the truth. Both readings are
+arithmetically real. "Overstates threefold" most naturally reads as "reports 3×
+the truth" (=0.15), which Table 1 does not support. Pick one framing and grep
+for consistency across abstract / intro / results.
+
+## Prop 2 — NOT YET AUDITED (next theory task)
+
+Nobody has checked Prop 2. Known suspects to examine:
+- Bootstrap consistency (Assumption 2b) appears only in the proof and §4
+  discussion, not in Prop 2's statement. Consider adding it as an explicit
+  hypothesis.
+- Prop 2(iii) claims consistency "as K → ∞ given consistent V̂_k", but the proof
+  needs **R, B → ∞** for V̂ consistency, while the protocol runs R=3–5, B=6–20.
+  Prop 3 covers the finite-(R,B) bias so the paper is internally honest, but
+  Prop 2(iii) should say "as K, R, B → ∞" or cross-reference Prop 3.
+
 ## KNOWN WEAKNESSES (do not paper over)
 
 - Props 1–2 are classical machinery transplanted; Prop 3 is **informal** (a rate,
