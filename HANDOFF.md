@@ -131,13 +131,28 @@ A step-by-step read of Prop 1 turned up three problems. The core argument
 2. **The proof assumes more than Definition 1 gives (THE REAL GAP).**
    Definition 1 says `η_k ∼ (0,T)` — distribution-free. Prop 1's proof opens
    "Under Definition 1 **with Gaussian level noise**". Gaussianity of η is
-   assumed, not given. Under NON-Gaussian η the headline claim is false:
-   if T′=0 the adversary's φ_k is exactly Gaussian while the true φ_k is not,
-   so `τ²_j = 0` becomes **refutable**. Decision needed: (a) add Gaussianity to
-   Def. 1 / Prop 1's hypotheses and own the restriction, or (b) keep the general
-   model and weaken Prop 1's conclusion for non-Gaussian η. Practically the
-   result survives either way (nobody estimates 4th cumulants at K=10) — but
-   that argument must be *made*, not assumed.
+   assumed, not given.
+
+   *Precise scope (re-derived 2026-07-17; an earlier version of this note said
+   "the headline claim is false" — that was too strong):*
+   - **Non-identifiability of T SURVIVES without Gaussian η.** Take
+     `Δ = c·I`, `c = min_k λ_min(V_k) > 0`; then `Δ ⪯ V_k ∀k` and
+     `η + N(0,Δ) + N(0,V_k−Δ) =ᵈ η + N(0,V_k)`, so `(T+Δ, {V_k−Δ})` induces the
+     identical law. T is never point-identified. (The swap stays inside
+     Definition 1: any `V_k′ ⪰ 0` is reachable, since `{A/n_k + B/m_k : A,B ⪰ 0}`
+     is the whole PSD cone.)
+   - **What DOES fail is the corollary** "cannot distinguish τ²_j=0 from
+     V_k=0". Under non-Gaussian η, a T′=0 model makes φ_k exactly Gaussian
+     while the truth is not, so `τ²_j = 0` is **refutable in principle**. Note
+     the shift only moves T *upward* (T+Δ ⪰ T), so it cannot reach 0.
+
+   Decision needed: (a) add Gaussianity to Def. 1 / Prop 1's hypotheses, or
+   (b) keep the general model and split Prop 1 — Gaussian case gets the full
+   identified set `I` (containing T and 0); general case keeps
+   non-identifiability via the upward shift while conceding τ²=0 is refutable.
+   Practically (b) costs nothing: refuting τ²=0 needs cumulants of order ≥3
+   estimated across clients, hopeless at cross-silo K — but that argument must
+   be *made*, not assumed.
 
 3. **Interval claim is an outer bound stated as exact (SUPPLEMENT).** "τ²_j is
    only constrained to `[0, min_k (Σ_k)_jj]`" — the matrix constraint
