@@ -247,13 +247,26 @@ PROP 1 (proof assumes more than the hypotheses grant).**
   already follows from Assumption 1 ("the attribution statistic is an average
   of n_k i.i.d. contributions") — the bootstrap for a **sample mean** is
   classical, and the code computes `np.abs(sv).mean(axis=0)`, i.e. mean|SHAP|,
-  which IS a plain average. If (b) holds, the §4 worry about
-  "non-Hadamard-differentiable functionals" and the "|·| kink" may be aimed at
-  the wrong statistic (|mean φ| vs mean|φ|) and should be rewritten or dropped.
+  which IS a plain average.
+
+  **Evidence for (b), checked in code 2026-07-17:** the KernelSHAP background is
+  drawn ONCE from the FULL dataset `X` and the explainer is built BEFORE the
+  client loop (`real_data_experiment.py`: bg at char 3866, explainer 3969, loop
+  4551). It is global and fixed — it does **not** depend on any client's local
+  data. So given fixed f and fixed background, each |φ_i| is a function of
+  instance i alone; the bootstrap resamples instances within a client; and
+  mean|SHAP| is a sample mean of i.i.d. values, where bootstrap consistency is
+  textbook. ⚠️ A parallel AI pass claimed "per-instance SHAP values depend on
+  the whole local dataset via the background distribution" — **FALSE for this
+  implementation**; do not put that in the advisor email.
+
+  If (b) holds, the §4 worry about "non-Hadamard-differentiable functionals" and
+  the "|·| kink" is aimed at the wrong statistic (the kink attaches to |mean φ|,
+  not mean|φ|) and should be rewritten or dropped.
   ⚠️ Do not resolve this from an AI pass — it is exactly the class of question
   both Prop 1 and this finding show we get wrong.
   Mitigating: bootstrap validity was tested empirically (`hole2`, ratio
-  1.072±0.040, no failure). The gap is formal, not (apparently) practical.
+  1.072±0.040, no failure), which is what (b) predicts. The gap is formal.
 
 **Finding 2 — Prop 2(iii) hides its own requirement.**
 Statement: "given consistent V̂_k ... consistently estimable **as K → ∞**".
