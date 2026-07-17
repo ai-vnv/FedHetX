@@ -114,6 +114,47 @@ on the same data). Audited against honest 80/20 held-out re-fits:
 `adult_real.json` config now carries `acc_insample` and `acc_heldout` separately
 instead of a single ambiguous `acc`.
 
+## PROPOSITION 1 — OPEN ISSUES FOUND 2026-07-16 (needs a human mathematician)
+
+A step-by-step read of Prop 1 turned up three problems. The core argument
+(Gaussian case) is sound; the packaging around it is not.
+
+1. **Statement/proof mismatch (MAIN PAPER, Sec. 4).** The statement requires
+   `0 ⪯ T′ ⪯ T + V` "where V is the common part of the within-client
+   covariances". **`V` is never defined anywhere in the paper**, and PSD
+   matrices are only *partially* ordered, so a "common part" need not exist.
+   The proof actually establishes `I = {T′ ⪰ 0 : T′ ⪯ Σ_k ∀k}`, which is
+   well-defined. Statement should likely be restated in the proof's own terms.
+   ⚠️ Beware the tempting fix "V_k′=0 for the smallest-variance client" — that
+   reintroduces the same partial-order flaw (a PSD minimum need not exist).
+
+2. **The proof assumes more than Definition 1 gives (THE REAL GAP).**
+   Definition 1 says `η_k ∼ (0,T)` — distribution-free. Prop 1's proof opens
+   "Under Definition 1 **with Gaussian level noise**". Gaussianity of η is
+   assumed, not given. Under NON-Gaussian η the headline claim is false:
+   if T′=0 the adversary's φ_k is exactly Gaussian while the true φ_k is not,
+   so `τ²_j = 0` becomes **refutable**. Decision needed: (a) add Gaussianity to
+   Def. 1 / Prop 1's hypotheses and own the restriction, or (b) keep the general
+   model and weaken Prop 1's conclusion for non-Gaussian η. Practically the
+   result survives either way (nobody estimates 4th cumulants at K=10) — but
+   that argument must be *made*, not assumed.
+
+3. **Interval claim is an outer bound stated as exact (SUPPLEMENT).** "τ²_j is
+   only constrained to `[0, min_k (Σ_k)_jj]`" — the matrix constraint
+   `T′ ⪯ Σ_k` is stronger than its diagonal restriction, so the identified set
+   may be smaller. Impossibility survives (T and 0 are both in `I`); the
+   interval sentence should be labelled as the outer bound it is.
+
+**Berry–Esseen note.** The proof's final paragraph closes the higher-moment
+escape by arguing φ_k is an average of n_k i.i.d. contributions. But
+`φ_k = μ + η_k + ε_k + ξ_k` — only ε and ξ are averages. η is NOT, and it is
+exactly what carries the surviving cumulants (Gaussians have none above order
+2). The argument sterilises the wrong terms. A Gaussian-shift argument
+(η′ = η+G, V_k′ = V_k−Δ) is valid but only shifts T *upward*, so it does not
+rescue the τ²=0 claim either. **Do not accept an AI-written repair of this
+without a human check — one was attempted this session and contained a subtle
+error (see item 2).**
+
 ## KNOWN WEAKNESSES (do not paper over)
 
 - Props 1–2 are classical machinery transplanted; Prop 3 is **informal** (a rate,
