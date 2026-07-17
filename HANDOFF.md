@@ -228,16 +228,44 @@ arithmetically real. "Overstates threefold" most naturally reads as "reports 3×
 the truth" (=0.15), which Table 1 does not support. Pick one framing and grep
 for consistency across abstract / intro / results.
 
-## Prop 2 — NOT YET AUDITED (next theory task)
+## PROP 2 — AUDITED 2026-07-17 (2 defects; needs advisor, like Prop 1)
 
-Nobody has checked Prop 2. Known suspects to examine:
-- Bootstrap consistency (Assumption 2b) appears only in the proof and §4
-  discussion, not in Prop 2's statement. Consider adding it as an explicit
-  hypothesis.
-- Prop 2(iii) claims consistency "as K → ∞ given consistent V̂_k", but the proof
-  needs **R, B → ∞** for V̂ consistency, while the protocol runs R=3–5, B=6–20.
-  Prop 3 covers the finite-(R,B) bias so the paper is internally honest, but
-  Prop 2(iii) should say "as K, R, B → ∞" or cross-reference Prop 3.
+**Finding 1 — bootstrap consistency is used but never assumed. SAME DEFECT AS
+PROP 1 (proof assumes more than the hypotheses grant).**
+- Prop 2 states: "Under Definition 1 and Assumption 2: ... (ii) the spread
+  across bootstrap replicates estimates the combined local noise..."
+- Proof of (ii) uses: "**under bootstrap consistency for the attribution
+  functional** the resampling variance satisfies Var*(ε) = σ(1+o_P(1))".
+- Assumption 2 says only: "Each client **can** (a) rerun ... R ≥ 2 seeds ...
+  (b) rerun ... B ≥ 2 bootstrap resamples." That is a **capability**
+  assumption. It contains no consistency hypothesis at all.
+- §4 prose asserts "Part (b) ... **presumes** the nonparametric bootstrap is
+  consistent". **It does not.** The paper misdescribes its own assumption.
+
+  Fix options for [ADV]: (a) add bootstrap consistency as an explicit
+  hypothesis (Assumption 2(c) / 2′) and cite it in Prop 2(ii); or (b) argue it
+  already follows from Assumption 1 ("the attribution statistic is an average
+  of n_k i.i.d. contributions") — the bootstrap for a **sample mean** is
+  classical, and the code computes `np.abs(sv).mean(axis=0)`, i.e. mean|SHAP|,
+  which IS a plain average. If (b) holds, the §4 worry about
+  "non-Hadamard-differentiable functionals" and the "|·| kink" may be aimed at
+  the wrong statistic (|mean φ| vs mean|φ|) and should be rewritten or dropped.
+  ⚠️ Do not resolve this from an AI pass — it is exactly the class of question
+  both Prop 1 and this finding show we get wrong.
+  Mitigating: bootstrap validity was tested empirically (`hole2`, ratio
+  1.072±0.040, no failure). The gap is formal, not (apparently) practical.
+
+**Finding 2 — Prop 2(iii) hides its own requirement.**
+Statement: "given consistent V̂_k ... consistently estimable **as K → ∞**".
+Proof: "preserving consistency **provided R, B → ∞**". The protocol runs
+R=3–5, B=6–20, so the claim never applies at the operating point. Prop 3 covers
+the finite-(R,B) bias, so the paper is internally honest — but (iii) invites the
+reader to think consistency licenses the actual protocol. Fix: state
+"as K, R, B → ∞" or cross-reference Prop 3 from the statement. One-line edit;
+put it in the same advisor email thread.
+
+**Finding 3 — (i) is clean.** Unbiasedness of ω̂ for any R ≥ 2 is elementary
+and correct. No action.
 
 ## KNOWN WEAKNESSES (do not paper over)
 
