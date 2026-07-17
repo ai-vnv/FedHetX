@@ -154,11 +154,31 @@ A step-by-step read of Prop 1 turned up three problems. The core argument
    estimated across clients, hopeless at cross-silo K — but that argument must
    be *made*, not assumed.
 
-3. **Interval claim is an outer bound stated as exact (SUPPLEMENT).** "τ²_j is
-   only constrained to `[0, min_k (Σ_k)_jj]`" — the matrix constraint
-   `T′ ⪯ Σ_k` is stronger than its diagonal restriction, so the identified set
-   may be smaller. Impossibility survives (T and 0 are both in `I`); the
-   interval sentence should be labelled as the outer bound it is.
+3. **Interval claim is an outer bound stated as exact (SUPPLEMENT) — now with a
+   verified counterexample.** The proof says "τ²_j is *only* constrained to
+   `[0, min_k (Σ_k)_jj]`", implying every point is attainable. **False for d>1.**
+   `T′ ⪯ Σ_k` is a *matrix* constraint; off-diagonals bind across clients.
+
+   Counterexample (d=2, K=2), computed here 2026-07-17:
+   ```
+   Σ₁ = [1.00  0.99; 0.99  1.00]   Σ₂ = [1.01 -0.99; -0.99  1.01]   (both PSD)
+   outer bound  min_k (Σ_k)₁₁              = 1.0000
+   true max T′₁₁ over I (bisection, 2x2)   = 0.0225   <-- 44x smaller
+   witness T′ = [0.02246 0.00256; 0.00256 0.00256]; S₁−T′ has a zero eigenvalue
+   ```
+   Mechanism: forcing T′₁₁ → (Σ₁)₁₁ makes Σ₁−T′ have a zero diagonal entry, so
+   PSD-ness zeroes its whole first row/column, pinning T′₁₂ = 0.99 — which then
+   violates T′ ⪯ Σ₂ (off-diagonal −0.99). Scalars being totally ordered makes
+   the interval's *endpoint* well-defined, not its interior *attainable*.
+
+   Fix: report the interval as an **outer bound** only. Exact per-feature bounds
+   need an SDP over `I`. Fig. 2 is d=1, where interval = identified set, so it
+   is unaffected. Impossibility itself survives (T and 0 are both in `I`).
+
+   ⚠️ **Verification status:** computed by grid + bisection with an explicit
+   witness. **No SDP solver was used** (cvxpy is not installed here). If any
+   text claims "verified by SDP with two independent solvers", that claim is
+   FALSE and must not enter the manuscript.
 
 **Berry–Esseen note.** The proof's final paragraph closes the higher-moment
 escape by arguing φ_k is an average of n_k i.i.d. contributions. But
