@@ -360,8 +360,8 @@ Fig.~\ref{fig:i2} reports the outcome. Both injected features are recovered with
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_adult.pdf}
-% AUTHOR: rewrite this caption in your words to match the corrected figure.
-\caption{Real-data audit on Adult by occupation (no injection), features ordered by the true (oracle) $I^2$. \textsc{FedHetX}'s $\hat I^2$ (blue) tracks the true oracle $I^2$ (black) across features at Spearman $0.77$, whereas the naive normalised dispersion (grey bars) tracks it at $0.28$: e.g.\ \texttt{capital-gain} carries the highest naive dispersion but only a borderline true $I^2\!\approx\!0.39$, while \texttt{sex} has negligible naive dispersion yet a substantial true $I^2$. The decomposition recovers the true signal fraction; naive dispersion does not.}
+% AUTHOR: rewrite this caption in your words to match the figure.
+\caption{Real-data audit on Adult by occupation (no injection). Each point is a feature; the axis is the true (oracle) $I^2_j$. \emph{Left:} \textsc{FedHetX}'s $\hat I^2_j$ tracks the truth, hugging the diagonal (Spearman $\rho{=}0.77$). \emph{Right:} the naive normalised dispersion does not ($\rho{=}0.28$). \texttt{capital-gain} carries the highest naive dispersion but only a borderline true $I^2\!\approx\!0.39$; \texttt{sex} has negligible naive dispersion yet a substantial true $I^2$. The decomposition recovers the true signal fraction; naive dispersion does not.}
 \label{fig:i2}
 \end{figure}
 
