@@ -27,19 +27,30 @@ from the submission bundle** (it discusses authorship).
 every table and figure to the command that makes it. Seeds are fixed; re-running
 reproduces the values. If a number looks convenient, re-run it.
 
-**5. ⚠️ THE `capital-gain` FLAGSHIP ANECDOTE IS A SEED ARTIFACT (found 2026-07-18).**
-The paper's one real-data utility demonstration — `capital-gain` "correctly"
-getting Î²=0.01 and not being flagged — holds **only on seed 0**. Re-running the
-released code across seeds gives Î² ∈ [0.009, 0.779]; it is flagged on 2/5 seeds at
-the paper's R=3,B=6 and 3/5 at the recommended R=5,B=10. seed-0/R3B6 reproduces the
-paper's 0.010 exactly, so the harness is correct — the number is just cherry-picked,
-and `capital-gain` is not an injected feature so there is no ground truth that its
-true Î² is ~0. This is submission-blocking and contradicts §7.3's own stability
-claim ("unstable features sit at Î² ≤ 0.41"). Evidence: `results/cg_sweep.json`,
-`results/stability_sweep.json`; driver `code/cg_sweep.py`. Fix options: report the
-Î² distribution honestly over ≥20 seeds, and/or add a noise-only injected feature
-(high within-client variance, zero between-client shift → ground-truth Î²=0) for a
-*stable* replacement anecdote. Do NOT keep presenting the seed-0 value as "correct."
+**5. ⚠️ THE `capital-gain` FLAGSHIP ANECDOTE IS A SEED ARTIFACT — AND LIKELY
+INVERTED (found 2026-07-18).** The paper's one real-data utility demonstration —
+`capital-gain` "correctly" getting Î²=0.01 and not being flagged — holds **only on
+seed 0**. Across seeds Î² ∈ [0.009, 0.779]; flagged 2/5 at the paper's R=3,B=6,
+3/5 at the recommended R=5,B=10, and **7/15 in the 15-seed sweep (mean Î²=0.35)**.
+seed-0/R3B6 reproduces the paper's 0.010 exactly, so the harness is correct — the
+number is the low tail of a distribution. Worse: **capital-gain IS genuinely heterogeneous — confirmed at the population
+level** (`results/capgain_oracle.json`): raw data mean 217→2,746 (12.6×),
+frac-nonzero 3.5%→13.5% (KW p≈2e-150); in explanation space θ_k spans
+0.045→0.109 (2.4×) with SNR 264× over explainer noise and R²=0.915 on each
+occupation's capital-gain prevalence. True τ² ≈ 4.4e-4 > 0; at the audit's
+25-instance budget the true I² ≈ 0.17 (moderate). So the paper's celebrated
+unflagged verdict (Î²=0.01, "almost entirely finite-sample noise") is a **false
+negative**, the naive #2 ranking was partly right, and the 15-seed mean Î²=0.35
+with swings [0.04,0.78] is the estimator oscillating around a moderate truth it
+cannot resolve at K=10 with noisy v̂. Also: the *injected* feature `hours-per-week` is itself missed
+on 2/15 seeds (Î² range 0.155–0.925), so "both injected features are recovered" is
+seed-dependent too; `education-num` is the one robust success (15/15).
+Evidence: `results/cg_sweep.json`, `results/stability_sweep.json`,
+`results/capgain_oracle.json` (population-level θ_k check),
+`results/noise_probe.json` (constructed τ²=0 probe; specificity held on seed 0).
+A warning comment now sits above the §7.3 paragraph in `main.tex`, and the
+`REWRITE_WORKSHEET.md` Results block has a RETRACTED entry with the honest facts
+to write instead. Do NOT restate the seed-0 value as "correct."
 
 ---
 

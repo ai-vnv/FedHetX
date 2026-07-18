@@ -334,6 +334,23 @@ Finally, the finite-$(R,B)$ bias predicted by Proposition~\ref{cor:rbbias} is co
 
 \subsection{Q3: Real data---Adult Census by occupation} We evaluate on the Adult Census Income benchmark ($48{,}842$ records), partitioning clients by \emph{occupation} to obtain $K{=}10$ natural, size-imbalanced silos ($n_k$ from $1{,}490$ to $6{,}172$). A single \textsc{HistGradientBoosting} classifier is trained as the shared global model $f$ (test accuracy $0.86$); each client explains $f$ on its local records with KernelSHAP ($m{=}100$ coalitions), reporting mean-absolute attribution per feature. \textsc{FedHetX} runs $R{=}3$ reseeded and $B{=}6$ bootstrap replications per client (Assumption~\ref{ass:replication}). To obtain \emph{verifiable} ground truth on real data, we inject a controlled covariate shift (scaling by $1.8$) into two features---\texttt{hours-per-week} and \texttt{education-num}---for a random half of the clients, making them genuinely heterogeneous by construction; all other features retain whatever natural heterogeneity the data contains.
 
+% ============================================================================
+% WARNING (2026-07-18, do not delete until the paragraph below is rewritten):
+% The capital-gain claim below is UNSUPPORTED and likely INVERTED.
+%  - I2=0.01 is the low tail of a seed distribution: over 15 seeds at R=5,B=10
+%    capital-gain has I2 mean 0.35, range [0.04,0.78], flagged 7/15
+%    (results/stability_sweep.json, results/cg_sweep.json).
+%  - CONFIRMED by the population-level oracle (results/capgain_oracle.json):
+%    per-client theta_k for capital-gain spans 0.045->0.109 (2.4x), SNR 264x
+%    over explainer noise, R^2=0.915 on each occupation's capital-gain
+%    prevalence. True tau^2 > 0; true I2 at the audit's 25-instance budget
+%    ~ 0.17 (moderate). "Almost entirely finite-sample noise" is FALSE and
+%    the unflagged runs are false negatives at that budget.
+%  - "Both injected features are recovered" is also seed-dependent:
+%    hours-per-week is missed on 2/15 seeds (I2 range 0.155-0.925).
+% See results/capgain_oracle.json and HANDOFF.md item 5. Rewrite from
+% REWRITE_WORKSHEET.md ("RETRACTED" block) -- report seed distributions.
+% ============================================================================
 Fig.~\ref{fig:i2} reports the outcome. Both injected features are recovered with $\hat I^2 > 0.88$ and $p_{\mathrm{adj}} < 10^{-3}$. The decisive contrast is \texttt{capital-gain}: it carries the second-largest \emph{naive} dispersion of any feature, so an aggregation-based audit would rank it among the most heterogeneous---yet its disagreement is almost entirely finite-sample noise (the feature is sparse, near-zero for most records), and \textsc{FedHetX} correctly assigns it $\hat I^2 = 0.01$ with a $Q$-test that is not significant after Benjamini--Hochberg ($p_{\mathrm{adj}} = 0.32$). The remaining features show substantial genuine heterogeneity across occupations, which is plausible: income drivers differ by trade. The experiment runs end-to-end in $23$s on a laptop CPU.
 
 \begin{figure}[t]

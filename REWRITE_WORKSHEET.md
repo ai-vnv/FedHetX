@@ -101,7 +101,20 @@ citation for the aggregation practice if one genuinely exists.
   oracle +0.001, 0.92. Paired test: REML's **RMSE** edge is real (t=−3.5); its
   **bias** edge is not (t=−0.4).
 - Q2: DL truncates τ̂²→0 in 16.3% of K=5 federations; KH lifts μ-coverage 85.8→91.3%.
-- Adult: `capital-gain` 2nd-highest naive dispersion, I²=0.010, not flagged.
+- ~~Adult: `capital-gain` 2nd-highest naive dispersion, I²=0.010, not flagged.~~
+  **RETRACTED 2026-07-18 — do NOT write this claim.** The I²=0.010 is the low tail
+  of a seed distribution (15 seeds at R=5,B=10: mean 0.35, range 0.04–0.78, flagged
+  7/15; `results/stability_sweep.json`), AND the raw data shows capital-gain is
+  genuinely heterogeneous across occupations (mean 217→2,746, 12.6×; frac-nonzero
+  3.5%→13.5%; KW p≈2e-150), so the true τ² is very likely > 0 and the unflagged
+  runs are FALSE NEGATIVES. The honest facts to write instead: (a) the audit's
+  per-feature verdicts at K=10, small B are unstable on sparse features — report
+  distributions over seeds, not single runs; (b) the injected feature
+  `hours-per-week` itself is missed on 2/15 seeds (I² range 0.155–0.925) — a
+  stronger small-K power caveat than the current draft makes; (c) `education-num`
+  (injected) is the robust success: 15/15, I² 0.946–0.980; (d) see
+  `results/capgain_oracle.json` and `results/noise_probe.json` (in flight
+  2026-07-18) for the population-level check and the constructed-null probe.
 - MNIST/FedAvg/IG: injected region I²=0.89, p=7.9e-18, rank 1/49. But 9/25 flags
   land on negligible-magnitude regions → magnitude gate fixes it (9→0 at g=0.05).
 - Stability: Jaccard 0.62 raw → 0.83 with the rule. **Mitigated, not cured.**
