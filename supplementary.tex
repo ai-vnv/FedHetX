@@ -7,8 +7,10 @@
 \usepackage{graphicx}
 \graphicspath{{figs/}}
 \usepackage{amsmath,amssymb}
+\usepackage{amsthm}
 \usepackage{caption}
 \usepackage{booktabs}
+\newtheorem{proposition}{Proposition}
 \frenchspacing
 \title{Supplementary Material\\\emph{Federated Explanations Are a Meta-Analysis:\\Separating Signal from Noise in Client Disagreement}}
 \date{}
@@ -135,28 +137,82 @@ Fix a feature $j$ and a client $k$; write $\omega_{k,j}:=\Omega_{k,jj}/m_k$ and 
 
 \emph{(iii) Heterogeneity.} Given $\hat v_{k,j}\xrightarrow{P}v_{k,j}$, the per-feature observations obey $\bar\phi_{k,j}\sim(\mu_j,\,\tau^2_j+v_{k,j})$ with $v_{k,j}$ now known up to $o_P(1)$. The DerSimonian--Laird and REML estimators are consistent for $\tau^2_j$ as $K\to\infty$ with known within-unit variances (Viechtbauer 2005). Substituting $\hat v_{k,j}$ for $v_{k,j}$ perturbs each per-client moment/likelihood contribution; since the estimating equation is continuously differentiable in the $\{v_{k,j}\}$ on a neighbourhood of the truth (Assumption of Prop.~3) and $\max_k|\hat v_{k,j}-v_{k,j}|\xrightarrow{P}0$ as $R,B\to\infty$, the induced perturbation of the root $\hat\tau^2_j$ is $o_P(1)$. Hence $\tau^2_j$ is identifiable and consistently estimable in the joint limit $K,R,B\to\infty$; at finite $(R,B)$ the residual is the $O(1/\min(R,B))$ bias of Prop.~3. This establishes (iii). \hfill$\square$
 
-\section{Derivation for Proposition 3 (informal)}
-Write $\hat v_{k,j}=v_{k,j}+\delta_{k,j}$ with $\psi_{k,j}:=\mathrm{Var}(\delta_{k,j})$.
-Since $\hat u_{k,j}$ and $\hat\omega_{k,j}$ are sample variances of $B$ and $R$
-asymptotically-Gaussian replicates,
+\section{Finite-$(R,B)$ plug-in bias (Proposition 3)}
+We sharpen the informal rate into a finite-sample statement for the
+DerSimonian--Laird (DL) estimator, and delimit the regime in which it holds. Write
+the DL estimate as a function of the plugged-in within-client variances,
 \[
-\psi_{k,j} \;=\; \frac{2(\sigma_{k,j}+\omega_{k,j})^2}{B-1} \;+\; \frac{2\omega_{k,j}^2}{R^2(R-1)}
+T(v;\,y)=\frac{Q(v;y)-(K-1)}{C(v)},\quad
+Q=\textstyle\sum_k \frac{(y_k-\bar y_w)^2}{v_k},\;\;
+C=\textstyle\sum_k \frac1{v_k}-\frac{\sum_k v_k^{-2}}{\sum_k v_k^{-1}},
+\]
+$\bar y_w=\sum_k v_k^{-1}y_k/\sum_k v_k^{-1}$, and $\hat v_{k}=v_{k}+\delta_{k}$ from the
+$R$ reseeds and $B$ bootstraps, with (as above)
+\[
+\psi_{k} \;=\; \mathrm{Var}(\delta_k)\;=\;\frac{2(\sigma_{k}+\omega_{k})^2}{B-1} + \frac{2\omega_{k}^2}{R^2(R-1)}
 \;=\; O\!\left(\tfrac{1}{\min(R,B)}\right).
 \]
-The random-effects weight $w(v)=(\tau^2_j+v)^{-1}$ is convex with
-$w''(v)=2(\tau^2_j+v)^{-3}$, so a second-order expansion gives
-$\mathbb{E}[w(\hat v_{k,j})] = w(v_{k,j}) + (\tau^2_j+v_{k,j})^{-3}\psi_{k,j} + o(\psi_{k,j})$.
-Propagating through the DL/REML estimating equation for $\hat\tau^2_j$,
-\[
-\mathbb{E}[\hat\tau^2_j]-\tau^2_j \;=\; \sum_k c_k \psi_{k,j} + o\big(\max_k \psi_{k,j}\big)
-\;=\; O\!\left(\tfrac{1}{\min(R,B)}\right),
-\]
-with $c_k$ depending only on $\{\tau^2_j, v_{k,j}\}$.
 
-\emph{Caveats.} This establishes the rate only. It assumes the estimating equation
-is smooth in a neighbourhood of $\{v_{k,j}\}$, leaves the $c_k$ unspecified, and is
-not a uniform non-asymptotic bound. It should be read as a conjecture supported by
-the empirical constancy of $|\text{bias}|\cdot\min(R,B)$, not as a theorem.
+\setcounter{proposition}{2}
+\begin{proposition}[Finite-$(R,B)$ bias of DL; interior regime]\label{prop:rbbias-thm}
+Fix a feature and suppress $j$. Assume \emph{(i)} $\tau^2$ is bounded away from the
+truncation boundary of the moment estimator and $\sigma_k\ge\sigma_{\min}>0$ for all $k$,
+so that neither the $\hat\tau^2$-at-$0$ truncation nor the
+$\hat v=\max(\hat u-\hat\omega,0)+\hat\omega/R$ truncation is active with probability
+approaching one; \emph{(ii)} the replicate contributions have finite fourth moments;
+\emph{(iii)} $R,B\ge2$. Then, with $\delta_k$ independent across $k$ and
+$\mathbb E[\delta_k]=o(\psi_k)$,
+\[
+\boxed{\;\mathbb{E}[\hat\tau^2_{\mathrm{DL}}]-\tau^2
+=\tfrac12\sum_{k} \mathbb{E}_y\!\big[\partial^2_{v_k} T(v;y)\big]\,\psi_{k}
+\;+\;O\!\big(\min(R,B)^{-3/2}\big),\;}
+\]
+whose leading term is $O(1/\min(R,B))$ with a constant fixed by $\{\tau^2,\sigma_k,\omega_k\}$.
+In particular, when $v$ is \emph{known} ($\psi_k=0$) the estimator is exactly unbiased,
+$\mathbb E_y[T(v;y)]=\tau^2$.
+\end{proposition}
+
+\emph{Proof sketch.} Exact unbiasedness with known $v$ (classical: $\mathbb E[Q]=(K-1)+\tau^2C$)
+removes the $\delta=0$ term. Under (i) $T$ is thrice continuously differentiable in $v$ on a
+neighbourhood of the truth ($C(v)$ and each $v_k$ bounded from $0$), so a second-order Taylor
+expansion in $\delta$ with $\mathbb E[\delta_k]=o(\psi_k)$, $\mathrm{Var}\,\delta_k=\psi_k$, and
+independence across $k$ leaves the diagonal curvature term
+$\tfrac12\sum_k\partial^2_{v_k}T\cdot\psi_k$ after taking $\mathbb E_y$. Finite fourth moments
+give $\mathbb E|\delta_k|^3=O(\psi_k^{3/2})$, bounding the Lagrange remainder by
+$O(\min(R,B)^{-3/2})$. \hfill$\square$
+
+\emph{Numerical confirmation} (\texttt{code/prop3\_verify.py}, \texttt{results/prop3\_verify.json};
+$K{=}20$, Monte-Carlo over the full replication pipeline). In the clean regime
+($\tau^2{=}0.5$, $\sigma_k$ bounded from $0$; $15{,}000$ reps), the known-$v$ bias is
+$\le 6\times10^{-3}$ (unbiasedness), the predicted leading term matches the observed plug-in
+bias to within ${\approx}5\%$ at the operating budgets and ${\approx}15\%$ at the largest, and
+$|\text{bias}|\cdot\min(R,B)$ is constant at ${\approx}0.54$, confirming the $1/\min(R,B)$ rate:
+\begin{center}\small
+\begin{tabular}{lccccc}
+$(R,B)$ & $(3,6)$ & $(5,10)$ & $(8,16)$ & $(12,24)$ & $(20,40)$\\\hline
+observed bias & $.179$ & $.105$ & $.068$ & $.048$ & $.027$\\
+predicted (leading) & $.186$ & $.104$ & $.063$ & $.041$ & $.024$\\
+$|\text{bias}|{\cdot}\min(R,B)$ & $.538$ & $.525$ & $.545$ & $.579$ & $.537$\\
+\end{tabular}
+\end{center}
+
+\emph{Regime caveat (important, and stronger than the informal version admitted).}
+Assumption~(i) is not cosmetic. Two truncations, both active at the paper's small-$K$/
+sparse-feature operating points, break the clean rate:
+\begin{itemize}
+\item If $\tau^2$ is small relative to the within-client variance (large $v$, small $K$), the
+$\hat\tau^2$-at-$0$ truncation alone biases the estimate upward by an $O(1)$-in-$(R,B)$ amount
+(numerically, $+0.04$ at $\tau^2{=}0.05$, $\sigma_k{\approx}0.45$) even with $v$ \emph{known}.
+\item If $\sigma_k$ is comparable to the replication-noise scale, $\hat u-\hat\omega$ is often
+negative and $\max(\cdot,0)$ injects a positive bias in $\hat v$ that is roughly \emph{flat}
+in $\min(R,B)$ (numerically $|\text{bias}|\cdot\min(R,B)$ \emph{grows} $0.05\!\to\!0.26$).
+\end{itemize}
+Thus the $1/\min(R,B)$ rate is an interior-regime statement; a sparse feature with small
+sampling variance---precisely the \texttt{capital-gain} regime---can carry a slower,
+truncation-driven bias, which is consistent with the seed-instability of its $\hat\tau^2$
+reported in the main text. We state the proposition for the interior regime and flag the
+boundary behaviour rather than papering over it. A uniform bound covering the truncation
+boundary, and the analogous REML statement, are left open.
 
 \section{Robustness: second benchmark and second explainer}
 We repeat the audit on German Credit (\textsc{credit-g}, $K{=}6$ silos by loan
