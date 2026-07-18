@@ -42,10 +42,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import estimators as E
 import real_data_experiment as RD
 
-PROBE_P = 0.08          # sparsity: P(nonzero), like capital-gain (~8% nonzero)
-PROBE_MU, PROBE_SIG = 8.5, 1.0   # lognormal params for nonzero values (~e^8.5=4900)
-PROBE_HALF = 5000.0     # half-saturation of the model's probe response
-W = 0.15                # weight of the probe channel in the shared model
+PROBE_P = 0.06          # sparsity: P(nonzero); sparser -> noisier local mean|SHAP|
+PROBE_MU, PROBE_SIG = 8.5, 1.4   # lognormal params for nonzero values (heavier tail)
+PROBE_HALF = 2000.0     # half-saturation of the model's probe response (steeper g)
+W = 0.45                # weight of the probe channel: large magnitude -> high naive
+                        # dispersion from sampling, while the probe's DISTRIBUTION is
+                        # identical across clients so true tau^2 = 0 by construction.
 
 
 def g(v):
