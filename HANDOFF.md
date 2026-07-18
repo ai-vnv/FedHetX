@@ -27,6 +27,20 @@ from the submission bundle** (it discusses authorship).
 every table and figure to the command that makes it. Seeds are fixed; re-running
 reproduces the values. If a number looks convenient, re-run it.
 
+**5. ⚠️ THE `capital-gain` FLAGSHIP ANECDOTE IS A SEED ARTIFACT (found 2026-07-18).**
+The paper's one real-data utility demonstration — `capital-gain` "correctly"
+getting Î²=0.01 and not being flagged — holds **only on seed 0**. Re-running the
+released code across seeds gives Î² ∈ [0.009, 0.779]; it is flagged on 2/5 seeds at
+the paper's R=3,B=6 and 3/5 at the recommended R=5,B=10. seed-0/R3B6 reproduces the
+paper's 0.010 exactly, so the harness is correct — the number is just cherry-picked,
+and `capital-gain` is not an injected feature so there is no ground truth that its
+true Î² is ~0. This is submission-blocking and contradicts §7.3's own stability
+claim ("unstable features sit at Î² ≤ 0.41"). Evidence: `results/cg_sweep.json`,
+`results/stability_sweep.json`; driver `code/cg_sweep.py`. Fix options: report the
+Î² distribution honestly over ≥20 seeds, and/or add a noise-only injected feature
+(high within-client variance, zero between-client shift → ground-truth Î²=0) for a
+*stable* replacement anecdote. Do NOT keep presenting the seed-0 value as "correct."
+
 ---
 
 ## What this paper is
@@ -50,10 +64,11 @@ identifiability (Prop 2), and gives an informal finite-replication bias rate
 | References (25) | ✅ all verified vs doi.org / CrossRef / arXiv; 0 fabricated |
 | Figures / tables / labels / refs | ✅ audited clean (`code/audit_tex.py`) |
 | **Manuscript prose** | ❌ **AI-written — SUBMISSION BLOCKER** |
-| **Propositions 1–2 verified** | ❌ **never checked by a human** |
+| **Prop 1–2 statements corrected** | ⚠️ statements/proofs fixed 2026-07-18 (Gaussian hyp., outer-bound interval, explicit Assumption 2(c), K,R,B limit); **still need human sign-off** |
+| **`capital-gain` anecdote** | ❌ **seed artifact — SUBMISSION BLOCKER (found 2026-07-18)** |
 | **AAAI kit + 7-page limit** | ❌ ~1 page over; kit not installed |
 | Advisor meeting | ❌ never happened (was required at Phase 0) |
-| **Science rating** | **7.5/10** |
+| **Science rating** | **7.5/10 → revise down until `capital-gain` is resolved** |
 | **Submittable** | **NO** |
 
 ---

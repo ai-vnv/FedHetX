@@ -1,0 +1,71 @@
+{
+  "R3B6": {
+    "age": [
+      true,
+      0.88
+    ],
+    "education-num": [
+      true,
+      0.961
+    ],
+    "hours-per-week": [
+      true,
+      0.884
+    ],
+    "capital-gain": [
+      false,
+      0.01
+    ],
+    "capital-loss": [
+      false,
+      0.08
+    ],
+    "workclass": [
+      true,
+      0.66
+    ],
+    "marital-status": [
+      true,
+      0.714
+    ],
+    "sex": [
+      true,
+      0.713
+    ]
+  },
+  "R5B10": {
+    "age": [
+      true,
+      0.848
+    ],
+    "education-num": [
+      true,
+      0.95
+    ],
+    "hours-per-week": [
+      true,
+      0.919
+    ],
+    "capital-gain": [
+      true,
+      0.779
+    ],
+    "capital-loss": [
+      false,
+      0.252
+    ],
+    "workclass": [
+      true,
+      0.769
+    ],
+    "marital-status": [
+      true,
+      0.838
+    ],
+    "sex": [
+      true,
+      0.725
+    ]
+  },
+  "agreement": "7/8"
+}
