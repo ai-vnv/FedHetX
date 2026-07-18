@@ -27,18 +27,20 @@ from the submission bundle** (it discusses authorship).
 every table and figure to the command that makes it. Seeds are fixed; re-running
 reproduces the values. If a number looks convenient, re-run it.
 
-**6. ⚠️ I² DOES NOT TRACK TRUE HETEROGENEITY ON REAL DATA (found 2026-07-18).**
-Natural-heterogeneity tests (no injection) with a near-oracle θ_k ground truth:
-on UCI Heart (K=4) and Adult-by-occupation (K=10), naive dispersion tracks the true
-between-site attribution heterogeneity at Spearman **+0.82 / +0.91**, but FedHetX
-**I² tracks it at −0.03 / −0.13** — no tracking, at BOTH client counts. Per-feature:
-`sex` (lowest true het) gets I²=0.82 (false positive); `capital-gain` (2nd-highest)
-gets I²=0.27 (false negative). Cause: I²=τ²/(τ²+v̄) is confounded by cross-feature
-within-site variance — the scale-free pathology (Rücker) now shown on tabular real
-data. The paper's core practical claim (use I² instead of naive dispersion) is
-UNSUPPORTED on real data here. Fair-check still open: a proper oracle-I² (needs true
-v̄ via large bootstraps). Evidence: `results/heart_natural.json`,
-`results/adult_natural.json`; code `heart_experiment.py`, `adult_natural.py`.
+**6. ✅ I² DOES TRACK TRUE HETEROGENEITY ON REAL DATA — earlier negative RETRACTED
+(resolved 2026-07-18).** An in-session claim that "I² fails on real data" was MY
+METRIC ERROR: it compared I² (a signal *fraction*, τ²/(τ²+v̄)) against the θ-spread
+(a *magnitude*), which naive dispersion trivially tracks. The correct target is the
+true **oracle I²** = τ²_true/(τ²_true+v̄_true), built with a large-bootstrap estimate
+of the true within-site variance (`code/oracle_i2.py`, `results/oracle_i2_adult.json`).
+Fair result (Adult, K=10, no injection, 4 seeds): **FedHetX I² tracks oracle I² at
+Spearman +0.77 ± 0.05, vs naive +0.28 ± 0.10** (mean |I² error| 0.13). The method's
+core claim IS supported on real data. `capital-gain`'s true oracle I² = 0.39
+(BORDERLINE) — so it is neither the paper's "≈0, correctly not flagged" nor the
+earlier "false negative"; both framings used the wrong metric. NOTE: the Heart (K=4)
+`heart_natural.json` / Adult `adult_natural.json` negatives used the flawed magnitude
+metric — treat them as SUPERSEDED by oracle_i2_adult.json; redo Heart with the fair
+metric before any use.
 
 **5. ⚠️ THE `capital-gain` FLAGSHIP ANECDOTE IS A SEED ARTIFACT — AND LIKELY
 INVERTED (found 2026-07-18).** The paper's one real-data utility demonstration —
