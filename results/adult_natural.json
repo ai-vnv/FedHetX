@@ -1,0 +1,76 @@
+{
+  "config": {
+    "dataset": "adult-occupation-natural",
+    "K": 10,
+    "injection": "NONE",
+    "R": 5,
+    "B": 10,
+    "per_client": 25
+  },
+  "features": [
+    {
+      "feature": "age",
+      "I2": 0.6377679398254122,
+      "naive": 0.011195094469570878,
+      "oracle_theta_sd": 0.009177182151607132
+    },
+    {
+      "feature": "education-num",
+      "I2": 0.8487128268213641,
+      "naive": 0.029195744612278824,
+      "oracle_theta_sd": 0.028193415369646018
+    },
+    {
+      "feature": "hours-per-week",
+      "I2": 0.6969993726491021,
+      "naive": 0.0076364294583466386,
+      "oracle_theta_sd": 0.007448977622631144
+    },
+    {
+      "feature": "capital-gain",
+      "I2": 0.27275772120807296,
+      "naive": 0.024224638511841534,
+      "oracle_theta_sd": 0.020716009518662527
+    },
+    {
+      "feature": "capital-loss",
+      "I2": 0.051944447934828886,
+      "naive": 0.006287632622653349,
+      "oracle_theta_sd": 0.00473277384466093
+    },
+    {
+      "feature": "workclass",
+      "I2": 0.6969708918328505,
+      "naive": 0.006421730467958627,
+      "oracle_theta_sd": 0.004391531325093257
+    },
+    {
+      "feature": "marital-status",
+      "I2": 0.7921554954977752,
+      "naive": 0.0214460574737595,
+      "oracle_theta_sd": 0.019221337428863994
+    },
+    {
+      "feature": "sex",
+      "I2": 0.8216629125913427,
+      "naive": 0.0011897567132417115,
+      "oracle_theta_sd": 0.0012614868656636586
+    }
+  ],
+  "tracking_spearman": {
+    "I2_vs_oracle": 0.11904761904761905,
+    "naive_vs_oracle": 0.9761904761904763
+  },
+  "runtime_s": 656.2204093933105,
+  "multiseed": {
+    "n_seeds": 5,
+    "mean": {
+      "I2_vs_oracle": -0.13333333333333336,
+      "naive_vs_oracle": 0.9142857142857144
+    },
+    "sd": {
+      "I2_vs_oracle": 0.1409395103518928,
+      "naive_vs_oracle": 0.08464947064110082
+    }
+  }
+}

@@ -27,6 +27,19 @@ from the submission bundle** (it discusses authorship).
 every table and figure to the command that makes it. Seeds are fixed; re-running
 reproduces the values. If a number looks convenient, re-run it.
 
+**6. ⚠️ I² DOES NOT TRACK TRUE HETEROGENEITY ON REAL DATA (found 2026-07-18).**
+Natural-heterogeneity tests (no injection) with a near-oracle θ_k ground truth:
+on UCI Heart (K=4) and Adult-by-occupation (K=10), naive dispersion tracks the true
+between-site attribution heterogeneity at Spearman **+0.82 / +0.91**, but FedHetX
+**I² tracks it at −0.03 / −0.13** — no tracking, at BOTH client counts. Per-feature:
+`sex` (lowest true het) gets I²=0.82 (false positive); `capital-gain` (2nd-highest)
+gets I²=0.27 (false negative). Cause: I²=τ²/(τ²+v̄) is confounded by cross-feature
+within-site variance — the scale-free pathology (Rücker) now shown on tabular real
+data. The paper's core practical claim (use I² instead of naive dispersion) is
+UNSUPPORTED on real data here. Fair-check still open: a proper oracle-I² (needs true
+v̄ via large bootstraps). Evidence: `results/heart_natural.json`,
+`results/adult_natural.json`; code `heart_experiment.py`, `adult_natural.py`.
+
 **5. ⚠️ THE `capital-gain` FLAGSHIP ANECDOTE IS A SEED ARTIFACT — AND LIKELY
 INVERTED (found 2026-07-18).** The paper's one real-data utility demonstration —
 `capital-gain` "correctly" getting Î²=0.01 and not being flagged — holds **only on
