@@ -166,7 +166,7 @@
     "I2_vs_oracle": -0.26666666666666666,
     "naive_vs_oracle": 0.7666666666666667
   },
-  "runtime_s": 326.9883530139923,
+  "runtime_s": 43.87371301651001,
   "multiseed": {
     "n_seeds": 5,
     "tracking_spearman_mean": {
