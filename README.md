@@ -10,7 +10,7 @@ Official research codebase and statistical library for **Federated Explanations 
 <p align="center">
   <img src="figs/fig_adult.png" width="850" alt="FedHetX Overview on Adult Census Income"/>
   <br>
-  <em>Figure 1: Empirical separation of genuine feature reliance differences ($\tau^2$) from finite-sample explainer noise ($v_k$) across 10 occupational silos on the Adult Census Income dataset. Standard cross-client dispersion (red) dramatically overstates disagreement on noisy features like capital-gain, whereas FedHetX (blue) isolates the true signal fraction ($I^2$).</em>
+  <em>Figure 1: Empirical separation of genuine feature reliance differences (τ²) from finite-sample explainer noise (vₖ) across 10 occupational silos on the Adult Census Income dataset. Standard cross-client dispersion (red) dramatically overstates disagreement on noisy features like capital-gain, whereas FedHetX (blue) isolates the true signal fraction (I²).</em>
 </p>
 
 ---
@@ -26,24 +26,28 @@ Current federated explainability (`FedXAI`) pipelines resolve this disagreement 
 <p align="center">
   <img src="figs/fig_nonident.png" width="750" alt="Unidentifiability of Single-Point Explanations"/>
   <br>
-  <em>Figure 2: The Unidentifiability Barrier. From a single point attribution per client (left), true heterogeneity ($\tau^2$) cannot be mathematically separated from local sampling noise ($v_k$) and explainer Monte Carlo noise ($\sigma^2_{\text{alg}}$). FedHetX restores identifiability via a lightweight local replication protocol (right).</em>
+  <em>Figure 2: The Unidentifiability Barrier. From a single point attribution per client (left), true heterogeneity (τ²) cannot be mathematically separated from local sampling noise (vₖ) and explainer Monte Carlo noise (σ²_alg). FedHetX restores identifiability via a lightweight local replication protocol (right).</em>
 </p>
 
 ### The Random-Effects Meta-Analysis Formulation
 
-We formalise federated explanation disagreement as a variance decomposition. For client $k \in \{1, \dots, K\}$ and feature $j$, the observed local attribution $\hat{\phi}_{k,j}$ is governed by a hierarchical random-effects model:
+We formalise federated explanation disagreement as a hierarchical variance decomposition. For client k in {1, ..., K} and feature j, the observed local point attribution is governed by a three-part additive error structure:
 
-$$\hat{\phi}_{k,j} = \theta_j + \eta_{k,j} + \varepsilon_{k,j} + \xi_{k,j}$$
+```math
+\hat{\phi}_{k,j} = \theta_j + \eta_{k,j} + \varepsilon_{k,j} + \xi_{k,j}
+```
 
-Where:
-- $\theta_j$: The true global average attribution for feature $j$.
-- $\eta_{k,j} \sim \mathcal{N}(0, \tau_j^2)$: **True Cross-Client Heterogeneity** arising from genuine distribution shifts across client populations.
-- $\varepsilon_{k,j} \sim \mathcal{N}(0, v_{k,j})$: **Finite-Sample Noise** due to the limited dataset size ($n_k$) available locally at client $k$.
-- $\xi_{k,j} \sim \mathcal{N}(0, \sigma^2_{\text{alg}, k, j})$: **Algorithmic Explainer Noise** inherent to perturbation-based explainers (e.g., KernelSHAP sampling variance).
+Where each variance component represents a distinct physical mechanism:
+- **θⱼ (Global Average):** The true consensus attribution for feature j across the entire federation.
+- **ηₖ ~ N(0, τ²):** **True Cross-Client Heterogeneity** arising from genuine distribution shifts across distinct client populations.
+- **εₖ ~ N(0, vₖ):** **Finite-Sample Sampling Noise** arising from the limited local dataset size (nₖ) at client k.
+- **ξₖ ~ N(0, σ²_alg):** **Algorithmic Explainer Noise** inherent to Monte Carlo perturbation explainers such as KernelSHAP.
 
-Because the central server observes only $\hat{\phi}_{k,j}$, the true signal $\tau_j^2$ is **unidentifiable** without standard errors. `FedHetX` introduces a local replication budget of $(R, B)$ evaluations ($R$ explainer reseeds, $B$ data bootstraps) to estimate within-client variance $\hat{v}_{k,j}$, allowing the server to solve **Restricted Maximum Likelihood (`REML`)** profile score equations and compute the true signal fraction:
+Because the central server observes only the combined sum, the true signal variance τ² is strictly **unidentifiable** from standard aggregation payloads. `FedHetX` introduces a local replication budget of (R, B) evaluations (R explainer reseeds, B local data bootstraps) to estimate within-client variance vₖ, enabling the server to solve **Restricted Maximum Likelihood (`REML`)** profile score equations and compute the true signal fraction:
 
-$$I^2_j = \frac{\tau_j^2}{\tau_j^2 + v_{\text{typical}, j}}$$
+```math
+I^2_j = \frac{\tau_j^2}{\tau_j^2 + v_{\text{typical}, j}}
+```
 
 ---
 
@@ -76,22 +80,22 @@ for j in range(5):
 ## 📊 Comprehensive Empirical Benchmarks
 
 ### 1. Deep Learning Vision Audit (`MNIST FedAvg CNN`)
-We trained a convolutional neural network across $K=10$ non-IID Dirichlet partitions ($\alpha=0.1$) and decomposed `Integrated Gradients` attributions across $28 \times 28$ input pixels. When we injected a targeted $2\times$ intensity shift into a specific spatial patch for half the federation:
+We trained a convolutional neural network across K=10 non-IID Dirichlet partitions (α=0.1) and decomposed `Integrated Gradients` attributions across 28 × 28 input pixels. When we injected a targeted 2× intensity shift into a specific spatial patch for half the federation:
 
 <p align="center">
   <img src="figs/fig_mnist.png" width="820" alt="MNIST FedAvg Integrated Gradients Audit"/>
   <br>
-  <em>Figure 3: Deep Learning Vision Audit. While naive cross-client dispersion highlights spurious edge and background pixels driven by limited local sample sizes (middle), FedHetX ($I^2$) cleanly isolates the true injected heterogeneous region (right) with $p = 7.9 \times 10^{-18}$.</em>
+  <em>Figure 3: Deep Learning Vision Audit. While naive cross-client dispersion highlights spurious edge and background pixels driven by limited local sample sizes (middle), FedHetX (I²) cleanly isolates the true injected heterogeneous region (right) with p = 7.9 × 10⁻¹⁸.</em>
 </p>
 
 ### 2. Tabular Natural-Heterogeneity Benchmarks (`Adult Census` & `Bank Marketing`)
 Across large-scale real-world tabular federations where clients correspond to distinct occupations, `FedHetX` dramatically outperforms naive dispersion in tracking true underlying data differences:
 
-| Dataset | Federation Scale | Model & Explainer | Naive Dispersion vs. Oracle | FedHetX ($I^2$) vs. Oracle | Performance Gain |
+| Dataset | Federation Scale | Model & Explainer | Naive Dispersion vs. Oracle | FedHetX (I²) vs. Oracle | Performance Gain |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| **Adult Census Income** | $K=10$ Occupations | `HistGradientBoosting` + `KernelSHAP` | $\rho = +0.280$ | **$\rho = +0.768$** | **$2.7\times$ better tracking** |
-| **Bank Marketing** | $K=11$ Occupations | `HistGradientBoosting` + `KernelSHAP` | $\rho = +0.181$ | **$\rho = +0.301$** | **$+66\%$ better tracking** |
-| **Synthetic Federations** | $K=20$ Silos | Analytical Linear Model | AUROC $0.651$ | **AUROC $0.878$** | **$+22.7$ points AUROC** |
+| **Adult Census Income** | K=10 Occupations | `HistGradientBoosting` + `KernelSHAP` | ρ = +0.280 | **ρ = +0.768** | **2.7× better tracking** |
+| **Bank Marketing** | K=11 Occupations | `HistGradientBoosting` + `KernelSHAP` | ρ = +0.181 | **ρ = +0.301** | **+66% better tracking** |
+| **Synthetic Federations** | K=20 Silos | Analytical Linear Model | AUROC 0.651 | **AUROC 0.878** | **+22.7 points AUROC** |
 
 ---
 
@@ -101,7 +105,7 @@ Across large-scale real-world tabular federations where clients correspond to di
   <img src="figs/fig_calibration.png" width="410" alt="Statistical Coverage and Calibration"/>
   <img src="figs/fig_rb.png" width="410" alt="Replication Budget Phase Diagram"/>
   <br>
-  <em>Figure 4: (Left) Small-sample Knapp-Hartung intervals restore nominal $95\%$ coverage across cross-silo regimes ($K \in [5, 20]$), overcoming DerSimonian-Laird truncation bias. (Right) Phase diagram of the $(R, B)$ replication budget showing that modest local compute ($R=5, B=10$) achieves near-oracle estimation accuracy.</em>
+  <em>Figure 4: (Left) Small-sample Knapp-Hartung intervals restore nominal 95% coverage across cross-silo regimes (K in [5, 20]), overcoming DerSimonian-Laird truncation bias. (Right) Phase diagram of the (R, B) replication budget showing that modest local compute (R=5, B=10) achieves near-oracle estimation accuracy.</em>
 </p>
 
 ---
@@ -149,11 +153,13 @@ python code/make_figures.py
 
 ## 📡 Communication & Computational Overhead
 
-`FedHetX` operates as a non-intrusive post-hoc auditing layer without modifying the underlying federated training protocol. Each participating client $k$ transmits a compact tuple of length $2d + 1$ per explanation target:
+`FedHetX` operates as a non-intrusive post-hoc auditing layer without modifying the underlying federated training protocol. Each participating client k transmits a compact tuple of length 2d + 1 per explanation target:
 
-$$\text{Payload}_k = (\hat{\phi}_k, \hat{v}_k, n_k)$$
+```math
+\text{Payload}_k = (\hat{\phi}_k, \hat{v}_k, n_k)
+```
 
-For a model with $d=20$ features, this corresponds to transmitting exactly **41 floating-point numbers** per client—a modest $2.05\times$ overhead compared to standard aggregation pipelines (`20 floats`), with **zero additional communication rounds** between the server and clients. On the central server, solving the REML profile score equations and computing small-sample Knapp-Hartung intervals executes in approximately **`52 ms`** across $K=20$ clients on a standard laptop CPU.
+For a model with d=20 features, this corresponds to transmitting exactly **41 floating-point numbers** per client—a modest 2.05× overhead compared to standard aggregation pipelines (`20 floats`), with **zero additional communication rounds** between the server and clients. On the central server, solving the REML profile score equations and computing small-sample Knapp-Hartung intervals executes in approximately **`52 ms`** across K=20 clients on a standard laptop CPU.
 
 ---
 
