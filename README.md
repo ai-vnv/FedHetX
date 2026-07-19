@@ -165,16 +165,20 @@ For a model with d=20 features, this corresponds to transmitting exactly **41 fl
 
 ## 📝 Citation
 
-If you use this statistical decomposition or codebase in your research, please cite:
+This repository is currently under **double-blind peer review** for AAAI 2026. 
+
+If you reference this codebase or our statistical decomposition during the review period, please cite:
 
 ```bibtex
-@inproceedings{ahmad2026federated,
+@inproceedings{anonymous2026federated,
   title     = {Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement},
-  author    = {Ahmad, Adeel and Syed, Touqeer Ali and Akarma, Ali},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  author    = {Anonymous Authors},
+  booktitle = {Submitted to the AAAI Conference on Artificial Intelligence (Under Review)},
   year      = {2026}
 }
 ```
+
+*Note: Full author attribution and exact BibTeX citation keys will be published upon de-anonymization following the conference review process.*
 
 ---
 
