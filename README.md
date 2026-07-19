@@ -8,13 +8,9 @@ Signal from Noise in Client Disagreement."*
 weak, and what remains. The two blockers are the prose rewrite and the proof
 verification (see [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md), Phase A).
 
-> ⚠️ **Keep this repository private until acceptance.** AAAI review is
-> double-blind; a public repository under a named account, linked to the paper,
-> breaks anonymity and risks desk rejection. Ship an anonymised zip (or
-> Anonymous GitHub) as supplementary material at submission time, and make this
-> public only after acceptance.
 
-## The idea in one paragraph
+
+The idea
 
 Federated learning yields one explanation per client, and those explanations
 disagree. Current federated-XAI pipelines average the disagreement away, which
