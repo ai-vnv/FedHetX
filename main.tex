@@ -153,25 +153,38 @@ For each client, the attribution statistic is an average of $n_k$ (resp.\ $m_k$)
 \centering
 \begin{tikzpicture}[
   font=\small,
-  node distance=5mm and 7mm,
-  box/.style={rounded corners=2pt, draw=black!60, fill=blue!8, minimum width=17mm, minimum height=7mm, align=center},
-  noise/.style={rounded corners=2pt, draw=black!50, fill=orange!12, minimum width=15mm, minimum height=6mm, align=center},
-  arr/.style={-{Stealth[length=2mm]}, thick, black!70}
+  latent/.style={circle, draw=black!75, line width=0.7pt, minimum size=9.5mm, inner sep=0.5pt},
+  obs/.style={circle, draw=black!75, line width=0.7pt, fill=black!12, minimum size=9.5mm, inner sep=0.5pt},
+  hyper/.style={circle, fill=black!80, minimum size=2.4mm, inner sep=0pt},
+  arr/.style={-{Stealth[length=2mm]}, draw=black!60, line width=0.7pt},
+  elab/.style={font=\scriptsize, fill=white, inner sep=1.2pt},
+  tag/.style={font=\scriptsize, black!55}
 ]
-\node[box, fill=green!10] (mu) {$\mu,\; T$\\ \scriptsize federation};
-\node[box, below left=7mm and 9mm of mu] (t1) {$\theta_1$};
-\node[box, below=7mm of mu] (t2) {$\theta_k$};
-\node[box, below right=7mm and 9mm of mu] (tK) {$\theta_K$};
-\node[noise, below=6mm of t2] (inf) {$\bar\phi_k^{\,\infty}$\\ \scriptsize $+\,\Sigma_k/n_k$};
-\node[noise, below=6mm of inf] (obs) {$\phi_k$\\ \scriptsize $+\,\Omega_k/m_k$};
+% hyperparameter (federation level)
+\node[hyper] (mu) {};
+\node[font=\small, above=0.5mm of mu] {$\mu,\; T$};
+\node[tag, right=1.5mm of mu] {federation-level};
+% latent client-truth row
+\node[latent, below left=12mm and 15mm of mu] (t1) {$\theta_1$};
+\node[latent, below=15mm of mu] (tk) {$\theta_k$};
+\node[latent, below right=12mm and 15mm of mu] (tK) {$\theta_K$};
+% local chain under theta_k
+\node[latent, below=13mm of tk] (inf) {$\bar\phi_k^{\infty}$};
+\node[obs, below=13mm of inf] (obs) {$\phi_k$};
+% edges
 \draw[arr] (mu) -- (t1);
-\draw[arr] (mu) -- node[right, font=\scriptsize]{$\eta_k \sim (0,T)$} (t2);
+\draw[arr] (mu) -- (tk);
 \draw[arr] (mu) -- (tK);
-\draw[arr] (t2) -- node[right, font=\scriptsize]{data noise} (inf);
-\draw[arr] (inf) -- node[right, font=\scriptsize]{explainer noise} (obs);
+\node[elab, right=0.5mm] at ($(mu)!0.55!(tk)$) {$\eta_k\!\sim\!\mathcal N(0,T)$};
+\draw[arr] (tk) -- node[elab]{$\varepsilon_k\!\sim\!\mathcal N(0,\Sigma_k/n_k)$} (inf);
+\draw[arr] (inf) -- node[elab]{$\xi_k\!\sim\!\mathcal N(0,\Omega_k/m_k)$} (obs);
+% plate over the K clients
 \begin{scope}[on background layer]
-\node[fit=(t2)(inf)(obs), draw=black!30, dashed, rounded corners=3pt, inner sep=3pt, label={[font=\scriptsize, black!60]below:client $k$ (local)}] {};
+\node[draw=black!45, line width=0.6pt, rounded corners=3pt, fit=(t1)(tK)(inf)(obs),
+      inner xsep=7pt, inner ysep=9pt] (plate) {};
 \end{scope}
+\node[tag, above right] at (plate.south west) {$k=1,\dots,K$};
+\node[tag, align=left, right=4mm of obs] {server observes\\ only $\phi_k$ (shaded)};
 \end{tikzpicture}
 \caption{Three-level generative model of federated explanations (Definition~\ref{def:hierarchy}). The server observes only $\phi_k$; the estimand is the between-client covariance $T$, confounded with two client-local noise sources.}
 \label{fig:genmodel}
