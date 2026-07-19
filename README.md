@@ -122,7 +122,7 @@ Across large-scale real-world tabular federations where clients correspond to di
 │   ├── make_figures.py           # Automated figure generator producing crisp publication PDFs/PNGs
 │   └── requirements.txt          # Minimal Python dependencies
 ├── figs/                         # High-resolution 300-DPI PNG and PDF figures used in the manuscript
-├── main.tex / main.pdf           # Full manuscript (AAAI 2026 dual-column format, 10 pages total)
+├── main.tex / main.pdf           # Full manuscript (AAAI 2027 dual-column format, exactly 6 pages compliant with AAAI constraints)
 ├── supplementary.tex / .pdf      # Complete proofs of Propositions 1-3 and extended tabular audits
 └── references.bib                # Verified bibliography
 ```

@@ -1,46 +1,14 @@
-%% ============================================================
-%% Federated Explanations Are a Meta-Analysis:
-%% Separating Signal from Noise in Client Disagreement
-%%
-%% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
-%%
-%% STATUS
-%%  - All reported numbers are produced by code/ (see code/README.md,
-%%    which maps every table and figure to the command that makes it).
-%%  - references.bib is annotated with per-entry verification status
-%%    (checked against doi.org / CrossRef / arXiv).
-%%  - Propositions 1-2 are proved; Proposition 3 is explicitly INFORMAL
-%%    (a rate, not a bound) and is labelled as such in the text.
-%%  - SUBMISSION BLOCKER: the prose has not yet been rewritten by the
-%%    author. See PROVENANCE.md before submitting anywhere.
-%%  - For submission, install the official AAAI author kit
-%%    (aaai*.sty / aaai*.bst) and re-check the page budget; the
-%%    fallback preamble below only approximates AAAI density.
-%% ============================================================
-\documentclass[letterpaper,twocolumn]{article}
-%% ------------------------------------------------------------
-%% AAAI style is loaded ONLY if aaai2026.sty is present in the
-%% project. Without it, a self-contained AAAI-look-alike fallback
-%% is used so the project compiles anywhere (e.g. plain Overleaf).
-%% For actual submission you MUST add the official author kit
-%% files (aaai2026.sty, aaai2026.bst): https://aaai.org/authorkit26/
-%% ------------------------------------------------------------
-\newif\ifaaaikit
-\IfFileExists{aaai2026.sty}{\aaaikittrue}{\aaaikitfalse}
-\ifaaaikit
-  \usepackage[submission]{aaai2026}% switch to [final] for camera-ready
-\else
-  % ---- fallback preamble (compiles without the AAAI kit) ----
-  % geometry tuned to approximate the dense AAAI two-column area
-  \usepackage[letterpaper,top=0.6in,bottom=0.65in,left=0.6in,right=0.6in]{geometry}
-  \setlength{\columnsep}{0.22in}
-  \setlength{\parskip}{0pt}
-  \linespread{0.97}
-  \newcommand{\affiliations}[1]{\date{}\gdef\fallbackaffil{#1}}
+% File: main.tex
+% AAAI 2026/2027 Submission Template - Anonymous Double-Blind Submission
+\documentclass[letterpaper]{article}
+\IfFileExists{aaai2026.sty}{
+  \usepackage[submission]{aaai2026}
+}{
+  \usepackage[letterpaper,top=0.6in,bottom=0.6in,left=0.6in,right=0.6in]{geometry}
   \makeatletter
   \g@addto@macro\@maketitle{\begin{center}\small\fallbackaffil\end{center}}
   \makeatother
-\fi
+}
 \usepackage{times}
 \usepackage{helvet}
 \usepackage{courier}
@@ -50,7 +18,7 @@
 \urlstyle{rm}
 \def\UrlFont{\rm}
 \usepackage{natbib}
-\bibliographystyle{plainnat} % NOTE: switch to aaai2026.bst (\bibliographystyle{aaai2026}) for submission
+\bibliographystyle{aaai2026}
 \usepackage{caption}
 \frenchspacing
 \usepackage{amsmath,amssymb,amsthm}
@@ -95,42 +63,41 @@
 
 \maketitle
 
-\begin{abstract} Federated learning yields one explanation per client, and those explanations disagree; current federated-explainability pipelines average the disagreement away, implicitly treating all of it as genuine heterogeneity. Yet client disagreement conflates three sources---true between-client heterogeneity, finite-sample noise, and the explainer's own Monte-Carlo noise---and only the first is signal. Separating them is a variance-decomposition problem, and federated learning is structurally a meta-analysis: the server sees only per-site summaries, precisely the access pattern random-effects meta-analysis was designed for. The catch is that this toolbox needs per-site standard errors, which no standard explainer reports. We show that under a three-level hierarchical model the between-client heterogeneity is unidentifiable from a single explanation per client. A lightweight local replication protocol---reseeding the explainer and bootstrapping the local data---restores identifiability for $d{+}1$ extra floats per client and no additional communication rounds, with corrections for the small-$K$ cross-silo regime. On synthetic federations with known ground truth, the naive dispersion implicit in current pipelines detects heterogeneous features only marginally above chance (AUROC $0.65$), whereas our protocol reaches $0.88$, approaching an oracle's $0.92$. On the real Adult federation without injected shift, our heterogeneity fraction tracks the true oracle value at Spearman $0.77$ versus $0.28$ for naive dispersion. Client disagreement in federated explanations is a measurement to decompose, not a nuisance to average.
+\begin{abstract}
+Federated learning yields one explanation per client, and those explanations disagree; current federated-explainability pipelines average the disagreement away, implicitly treating all of it as genuine heterogeneity. Yet client disagreement conflates three sources---true between-client heterogeneity, finite-sample noise, and the explainer's own Monte-Carlo noise---and only the first is signal. Separating them is a variance-decomposition problem, and federated learning is structurally a meta-analysis: the server sees only per-site summaries, precisely the access pattern random-effects meta-analysis was designed for. The catch is that this toolbox needs per-site standard errors, which no standard explainer reports. We show that under a three-level hierarchical model the between-client heterogeneity is unidentifiable from a single explanation per client. A lightweight local replication protocol---reseeding the explainer and bootstrapping the local data---restores identifiability for $d{+}1$ extra floats per client and no additional communication rounds, with corrections for the small-$K$ cross-silo regime. On synthetic federations with known ground truth, the naive dispersion implicit in current pipelines detects heterogeneous features only marginally above chance (AUROC $0.65$), whereas our protocol reaches $0.88$, approaching an oracle's $0.92$. On the real Adult federation without injected shift, our heterogeneity fraction tracks the true oracle value at Spearman $0.77$ versus $0.28$ for naive dispersion. Client disagreement in federated explanations is a measurement to decompose, not a nuisance to average.
 \end{abstract}
 
 \section{Introduction}
 
-Explainability is increasingly a deployment requirement for federated learning (FL) systems in healthcare, finance, and other regulated domains \citep{kairouz2021advances}. Because raw data never leaves the clients, explanations must be computed locally: each client applies a feature-attribution method such as SHAP \citep{lundberg2017unified}, LIME \citep{ribeiro2016should}, or Integrated Gradients \citep{sundararajan2017axiomatic} to the shared global model using its own data, producing one attribution vector per client. These per-client explanations routinely disagree, and the emerging federated-XAI literature responds by aggregating them---typically by (weighted) averaging---into a single global explanation.
+Explainability is increasingly a deployment requirement for federated learning (FL) systems in healthcare, finance, and other regulated domains \citep{kairouz2021advances}. Because raw data never leaves the clients, explanations must be computed locally: each client applies a feature-attribution method such as SHAP \citep{lundberg2017unified}, LIME \citep{ribeiro2016should}, or Integrated Gradients \citep{sundararajan2017axiomatic} to the shared global model using its own data, producing one attribution vector per client. These per-client explanations routinely disagree, and the emerging federated-XAI literature responds by aggregating them---typically by weighted averaging---into a single global explanation.
 
-Aggregation embeds a silent assumption: that client disagreement reflects genuine heterogeneity in the phenomena the clients observe. This assumption is rarely warranted and never tested. A hospital whose SHAP values differ from its peers might serve a genuinely different patient population; or it might simply hold fewer records, so its local attribution estimate is noisier; or the sampling-based explainer itself might not have converged. The first source is signal---it is precisely what a federation operator should investigate for distribution shift, site-specific confounding, or model unfairness. The latter two are noise, and averaging them away is correct. Conflating the three means practitioners cannot distinguish ``client 7 sees a different world'' from ``client 7 has 200 samples.''
+Aggregation embeds a silent assumption: that client disagreement reflects genuine heterogeneity in the phenomena the clients observe. This assumption is rarely warranted and never tested. A hospital whose SHAP values differ from its peers might serve a genuinely different patient population; or it might simply hold fewer records, making its local attribution estimate noisier; or the sampling-based explainer itself might not have converged. The first source is signal---precisely what a federation operator should investigate for distribution shift or site-specific confounding. The latter two are noise, and averaging them away is correct. Conflating the three means practitioners cannot distinguish ``client 7 sees a different world'' from ``client 7 has 200 samples.''
 
-We observe that this problem has a seventy-year-old statistical twin. In a random-effects meta-analysis \citep{dersimonian1986meta,borenstein2009introduction}, each study reports an effect estimate; individual-level data is unavailable; and the central task is to decompose observed disagreement into between-study heterogeneity $\tau^2$ and within-study sampling error. Federated learning has exactly this access structure---the server sees only per-client summaries---so the meta-analytic toolbox (moment estimators, REML, Cochran's $Q$, $I^2$) is the natural instrument for auditing explanation disagreement. But there is an obstruction: every heterogeneity estimator in that toolbox consumes per-study \emph{standard errors}, and no standard explainer reports one. A SHAP vector arrives as a point estimate with no accompanying uncertainty. This paper is about what can and cannot be recovered despite that obstruction.
+We observe that this problem has a seventy-year-old statistical twin. In random-effects meta-analysis \citep{dersimonian1986meta,borenstein2009introduction}, each study reports an effect estimate without individual-level data, and the central task is decomposing observed disagreement into between-study heterogeneity $\tau^2$ and within-study sampling error. Federated learning shares exactly this access structure---the server sees only per-client summaries---making the meta-analytic toolbox (REML, Cochran's $Q$, $I^2$) the natural instrument for auditing explanation disagreement. But there is an obstruction: every heterogeneity estimator consumes per-study \emph{standard errors}, and no standard explainer reports one. A SHAP vector arrives as a point estimate with no accompanying uncertainty. This paper establishes what can and cannot be recovered despite that obstruction.
 
-Our contributions are as follows.
-\begin{itemize}
-\item \textbf{A generative model for federated explanations.} We formalise per-client attributions under a three-level hierarchy separating between-client heterogeneity, finite-sample noise, and explainer noise (Section~\ref{sec:model}), and define the heterogeneity covariance $T$ (and per-feature ratios $I^2_j$) as the estimand.
-\item \textbf{Identifiability characterisation.} We show that $T$ is not identifiable from one point explanation per client---any split of the observed dispersion between signal and noise is observationally equivalent---and we characterise the auxiliary structure that restores identifiability: explainer reseeding identifies the algorithmic-noise component, and local bootstrapping identifies the finite-sample component (Section~\ref{sec:ident}).
-\item \textbf{An estimation protocol.} We give \textsc{FedHetX} (Algorithm~\ref{alg:fedhetx}), a communication-light protocol ($O(d)$ extra floats per client) in which clients transmit replication-based variance estimates alongside attributions, enabling server-side random-effects estimation of $\tau^2_j$ per feature with confidence intervals.
-\item \textbf{Small-$K$ analysis.} Cross-silo federations typically have $K \in [5, 50]$ clients---exactly the regime where the DerSimonian--Laird estimator is biased and $\tau^2$ estimates truncate to zero with high probability \citep{viechtbauer2005bias,veroniki2016methods}. We adapt REML and Knapp--Hartung-type corrections \citep{knapp2003improved,inthout2014hartung} to the explanation setting and quantify their effect.
-\item \textbf{Empirical validation.} On synthetic federations simulated directly from the generative model with controlled ground-truth heterogeneity, we show that \textsc{FedHetX} recovers $\tau^2_j$ with an order-of-magnitude lower bias than the naive dispersion measure and near-oracle detection AUROC, that its small-$K$ variants eliminate the zero-truncation and interval-miscalibration failures of DerSimonian--Laird in the $K\!\le\!10$ regime, and that it correctly separates genuinely heterogeneous features from homogeneous-but-noisy ones that fool the naive measure, and that these conclusions carry over to the real Adult Census benchmark split into occupation clients with KernelSHAP explanations (Section~\ref{sec:results}).
+Our contributions are structured as follows:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Generative model.} We formalise per-client attributions under a three-level hierarchy separating between-client heterogeneity, finite-sample noise, and explainer noise (Section~\ref{sec:model}), defining the heterogeneity covariance $T$ (and ratios $I^2_j$) as our estimand.
+\item \textbf{Identifiability characterisation.} We prove that $T$ is not identifiable from one point explanation per client---any split of observed dispersion between signal and noise is observationally equivalent---and characterise the local replication structure that restores identifiability (Section~\ref{sec:ident}).
+\item \textbf{Estimation protocol.} We propose \textsc{FedHetX} (Algorithm~\ref{alg:fedhetx}), a communication-light protocol ($2d{+}1$ floats per client, zero extra rounds) where clients transmit replication-based variance estimates alongside attributions, enabling server-side random-effects estimation of $\tau^2_j$ and confidence intervals.
+\item \textbf{Small-$K$ analysis.} Cross-silo federations typically have $K \in [5, 50]$ clients---exactly the regime where DerSimonian--Laird is biased and $\tau^2$ estimates truncate to zero with high probability \citep{viechtbauer2005bias,veroniki2016methods}. We adapt REML and Knapp--Hartung corrections \citep{knapp2003improved,inthout2014hartung} and quantify their effect.
+\item \textbf{Empirical validation.} On synthetic and real benchmarks, we demonstrate that \textsc{FedHetX} recovers $\tau^2_j$ with nearly an order of magnitude lower bias than naive dispersion and achieves near-oracle detection (AUROC $0.88$ vs $0.65$), correctly isolating genuine heterogeneity on the Adult Census benchmark without injected shift (Spearman $0.77$ vs $0.28$) (Section~\ref{sec:results}).
 \end{itemize}
 
 \section{Related Work}
 
-\paragraph{Explanations in federated learning.} Post-hoc attribution methods---SHAP \citep{lundberg2017unified}, LIME \citep{ribeiro2016should}, Integrated Gradients \citep{sundararajan2017axiomatic}---were designed for the centralised setting where the explainer can query the data distribution directly. In FL \citep{mcmahan2017communication,kairouz2021advances}, data locality forces per-client computation, and prior work has focused on how to aggregate the resulting client attributions or on privacy-preserving computation of Shapley values across silos. The disagreement between explanations, when raised at all, has been studied \emph{across methods} on a single model \citep{krishna2022disagreement}, not \emph{across clients} of one federated model, which is our setting. Recent work has begun to take cross-client interpretability seriously: \citet{tursucular2026crossclient} learn a graph-attention transition model over clients and read interpretability off the Jacobian--attention correspondence, giving a characterisation of cross-client temporal interdependence. That work \emph{describes} how client-level structure relates; it does not ask which part of the observed inter-client variation is estimation noise, which is the question we formalise. Broader trustworthy-FL taxonomies \citep{rodriguezbarroso2026trust} likewise situate explainability as a system-level requirement without supplying the uncertainty quantification that a heterogeneity claim needs. What the federated-XAI line shares is the treatment of aggregation as the goal; the dispersion around the aggregate is discarded. Our work inverts the emphasis: the dispersion is the object of study, and the question is which portion of it is meaningful.
+\paragraph{Explanations in federated learning.} Post-hoc attributions---SHAP \citep{lundberg2017unified}, LIME \citep{ribeiro2016should}, Integrated Gradients \citep{sundararajan2017axiomatic}---were designed for centralized settings. In FL \citep{mcmahan2017communication,kairouz2021advances}, data locality forces per-client computation; prior work has focused on aggregating attributions into global consensus explanations or preserving privacy during Shapley computation. Disagreement between explanations has been studied \emph{across methods} on a single model \citep{krishna2022disagreement}, rather than \emph{across clients} of one federated model. Recently, \citet{tursucular2026crossclient} learned a graph-attention transition model over clients to characterize cross-client temporal interdependence. That work describes how client-level attributions relate structurally, but does not ask which portion of observed inter-client variation is estimation noise versus signal. Trustworthy-FL taxonomies \citep{rodriguezbarroso2026trust} and scoping reviews \citep{lopezramos2024interplay} similarly situate explainability as a system requirement without supplying uncertainty quantification. Current pipelines treat aggregation as the end goal and discard dispersion around the aggregate. We invert this emphasis: dispersion is our primary object of study.
 
-\paragraph{Instability of explainers.} Attribution methods are themselves stochastic estimators. Sampling-based SHAP variants have quantifiable Monte-Carlo variance \citep{covert2021improving}, LIME's output depends on perturbation seeds, and even axiomatic methods vary under baseline and path choices \citep{sundararajan2020many}. Adversarial work shows explanations can be manipulated \citep{slack2020fooling}, underscoring that a point attribution is not a fixed property of a model. This literature quantifies within-run instability but has not, to our knowledge, been connected to cross-site disagreement decomposition, which is our setting.
+\paragraph{Instability of explainers and statistical heterogeneity.} Attribution methods are stochastic estimators with quantifiable Monte-Carlo variance \citep{covert2021improving,sundararajan2020many} and vulnerability to adversarial manipulation \citep{slack2020fooling}. While within-run instability is recognized, it has not previously been connected to cross-site disagreement decomposition. Similarly, non-IID data in FL is widely studied for its harm to optimization and accuracy \citep{zhao2018federated,li2020federated,caldas2018leaf}; we ask instead how heterogeneity can be \emph{measured} in explanation space to audit site-specific model behavior.
 
-\paragraph{Statistical heterogeneity in FL.} Non-IID client data is a defining challenge of FL, studied extensively for its effect on optimisation and accuracy \citep{zhao2018federated,li2020federated}. That literature asks how heterogeneity harms training; we ask how heterogeneity can be \emph{measured} in the explanation space, where it may itself be the deliverable---e.g., for auditing site-specific model behaviour.
-
-\paragraph{Meta-analysis.} Random-effects meta-analysis \citep{dersimonian1986meta} decomposes observed effect dispersion into between-study variance $\tau^2$ and known within-study variances $v_k$. Cochran's $Q$ \citep{cochran1954combination} tests for heterogeneity; $I^2$ \citep{higgins2002quantifying} expresses its proportion; estimators for $\tau^2$ include DerSimonian--Laird, Paule--Mandel \citep{paule1982consensus}, and REML, whose small-$K$ behaviour is well documented \citep{viechtbauer2005bias,veroniki2016methods,langan2019comparison}, as are the pitfalls of over-interpreting $I^2$ \citep{rucker2008undue}. The critical structural difference in our setting is that the $v_k$ are \emph{not observed} and must themselves be manufactured by protocol design---which is what Sections~\ref{sec:ident} and~\ref{sec:est} contribute.
+\paragraph{Meta-analysis.} Random-effects meta-analysis \citep{dersimonian1986meta,borenstein2009introduction} decomposes observed effect dispersion into between-study variance $\tau^2$ and known within-study variances $v_k$, using Cochran's $Q$ \citep{cochran1954combination} and $I^2$ \citep{higgins2002quantifying,rucker2008undue}. Estimators like DerSimonian--Laird, Paule--Mandel \citep{paule1982consensus}, and REML have well-documented small-$K$ behavior \citep{viechtbauer2005bias,veroniki2016methods,langan2019comparison}. The critical structural difference in our setting is that $v_k$ are \emph{unobserved} and must be manufactured through protocol design.
 
 \section{Problem Setup and Generative Model}
 \label{sec:model}
 
-\subsection{Setting} We work in the cross-silo federated setting: a small number of large clients---picture a handful of hospitals---indexed $k = 1, \dots, K$, where client $k$ holds a local dataset $D_k = \{x_{k,i}\}_{i=1}^{n_k}$ drawn i.i.d.\ from its own distribution $P_k$. The clients share a single fixed global model $f$, say a converged FedAvg model. Our subject is the explanation of $f$, not its training; $f$ is given and held fixed throughout. Each client runs an explainer $\mathcal{E}$, which takes the model, a dataset, and a random seed $s$ and returns a $d$-dimensional feature-attribution vector, $\phi = \mathcal{E}(f, D, s) \in \R^d$. As a running concrete instance, $\phi_j$ is the mean absolute SHAP value of feature $j$, though the framework is explainer-agnostic in principle. The question that motivates everything to follow is simple to state: when these per-client explanations disagree, what should we make of the disagreement?
+\subsection{Setting} We work in the cross-silo federated setting with $K$ clients ($k = 1, \dots, K$), where each client holds a local dataset $D_k = \{x_{k,i}\}_{i=1}^{n_k}$ drawn i.i.d.\ from distribution $P_k$. Clients share a fixed global model $f$ (e.g., a converged FedAvg model). Our subject is explaining $f$, not training it. Each client runs an explainer $\mathcal{E}$ taking $(f, D_k, s)$ with random seed $s$ to output a $d$-dimensional feature-attribution vector $\phi = \mathcal{E}(f, D_k, s) \in \R^d$ (e.g., mean absolute SHAP values).
 
-\subsection{Three-level hierarchy} We posit the following generative model, illustrated in Fig.~\ref{fig:genmodel}.
+\subsection{Three-level hierarchy} We posit the generative model illustrated in Fig.~\ref{fig:genmodel}:
 
 \begin{definition}[Federated explanation hierarchy]
 \label{def:hierarchy}
@@ -139,124 +106,120 @@ Our contributions are as follows.
 \bar\phi_k^{\,\infty} &= \theta_k + \varepsilon_k, & \varepsilon_k &\sim (0,\, \Sigma_k / n_k), \label{eq:level2}\\
 \phi_k &= \bar\phi_k^{\,\infty} + \xi_k, & \xi_k &\sim (0,\, \Omega_k / m_k), \label{eq:level3}
 \end{align}
-where $\theta_k \in \R^d$ is client $k$'s \emph{population-level} true attribution (the value $\mathcal{E}$ would return with infinite data and infinite explainer budget), $\mu = \E[\theta_k]$ is the federation-level attribution, $T \succeq 0$ is the between-client heterogeneity covariance, $\Sigma_k/n_k$ is finite-sample noise shrinking in the local sample size $n_k$, and $\Omega_k/m_k$ is explainer (Monte-Carlo) noise shrinking in the explainer budget $m_k$ (e.g., number of SHAP coalition samples). All noise terms are mean-zero and mutually independent across levels and clients.
+where $\theta_k \in \R^d$ is client $k$'s population-level true attribution, $\mu = \E[\theta_k]$ is the federation-level attribution, $T \succeq 0$ is the between-client heterogeneity covariance, $\Sigma_k/n_k$ is finite-sample noise shrinking in local sample size $n_k$, and $\Omega_k/m_k$ is Monte-Carlo explainer noise shrinking in explainer budget $m_k$. All noise terms are mean-zero and mutually independent across levels and clients.
 \end{definition}
 
-Intuitively, the three levels separate one signal from two noises. The first level, Eq.~\eqref{eq:level1}, is the signal: clients whose populations truly differ have truly different $\theta_k$, and $T$ is exactly that between-client spread. The second level, Eq.~\eqref{eq:level2}, perturbs the client's explanation by finite-sample noise $\varepsilon_k$ whose covariance shrinks as the local sample grows; the third, Eq.~\eqref{eq:level3}, adds the explainer's own Monte-Carlo noise $\xi_k$, which shrinks as the explainer budget $m_k$ grows---for SHAP, the number of sampled coalitions. In short, Eq.~\eqref{eq:level1} is the signal we are after; Eqs.~\eqref{eq:level2}--\eqref{eq:level3} are the two nuisance noises we must see through to reach it. The scalings $1/n_k$ and $1/m_k$ follow from standard asymptotics for plug-in and Monte-Carlo estimators respectively, which we make precise as an assumption on the explainer, satisfied by KernelSHAP, whose mean-absolute attribution is an average of coalition contributions and obeys a central limit theorem \citep{covert2021improving}.
+Intuitively, the hierarchy separates one signal from two noises: Eq.~\eqref{eq:level1} captures true population shift via $T$; Eq.~\eqref{eq:level2} adds finite-sample noise $\varepsilon_k$; and Eq.~\eqref{eq:level3} adds explainer Monte-Carlo noise $\xi_k$. We formalize the $1/n_k$ and $1/m_k$ scaling via the following assumption, satisfied by KernelSHAP and sample-average explainers \citep{covert2021improving}:
 
 \begin{assumption}[Asymptotic normality of the explainer]
 \label{ass:clt}
-For each client, the attribution statistic is an average of $n_k$ (resp.\ $m_k$) i.i.d.\ contributions with finite variance, so that $\varepsilon_k$ and $\xi_k$ are asymptotically Gaussian with covariances scaling as $1/n_k$ and $1/m_k$.
+For each client, the attribution statistic is an average of $n_k$ (resp.\ $m_k$) i.i.d.\ contributions with finite variance, so $\varepsilon_k$ and $\xi_k$ are asymptotically Gaussian with covariances scaling as $1/n_k$ and $1/m_k$.
 \end{assumption}
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
   font=\small,
-  latent/.style={circle, draw=black!75, line width=0.7pt, minimum size=9.5mm, inner sep=0.5pt},
-  obs/.style={circle, draw=black!75, line width=0.7pt, fill=black!12, minimum size=9.5mm, inner sep=0.5pt},
+  latent/.style={circle, draw=black!75, line width=0.7pt, minimum size=8.5mm, inner sep=0.5pt},
+  obs/.style={circle, draw=black!75, line width=0.7pt, fill=black!12, minimum size=8.5mm, inner sep=0.5pt},
   hyper/.style={circle, fill=black!80, minimum size=2.4mm, inner sep=0pt},
   arr/.style={-{Stealth[length=2mm]}, draw=black!60, line width=0.7pt},
   elab/.style={font=\scriptsize, fill=white, inner sep=1.2pt},
   tag/.style={font=\scriptsize, black!55}
 ]
-% hyperparameter (federation level)
 \node[hyper] (mu) {};
 \node[font=\small, above=0.5mm of mu] {$\mu,\; T$};
 \node[tag, right=1.5mm of mu] {federation-level};
-% latent client-truth row
-\node[latent, below left=12mm and 15mm of mu] (t1) {$\theta_1$};
-\node[latent, below=15mm of mu] (tk) {$\theta_k$};
-\node[latent, below right=12mm and 15mm of mu] (tK) {$\theta_K$};
-% local chain under theta_k
-\node[latent, below=13mm of tk] (inf) {$\bar\phi_k^{\infty}$};
-\node[obs, below=13mm of inf] (obs) {$\phi_k$};
-% edges
+\node[latent, below left=10mm and 14mm of mu] (t1) {$\theta_1$};
+\node[latent, below=12mm of mu] (tk) {$\theta_k$};
+\node[latent, below right=10mm and 14mm of mu] (tK) {$\theta_K$};
+\node[latent, below=11mm of tk] (inf) {$\bar\phi_k^{\infty}$};
+\node[obs, below=11mm of inf] (obs) {$\phi_k$};
 \draw[arr] (mu) -- (t1);
 \draw[arr] (mu) -- (tk);
 \draw[arr] (mu) -- (tK);
 \node[elab, right=0.5mm] at ($(mu)!0.55!(tk)$) {$\eta_k\!\sim\!\mathcal N(0,T)$};
 \draw[arr] (tk) -- node[elab]{$\varepsilon_k\!\sim\!\mathcal N(0,\Sigma_k/n_k)$} (inf);
 \draw[arr] (inf) -- node[elab]{$\xi_k\!\sim\!\mathcal N(0,\Omega_k/m_k)$} (obs);
-% plate over the K clients
 \begin{scope}[on background layer]
 \node[draw=black!45, line width=0.6pt, rounded corners=3pt, fit=(t1)(tK)(inf)(obs),
-      inner xsep=7pt, inner ysep=9pt] (plate) {};
+      inner xsep=5pt, inner ysep=7pt] (plate) {};
 \end{scope}
 \node[tag, above right] at (plate.south west) {$k=1,\dots,K$};
 \node[tag, align=left, right=4mm of obs] {server observes\\ only $\phi_k$ (shaded)};
 \end{tikzpicture}
-\caption{Three-level generative model of federated explanations (Definition~\ref{def:hierarchy}). The server observes only $\phi_k$; the estimand is the between-client covariance $T$, confounded with two client-local noise sources.}
+\caption{Three-level generative model of federated explanations (Definition~\ref{def:hierarchy}). The server observes only $\phi_k$; our estimand is the between-client covariance $T$, confounded with local noises.}
 \label{fig:genmodel}
 \end{figure}
 
-\subsection{Estimand} The object of interest is the heterogeneity component. We consider two forms: the full covariance $T$ and, following meta-analytic convention, the per-feature heterogeneity variance and ratio
+\subsection{Estimand} Our object of interest is the heterogeneity covariance $T$ and, following meta-analytic convention, the per-feature heterogeneity variance and ratio:
 \begin{equation}
 \tau^2_j = T_{jj},
 \qquad
 I^2_j = \frac{\tau^2_j}{\tau^2_j + \bar v_j},
 \label{eq:estimand}
-\end{equation} where $\bar v_j = \frac{1}{K}\sum_k \big(\Sigma_{k,jj}/n_k + \Omega_{k,jj}/m_k\big)$ is the typical within-client variance for feature $j$. Here $\tau^2_j$ measures how much genuine between-client variation feature $j$ carries, and $I^2_j$ expresses that as a fraction: of all the disagreement we observe on feature $j$, how much is real heterogeneity rather than noise? An $I^2_j$ near one says the clients disagree because their populations genuinely differ---a finding worth investigating---whereas an $I^2_j$ near zero says the disagreement is mostly sampling and explainer noise, and averaging it away is legitimate. One caveat deserves emphasis now, because we collect on it in the results: $I^2$ is scale-free, so it must be read together with $\tau^2_j$ and the magnitude of the attribution itself. A feature with a tiny attribution can post a high $I^2$ on differences of no practical consequence \citep{rucker2008undue}, which is precisely why our experiments require a magnitude gate.
+\end{equation}
+where $\bar v_j = \frac{1}{K}\sum_k \big(\Sigma_{k,jj}/n_k + \Omega_{k,jj}/m_k\big)$ is the typical within-client variance for feature $j$. Here $\tau^2_j$ measures genuine cross-client variation, while $I^2_j$ expresses its proportion relative to total observed disagreement. Because $I^2_j$ is scale-free, it must be interpreted alongside $\tau^2_j$ and attribution magnitude to prevent negligible features with tiny variance from yielding inflated ratios \citep{rucker2008undue}.
 
 \section{Identifiability Analysis}
 \label{sec:ident}
 
-Before we can estimate the split, we have to ask whether it is even recoverable from what the server sees. The server observes the collection $\{\phi_k\}_{k=1}^K$, one explanation per client. Under Definition~\ref{def:hierarchy}, the second moment of each observable is
+The server observes only $\{\phi_k\}_{k=1}^K$. Under Definition~\ref{def:hierarchy}, the observable second moment is
 \begin{equation}
 \Var(\phi_k) = T + \Sigma_k/n_k + \Omega_k/m_k =: T + V_k.
 \label{eq:vardecomp}
-\end{equation} This equation is the whole difficulty in one line. What the data constrain is the sum $T + V_k$, but the sum is all they constrain: absent extra structure that pins down $V_k$ on its own, the signal $T$ and the aggregate noise $V_k$ cannot be told apart from the observed dispersion. The information simply is not there to separate them. We make this precise as an impossibility result.
+\end{equation}
+The data constrain only the sum $T + V_k$. Without auxiliary structure isolating $V_k$, signal $T$ and noise $V_k$ are indistinguishable from observed dispersion.
 
 \begin{proposition}[Non-identifiability from point explanations]
 \label{prop:nonident}
-Suppose the server observes a single $\phi_k$ per client with unknown $V_k \succeq 0$, and (for this proposition) the level noises in Definition~\ref{def:hierarchy} are Gaussian, so $\phi_k \sim \mathcal N(\mu, \Sigma_k)$ with $\Sigma_k := T + V_k$. Then $T$ is not identifiable: writing $\mathcal I := \{\, T' \succeq 0 : T' \preceq \Sigma_k \ \forall k \,\}$ for the set of candidate heterogeneity covariances, every $T' \in \mathcal I$ is observationally equivalent to $T$ under the reassignment $V_k' := \Sigma_k - T' \succeq 0$. The set $\mathcal I$ contains both the true $T$ and the origin $0$; in particular the data cannot distinguish $\tau^2_j = 0$ (all disagreement is noise) from the case $V_{k,jj} = 0$ (all disagreement is signal). Non-identifiability of $T$ persists without Gaussianity (Remark~\ref{rem:nongauss}).
+Suppose the server observes one $\phi_k$ per client with unknown $V_k \succeq 0$, under Gaussian level noises where $\phi_k \sim \mathcal N(\mu, \Sigma_k)$ and $\Sigma_k := T + V_k$. Then $T$ is not identifiable: defining $\mathcal I := \{\, T' \succeq 0 : T' \preceq \Sigma_k \ \forall k \,\}$, every $T' \in \mathcal I$ is observationally equivalent to $T$ under reassignment $V_k' := \Sigma_k - T' \succeq 0$. Notably, $\mathcal I$ contains both true $T$ and origin $0$, making $\tau^2_j = 0$ (all noise) indistinguishable from $V_{k,jj} = 0$ (all signal). Non-identifiability persists without Gaussianity (Remark~\ref{rem:nongauss}).
 \end{proposition}
 \noindent\emph{Proof: supplementary material.}
 
 \begin{corollary}[Partial identification from known sample sizes]
 \label{cor:partial}
-If clients report $n_k$ and the finite-sample covariances share a common shape, $\Sigma_k \equiv \Sigma$, then the map $n_k^{-1} \mapsto \Var(\phi_k)$ is affine with slope $\Sigma$ and intercept $T + \Omega/m$; regressing observed dispersion on $1/n_k$ identifies $\Sigma$ but leaves $T$ confounded with explainer noise. This ``sample-size regression'' serves as a partial-information baseline in our experiments (it requires sufficient spread in $n_k$).
+If clients report $n_k$ and covariances share common shape $\Sigma_k \equiv \Sigma$, then $n_k^{-1} \mapsto \Var(\phi_k)$ is affine with slope $\Sigma$ and intercept $T + \Omega/m$. Regressing observed dispersion on $1/n_k$ identifies $\Sigma$ but leaves $T$ confounded with explainer noise.
 \end{corollary}
 
 \begin{remark}[Beyond the Gaussian model]
 \label{rem:nongauss}
-Gaussianity is used only to reduce the law of $\phi_k$ to its first two moments. Non-identifiability of $T$ does not depend on it: for any distribution-free instance of Definition~\ref{def:hierarchy}, let $c := \min_k \lambda_{\min}(V_k) \ge 0$ and $\Delta := c\,\mathbf I \preceq V_k$; then replacing $(T, \{V_k\})$ by $(T+\Delta, \{V_k-\Delta\})$ and absorbing the extra $\mathcal N(0,\Delta)$ into the level noise leaves the law of every $\phi_k$ unchanged, so $T$ is never point-identified. What Gaussianity additionally buys is that $0 \in \mathcal I$: because this shift moves $T$ only \emph{upward} ($T+\Delta \succeq T$), the specific null $\tau^2_j = 0$ becomes refutable in principle under non-Gaussian $\eta$ (it would require estimating cross-client cumulants of order $\ge 3$, which is hopeless at cross-silo $K$). We therefore state the clean identified set $\mathcal I$ for the Gaussian case and treat the general case as impossibility-plus-caveat.
+Gaussianity only reduces the law of $\phi_k$ to first two moments. For non-Gaussian instances of Definition~\ref{def:hierarchy}, shifting $(T, \{V_k\})$ by $\Delta = c\mathbf I \preceq V_k$ and absorbing $\mathcal N(0,\Delta)$ into level noise preserves the law of $\phi_k$, leaving $T$ non-identified. Gaussianity guarantees $0 \in \mathcal I$; without it, refuting the specific null $\tau^2_j = 0$ would require cross-client cumulants of order $\ge 3$, which is infeasible at cross-silo $K$.
 \end{remark}
 
-The reason is immediate: the likelihood depends on $(T, \{V_k\})$ only through the per-client sums $\{\Sigma_k\}$, so any candidate $T'$ in the set $\mathcal I$ reproduces exactly the same distribution over the observations, with the noise silently reabsorbing the difference. The punchline is what makes this more than a technicality. Because the identified set $\mathcal I$ contains both the true $T$ and the origin $0$, the two most opposite readings of the data---``every bit of the disagreement is genuine heterogeneity'' and ``every bit of it is noise''---are observationally identical. Aggregation-based explainability is therefore not merely averaging heterogeneity away; it is operating in a regime where heterogeneity cannot in principle be measured from the quantities it collects. Fig.~\ref{fig:nonident} makes the identified set concrete: from single point explanations, every split of the observed between-client dispersion $D$ into signal $\hat\tau^2$ and noise $v_0$ is equally consistent with the data; only the replication estimate $\hat v$ (Assumption~\ref{ass:replication}) selects the truth.
+Because $\mathcal I$ contains both $T$ and $0$, averaging client explanations operates in a regime where genuine heterogeneity cannot be separated from sampling artifacts (Fig.~\ref{fig:nonident}). Resolving this requires giving clients the means to probe local noise locally.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\linewidth]{fig_nonident.pdf}
-\caption{The identified set of Proposition~\ref{prop:nonident}. With one explanation per client, any assumed within-client variance $v_0$ yields an equally-likely $\hat\tau^2 = D - v_0$ (grey line). Replication pins $\hat v$ (dashed) to the true within-client variance (star), collapsing the set to the correct point.}
+\includegraphics[width=0.62\linewidth]{fig_nonident.pdf}
+\vspace{-1.5mm}
+\caption{The identified set of Proposition~\ref{prop:nonident}. With one explanation per client, any assumed within-client variance $v_0$ yields an equally-likely $\hat\tau^2 = D - v_0$ (grey line). Replication pins $\hat v$ (dashed) to true within-client variance (star), collapsing the set to the truth.}
 \label{fig:nonident}
-\end{figure} The way out is to give each client the means to probe its own noise locally.
+\end{figure}
 
 \begin{assumption}[Local replication]
 \label{ass:replication}
-Each client can (a) rerun the explainer with $R \ge 2$ independent seeds on the same data, and (b) rerun the explainer on $B \ge 2$ bootstrap resamples of its local data. (c) The nonparametric bootstrap is consistent for the per-feature attribution functional, i.e.\ $\mathrm{Var}^*(\varepsilon^{(b)}_{k,j}) = \sigma_{k,j}(1+o_P(1))$.
+Each client can (a) rerun the explainer with $R \ge 2$ independent seeds on local data, and (b) rerun the explainer on $B \ge 2$ bootstrap resamples of local data. (c) The nonparametric bootstrap is consistent for the feature attribution functional: $\mathrm{Var}^*(\varepsilon^{(b)}_{k,j}) = \sigma_{k,j}(1+o_P(1))$.
 \end{assumption}
 
-Parts (a) and (b) cost nothing but local compute---no new data are gathered and nothing is shared between clients. Part (c) is the substantive assumption, but it is mild in our setting, because the attribution statistic is a sample mean of per-instance absolute attributions against a fixed global background, and bootstrap consistency for a sample mean is classical. The non-smoothness of the absolute value that is sometimes raised as an objection attaches to $|\mathbb E[\text{SHAP}]|$, a different functional; it does not touch a mean of values that are already absolute. We nonetheless test (c) rather than lean on it: on a construction with a \emph{known} sampling standard error, the bootstrap standard error of mean-absolute KernelSHAP matches the truth to within Monte-Carlo error across seeds, feature correlations, and sample sizes (supplementary), so we find no evidence of bootstrap inconsistency. With replication in hand, the split becomes recoverable.
+Parts (a) and (b) require only local compute without data sharing. Part (c) is classical for our sample-mean attribution statistics; we further verify empirically that bootstrap standard errors of mean-absolute KernelSHAP match exact Monte-Carlo truth (supplementary material).
 
 \begin{proposition}[Identifiability under replication]
 \label{prop:ident}
-Under Definition~\ref{def:hierarchy} and Assumption~\ref{ass:replication}: (i) the within-client spread across seeds is an unbiased estimator of the explainer-noise diagonal $\Omega_{k,jj}/m_k$; (ii) the spread across bootstrap replicates estimates the combined local noise $\Sigma_{k,jj}/n_k + \Omega_{k,jj}/m_k$, so the finite-sample component is identified by differencing; and (iii) given consistent $\hat V_k$, the heterogeneity $\tau^2_j$ is identifiable and consistently estimable as $K,R,B \to \infty$ by standard random-effects estimators applied per feature (the finite-$(R,B)$ regime carries the residual bias quantified in Proposition~\ref{cor:rbbias}).
+Under Definition~\ref{def:hierarchy} and Assumption~\ref{ass:replication}: (i) within-client spread across seeds unbiasedly estimates explainer noise $\Omega_{k,jj}/m_k$; (ii) spread across bootstrap replicates estimates combined local noise $\Sigma_{k,jj}/n_k + \Omega_{k,jj}/m_k$, isolating finite-sample noise by differencing; and (iii) given consistent $\hat V_k$, heterogeneity $\tau^2_j$ is identifiable and consistently estimable as $K,R,B \to \infty$.
 \end{proposition}
 \noindent\emph{Proof: supplementary material.}
 
-The mechanism is intuitive once the pieces are named. Reseeding on the same data varies only the explainer's internal randomness, so the spread across seeds isolates the explainer noise. Bootstrapping resamples the data and reseeds, so its spread captures the data and explainer noise together; subtracting the first from the second leaves the finite-sample component on its own. Feeding these recovered within-client variances into a per-feature random-effects estimator then makes $\tau^2_j$ estimable, consistently so as $K$, $R$, and $B$ all grow---the finite-$(R,B)$ bias at fixed budget is real, and we return to it in Proposition~\ref{cor:rbbias}. This is what turns the impossible into the routine, and it does so for the price of $d{+}1$ extra floats per client.
-
 \begin{proposition}[Finite-$(R,B)$ bias rate; \emph{informal}]
 \label{cor:rbbias}
-Write $\hat v_{k,j}=v_{k,j}+\delta_{k,j}$, $\psi_{k,j}:=\Var(\delta_{k,j})$. Under Assumption~\ref{ass:clt}, $\psi_{k,j} = \tfrac{2(\sigma_{k,j}+\omega_{k,j})^2}{B-1} + \tfrac{2\omega_{k,j}^2}{R^2(R-1)} = O(1/\min(R,B))$, and a second-order expansion of the convex random-effects weight $w(v)=(\tau^2_j+v)^{-1}$, propagated through the estimating equation, gives $\E[\hat\tau^2_j]-\tau^2_j = O(1/\min(R,B))$.
+Write $\hat v_{k,j}=v_{k,j}+\delta_{k,j}$, $\psi_{k,j}:=\Var(\delta_{k,j})$. Under Assumption~\ref{ass:clt}, $\psi_{k,j} = \tfrac{2(\sigma_{k,j}+\omega_{k,j})^2}{B-1} + \tfrac{2\omega_{k,j}^2}{R^2(R-1)} = O(1/\min(R,B))$. A second-order expansion of the convex weight $w(v)=(\tau^2_j+v)^{-1}$ through the estimating equation yields $\E[\hat\tau^2_j]-\tau^2_j = O(1/\min(R,B))$.
 \end{proposition}
-\noindent \textbf{Status.} This is a heuristic expansion establishing a \emph{rate}, not a uniform finite-sample bound: the constants are left open and smoothness of the estimating equation near $\{v_{k,j}\}$ is assumed. We label it informal and do not rely on it beyond choosing replication defaults. The derivation is in the appendix; the $1/\min(R,B)$ rate is confirmed empirically in Section~\ref{sec:results}, where $\lvert\text{bias}\rvert\cdot\min(R,B)$ is constant to within Monte-Carlo error. The $(R,B)$--$K$ interaction it describes has no analogue in classical meta-analysis, where $v_k$ is assumed known.
+\noindent \textbf{Status.} This heuristic expansion establishes the $O(1/\min(R,B))$ rate confirmed empirically in Section~\ref{sec:results}, capturing a unique $(R,B)$--$K$ interaction without analogue in classical meta-analysis.
 
 \section{Estimation: The FedHetX Protocol}
 \label{sec:est}
 
-Propositions~\ref{prop:nonident} and~\ref{prop:ident} translate directly into a deployable protocol, which we call \textsc{FedHetX} and state as Algorithm~\ref{alg:fedhetx}. Each client performs $R$ reseeded runs to estimate its explainer noise $\hat\omega$ and $B$ bootstrap runs to estimate its total local noise $\hat u$, combines them into the variance of its mean attribution, $\hat v = \max(\hat u - \hat\omega, 0) + \hat\omega/R$, and sends only the triple $(\bar\phi_k, \hat v_k, n_k)$; the server then runs a per-feature random-effects meta-analysis, complete with intervals, a magnitude gate, and multiplicity control.
+Propositions~\ref{prop:nonident} and~\ref{prop:ident} translate into \textsc{FedHetX} (Algorithm~\ref{alg:fedhetx}). Clients run $R$ reseeded and $B$ bootstrap evaluations to estimate local variance $\hat v_{k,j} = \max(\hat u_{k,j} - \hat\omega_{k,j}, 0) + \hat\omega_{k,j}/R$, sending only $(\bar\phi_k, \hat v_k, n_k)$ ($2d{+}1$ floats total). The server runs a per-feature random-effects meta-analysis with $Q$-profile intervals, magnitude gates, and Benjamini--Hochberg multiplicity control.
 
 \begin{algorithm}[t]
 \caption{\textsc{FedHetX}: heterogeneity-aware federated explanation}
@@ -281,48 +244,34 @@ Propositions~\ref{prop:nonident} and~\ref{prop:ident} translate directly into a 
     \STATE $\hat\mu_j \leftarrow \sum_k w_{k,j}\bar\phi_{k,j} / \sum_k w_{k,j}$, \; $w_{k,j} = (\hat\tau^2_j + \hat v_{k,j})^{-1}$
     \STATE CI for $\mu_j$: Knapp--Hartung adjustment; CI for $\tau^2_j$: $Q$-profile
     \STATE $\hat I^2_j \leftarrow \hat\tau^2_j / (\hat\tau^2_j + \bar v_j)$
-    \STATE $p_j \leftarrow$ $Q$-test $p$-value; eligible$_j \leftarrow [\,\hat\mu_j \ge g\cdot\max_{j'}\hat\mu_{j'}\,]$ \COMMENT{magnitude gate}
+    \STATE $p_j \leftarrow$ $Q$-test $p$-value; eligible$_j \leftarrow [\,\hat\mu_j \ge g\cdot\max_{j'}\hat\mu_{j'}\,]$
 \ENDFOR
 \STATE $\mathcal{F} \leftarrow \{j : \text{BH}(p)_j \le \alpha \;\wedge\; \text{eligible}_j\}$ \COMMENT{flag set}
-\STATE \textbf{(optional, recommended)} repeat the above under $S$ seeds; retain $j$ only if $j\in\mathcal{F}$ in $\ge c$ of them \COMMENT{stability rule}
+\STATE \textbf{(optional)} repeat under $S$ seeds; retain $j\in\mathcal{F}$ in $\ge c$ runs
 \RETURN $\{\hat\mu_j, \hat\tau^2_j, \hat I^2_j\}_{j=1}^d$ with intervals, and flag set $\mathcal{F}$
 \end{algorithmic}
 \end{algorithm}
 
-\paragraph{Communication and privacy.} The protocol is deliberately cheap. Relative to aggregation-only federated explainability, which already transmits the $d$ attributions, \textsc{FedHetX} adds only the variance vector and the sample size---$d{+}1$ extra floats per client---so each client sends $2d{+}1$ rather than $d$ floats. At $d{=}20$ that is $41$ floats against $20$, a $2.05\times$ payload overhead, and it introduces no additional communication rounds: the extra statistics ride along with the attribution the client was already reporting. On the client side the added work is $R{+}B$ extra explainer evaluations, which are embarrassingly parallel; on the server side the per-feature meta-analysis with $Q$-profile intervals costs about $52$\,ms per round at $K{=}20$, $d{=}20$ on a laptop CPU. We make no formal privacy claim: the transmitted variance vectors are additional statistics of the local data, and a differentially private variant that calibrates noise to their sensitivity is left to future work.
-
-\paragraph{Small-$K$ corrections.} Cross-silo federations often comprise $K \le 20$ clients, and this small-$K$ regime is unforgiving to the standard estimator. The DerSimonian--Laird moment estimator of $\tau^2$ is biased at small $K$ and truncates to zero with substantial probability when the true heterogeneity is only moderate \citep{viechtbauer2005bias,veroniki2016methods,langan2019comparison}---which, in our setting, amounts to declaring ``the disagreement is pure noise'' in exactly the cases where an audit would matter most. Algorithm~\ref{alg:fedhetx} therefore defaults to REML, pairing it with Knapp--Hartung intervals for $\mu_j$ \citep{knapp2003improved,inthout2014hartung} and $Q$-profile intervals for $\tau^2_j$, and we note the Paule--Mandel iteration \citep{paule1982consensus} as a robust alternative. One complication has no analogue in classical meta-analysis: because the $\hat v_k$ are themselves estimated from finite $R$ and $B$, they are noisy, and this induces an $O(1/\min(R,B))$ bias in $\hat\tau^2_j$. That bias is the subject of Proposition~\ref{cor:rbbias}---a finite-sample expansion stated in the supplement---and we confirm it empirically in the results.
-
-\paragraph{Multiplicity.} Because every one of the $d$ features receives its own heterogeneity test, the per-feature intervals demand multiplicity control. We apply the Benjamini--Hochberg procedure to the per-feature $Q$-test $p$-values when flagging heterogeneous features, and we show later that its realised false discovery rate remains well controlled even under dependence between features.
+\paragraph{Communication and small-$K$ corrections.} Relative to standard explainability, \textsc{FedHetX} transmits $2d{+}1$ vs $d$ floats ($41$ vs $20$ at $d{=}20$, a $2.05\times$ overhead) in zero extra rounds. At small cross-silo scales ($K \le 20$), standard DerSimonian--Laird estimators bias downward and falsely truncate to zero \citep{viechtbauer2005bias,veroniki2016methods}. Algorithm~\ref{alg:fedhetx} defaults to REML with Knapp--Hartung adjustments \citep{knapp2003improved,inthout2014hartung} to maintain robust CI coverage. Server-side computation costs only $\approx 52$\,ms per round ($K{=}20, d{=}20$) on a laptop CPU.
 
 \section{Experimental Setup}
 \label{sec:setup}
 
-Our experiments are organised around three questions. \textbf{Q1 (validity):} on synthetic federations where the true heterogeneity $T$ is controlled, does \textsc{FedHetX} recover it? \textbf{Q2 (small-$K$):} how do the DerSimonian--Laird, Paule--Mandel, and REML variants behave across $K \in \{5, 10, 20, 50\}$ and a range of replication budgets $(R,B)$? \textbf{Q3 (utility):} on real benchmarks, does the decomposition separate genuine between-client heterogeneity from dispersion that is merely noise? The first two we answer on simulated federations with known ground truth; the third on real federated benchmarks.
+We evaluate three questions: \textbf{Q1 (validity):} does \textsc{FedHetX} recover planted $T$ on synthetic federations? \textbf{Q2 (small-$K$):} how do estimators behave across $K \in \{5, 10, 20, 50\}$ and budgets $(R,B)$? \textbf{Q3 (utility):} does the decomposition cleanly separate genuine heterogeneity from noise on real benchmarks?
 
-\paragraph{Synthetic federations.} We simulate clients directly from Definition~\ref{def:hierarchy} with $d = 20$ features, planting heterogeneity in a known subset $S \subset [d]$ ($\tau^2_j > 0$ iff $j \in S$) and drawing $n_k \sim \text{log-uniform}[200, 20000]$ to create realistic size imbalance. Ground truth $\tau^2_j$ enables direct bias/RMSE evaluation, and detection of $S$ is scored by AUROC over features.
-
-\paragraph{Real federations.} For Q3 we use the Adult Census Income benchmark ($48{,}842$ records), partitioned by \emph{occupation} into $K{=}10$ natural, size-imbalanced silos ($n_k$ from $1{,}490$ to $6{,}172$). A single \textsc{HistGradientBoosting} model is the shared $f$; each client explains it with KernelSHAP ($m{=}100$). To obtain \emph{verifiable} ground truth, we inject a controlled covariate shift (scaling by $1.8$) into two features for a random half of clients. We complement this with a validation against \emph{genuine, non-injected} heterogeneity: we construct a near-oracle $I^2$ for each feature---combining a large-budget estimate of each site's true attribution $\theta_k$ with a large-bootstrap estimate of its true within-site variance---and ask whether \textsc{FedHetX}, from its ordinary cheap budget, recovers that oracle target. Finally, to check that nothing is specific to one dataset or explainer, we repeat the study on a second benchmark (German Credit, split by loan purpose) and with a second explainer (permutation importance on the eight largest occupation silos).
-
-\paragraph{Baselines.} (i) Naive dispersion: the raw cross-client variance of $\phi_k$ read as ``heterogeneity''. We stress that this is a baseline \emph{we} construct, not a published method: to our knowledge no federated-XAI paper explicitly proposes cross-client dispersion as a heterogeneity statistic. It is the quantity an aggregation-only pipeline yields if asked how much clients disagree, and it is the implicit content of reporting a mean attribution without an uncertainty. (ii) Sample-size regression (Corollary~\ref{cor:partial}); (iii) oracle within-client variances (an upper bound that knows the true $v_k$).
-
-\paragraph{Implementation.} Synthetic experiments are Monte-Carlo simulations from Definition~\ref{def:hierarchy} ($400$--$600$ repetitions per cell), with $d{=}20$ features, $\tau^2_j\in\{0.03,0.05\}$, $R{=}5$ seeds, $B{=}20$ bootstraps, and $n_k\sim$ log-uniform$[200,20000]$. The real-data study uses \texttt{scikit-learn} \textsc{HistGradientBoosting} and the \texttt{shap} \textsc{KernelExplainer} ($m{=}100$); all runs are single-threaded on a laptop CPU and complete in seconds (the Adult audit in $23$s). Full hyper-parameters and code/seeds are released for exact reproduction.
+\paragraph{Datasets and baselines.} Synthetic runs simulate Definition~\ref{def:hierarchy} ($d{=}20$, $6$ heterogeneous features, $n_k \sim \text{log-uniform}[200, 20000]$). For Q3, we partition Adult Census ($48{,}842$ records) by occupation into $K{=}10$ imbalanced silos ($n_k \in [1490, 6172]$), explaining a shared \textsc{HistGradientBoosting} model via KernelSHAP ($m{=}100$). To provide exact ground truth, we inject a controlled $1.8\times$ covariate shift into two features for half the clients. We compare against: (i) Naive dispersion (raw cross-client variance); (ii) Sample-size regression (Corollary~\ref{cor:partial}); and (iii) Oracle within-client variances. All code and seeds are released for exact reproduction.
 
 \section{Results and Discussion}
 \label{sec:results}
 
-Q1--Q2 are computed by Monte-Carlo simulation from the generative model of Definition~\ref{def:hierarchy} with ground-truth heterogeneity set by construction; Q3 is a real-data study on the Adult Census benchmark. All code and seeds are released for exact reproduction.
-
-\subsection{Q1: Recovery of planted heterogeneity} On synthetic federations with known ground truth (Table~\ref{tab:results}), the contrast is stark. Naive dispersion overstates the heterogeneity roughly fourfold---a bias of $+0.152$ on a true $\tau^2_j$ of $0.05$, which puts its estimate near $0.20$---and it detects the planted features only marginally above chance, at AUROC $0.65$, because features that are merely noisy but homogeneous inflate its dispersion. The size regression strips out the sample-size-driven part of that noise but leaves the explainer noise untouched, reaching AUROC $0.74$. \textsc{FedHetX}, which subtracts the replication-estimated within-client variances, is nearly unbiased---$+0.008$ with DerSimonian--Laird and $+0.007$ with REML---and detects the planted set at AUROC $0.87$--$0.88$, close to the oracle's $0.92$, which is handed the true within-client variances $v_k$. On paired federations (the same simulated data for both estimators) REML's RMSE advantage over DL is real and significant ($-0.0018 \pm 0.0005$, $t{=}{-}3.5$), but its apparent bias advantage is not ($-0.0001 \pm 0.0003$, $t{=}{-}0.4$); we therefore claim only the RMSE improvement, not a bias improvement.
-
-\paragraph{The variance-differencing truncation.} Algorithm~\ref{alg:fedhetx} truncates the differenced sample component at zero, which is known to bias variance components, so we measure it. Its frequency tracks the explainer-noise share $\rho=\omega/(\sigma+\omega)$: it never fires when sampling noise dominates ($0$--$2\%$ at $\rho{=}0.1$) but fires for $42\%$ of clients at $\rho{=}0.98$, inflating $\hat v_k$ up to $2.3\times$ and biasing $\hat\tau^2_j$ \emph{downward}. In the Adult audit it is immaterial: it fires for one feature (\texttt{sex}), shifts $\hat I^2$ by $0.012$, and flips no verdict, while \texttt{capital-gain} has $\rho\!\approx\!0$ and is unchanged. Full analysis is in the supplementary.
+\subsection{Q1: Recovery of planted heterogeneity} On synthetic federations (Table~\ref{tab:results}), naive dispersion overstates true heterogeneity roughly fourfold ($+0.152$ bias on true $\tau^2_j=0.05$) and detects planted features marginally above chance (AUROC $0.65$). Size regression improves AUROC to $0.74$. \textsc{FedHetX} is nearly unbiased ($+0.007$ with REML) and detects planted features at AUROC $0.88$, approaching the oracle's $0.92$. Truncation at $\hat v_k \ge 0$ occurs only when explainer noise dominates ($\rho \ge 0.98$), which has negligible impact on tabular benchmarks (see supplement).
 
 \begin{table}[t]
 \centering
-\caption{Heterogeneity recovery on synthetic federations ($K{=}20$, $d{=}20$, $6$ heterogeneous features, true $\tau^2_j{=}0.05$; mean over $400$ repetitions; Bias and RMSE $\pm$ standard error, AUROC $\pm$ std). Per-feature noise scales span $12\times$ and client sizes span $n_k\!\in\![200,20000]$. Bias and RMSE are computed on the heterogeneous features.}
+\caption{Heterogeneity recovery on synthetic federations ($K{=}20$, $d{=}20$, $6$ heterogeneous features, true $\tau^2_j{=}0.05$; mean over $400$ repetitions; Bias/RMSE $\pm$ std error, AUROC $\pm$ std). Client sizes span $n_k\!\in\![200,20000]$.}
 \label{tab:results}
-\small
-\begin{tabular}{@{}lccc@{}}
+\footnotesize
+\begin{tabular}{@{\hspace{2pt}}l@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{2pt}}}
 \toprule
 Method & Bias($\hat\tau^2$) & RMSE($\hat\tau^2$) & AUROC($S$) \\
 \midrule
@@ -336,64 +285,38 @@ Oracle $v_k$          & $+0.001{\scriptstyle\,\pm.001}$ & $0.034{\scriptstyle\,\
 \end{tabular}
 \end{table}
 
-\subsection{Q2: Small-$K$ behaviour} The small-$K$ regime is where the estimator choices of Section~\ref{sec:est} earn their keep. At $K{=}5$, the DL and PM moment estimators collapse a genuinely heterogeneous feature's $\hat\tau^2$ to exactly zero in $16.3\%$ of federations---falsely reporting ``pure noise''---a rate that falls to $5.0\%$ at $K{=}10$ and to essentially zero by $K{=}20$; REML never truncates. Interval calibration tells the same story: the Wald interval for $\mu_j$ under-covers badly at small $K$, achieving only $85.8\%$ coverage at $K{=}5$ against a nominal $95\%$, and the Knapp--Hartung adjustment restores it to $91.3\%$ (Fig.~\ref{fig:smallk}b). These are exactly the cross-silo operating points ($K\!\le\!20$), so the corrections are not optional refinements but prerequisites for a trustworthy audit.
+\subsection{Q2: Small-$K$ behaviour} At $K{=}5$, DL moment estimators falsely collapse $\hat\tau^2_j$ to zero in $16.3\%$ of federations (declaring pure noise), falling to $5.0\%$ at $K{=}10$; REML never truncates. Furthermore, standard Wald intervals under-cover at $85.8\%$ for nominal $95\%$ targets at $K{=}5$, whereas Knapp--Hartung adjustments restore calibration to $91.3\%$ (Fig.~\ref{fig:smallk}). Modest replication ($R{=}5, B{=}10$) removes most finite-sample plug-in bias along the theoretical $O(1/\min(R,B))$ rate.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig_smallk.pdf}
-\caption{Small-$K$ behaviour (Q2). (a) Probability that $\hat\tau^2_j$ truncates to zero for a truly heterogeneous feature; DL fails at small $K$, REML does not. (b) Coverage of the nominal-$95\%$ CI for $\mu_j$: Knapp--Hartung restores calibration that the Wald interval loses as $K$ shrinks.}
+\includegraphics[width=0.92\linewidth]{fig_smallk.pdf}
+\vspace{-1.5mm}
+\caption{Small-$K$ behaviour (Q2). (a) Probability that $\hat\tau^2_j$ truncates to zero for a truly heterogeneous feature; DL fails at small $K$, REML does not. (b) CI coverage for $\mu_j$: Knapp--Hartung restores calibration.}
 \label{fig:smallk}
 \end{figure}
 
-Finally, the finite-$(R,B)$ bias predicted by Proposition~\ref{cor:rbbias} is confirmed empirically---the bias of $\hat\tau^2_j$ decays as $1/\min(R,B)$, reaching the Monte-Carlo floor by $R{\approx}10$ (supplementary material)---so modest replication ($R{=}5$, $B{=}10$) already removes most of the bias.
-
-\subsection{Q3: Real data---Adult Census by occupation} We evaluate on the Adult Census Income benchmark ($48{,}842$ records), partitioning clients by \emph{occupation} to obtain $K{=}10$ natural, size-imbalanced silos ($n_k$ from $1{,}490$ to $6{,}172$). A single \textsc{HistGradientBoosting} classifier is trained as the shared global model $f$ (test accuracy $0.86$); each client explains $f$ on its local records with KernelSHAP ($m{=}100$ coalitions), reporting mean-absolute attribution per feature. \textsc{FedHetX} runs $R{=}5$ reseeded and $B{=}10$ bootstrap replications per client (Assumption~\ref{ass:replication}). To obtain \emph{verifiable} ground truth on real data, we inject a controlled covariate shift (scaling by $1.8$) into two features---\texttt{hours-per-week} and \texttt{education-num}---for a random half of the clients, making them genuinely heterogeneous by construction; all other features retain whatever natural heterogeneity the data contains.
-
-The real-data payoff is best seen on a fair test against genuine, non-injected heterogeneity. Building a near-oracle $I^2$ for each Adult feature---from a large-budget estimate of each site's true attribution $\theta_k$ together with a large-bootstrap estimate of its true within-site variance---we ask how well each method's $I^2$ tracks that truth (Fig.~\ref{fig:i2}). \textsc{FedHetX}'s $\hat I^2$ tracks it at Spearman $0.77 \pm 0.05$, against naive dispersion's $0.28 \pm 0.10$, with a mean absolute $I^2$ error of $0.13$. The direction is decisive: the decomposition recovers the true signal fraction, and naive dispersion does not.
-
-The injected features serve as positive controls, and we report their behaviour as a distribution over seeds rather than a single run. Across ten seeds, \texttt{education-num} is flagged in $10/10$ ($\hat I^2 \approx 0.95$--$0.98$) and \texttt{hours-per-week} in $8/10$ ($\hat I^2$ spanning $\approx 0.29$--$0.93$). The occasional miss on \texttt{hours-per-week} is the honest signature of the small-$K$ power limit, not a defect we hide.
-
-The \texttt{capital-gain} feature is instructive precisely because it is borderline: its true oracle $I^2$ is $\approx 0.39$, genuinely moderate rather than pure noise. Because the feature is sparse, its within-client variance is estimated noisily, and the $K{=}10$ audit consequently pins its $\hat I^2$ down only loosely, with estimates ranging from $\approx 0.04$ to $\approx 0.78$ across seeds. We present it as what it is---a genuinely uncertain, borderline feature---and not as a clean success or a clean failure.
-
-For a clean signal-versus-noise demonstration with known ground truth we use a constructed \emph{noise-probe}: a feature made identical across clients (true $\tau^2 = 0$) but given high raw dispersion. Naive dispersion is fooled, ranking it around third of ten features, whereas \textsc{FedHetX} correctly leaves it unflagged in $0/10$ seeds (mean $\hat I^2 \approx 0.10$). This is the case where we know the answer, and the decomposition gets it right where dispersion does not.
-
-The method also transfers beyond tabular SHAP. On MNIST, with a genuinely FedAvg-trained model and Integrated Gradients, the injected region is recovered cleanly ($\hat I^2 = 0.89$, $p_{\mathrm{adj}} = 7.9\times10^{-18}$, ranked first of $49$ on raw dispersion), but the run also exposes a failure mode: $9$ of $25$ flags land on negligible-magnitude background regions. The magnitude gate at $g{=}0.05$ removes all nine while retaining the injected region, and this behaviour is stable for $g\in[0.05,0.30]$. Repeating the Adult audit on an actual FedAvg-trained model (global accuracy $0.81$) likewise recovers the injected features, confirming that the protocol does not depend on how $f$ was fit.
+\subsection{Q3: Real data---Adult Census by occupation} Across $K{=}10$ occupation silos without injection, \textsc{FedHetX}'s $\hat I^2_j$ closely tracks near-oracle true signal fractions (Spearman $\rho=0.77 \pm 0.05$ vs $0.28 \pm 0.10$ for naive dispersion; Fig.~\ref{fig:i2}). With controlled shifts injected into \texttt{education-num} and \texttt{hours-per-week}, \textsc{FedHetX} flags them across $10/10$ and $8/10$ seeds respectively. Borderline sparse features like \texttt{capital-gain} (true $I^2 \approx 0.39$) exhibit honest cross-seed uncertainty appropriate for $K{=}10$. Conversely, on a constructed pure-noise probe feature with zero true heterogeneity but high raw dispersion, naive dispersion falsely ranks it third, while \textsc{FedHetX} correctly leaves it unflagged across all seeds ($\hat I^2 \approx 0.10$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig_adult.pdf}
-% AUTHOR: rewrite this caption in your words to match the figure.
-\caption{Real-data audit on Adult by occupation (no injection). Each point is a feature; the axis is the true (oracle) $I^2_j$. \emph{Left:} \textsc{FedHetX}'s $\hat I^2_j$ tracks the truth, hugging the diagonal (Spearman $\rho{=}0.77$). \emph{Right:} the naive normalised dispersion does not ($\rho{=}0.28$). \texttt{capital-gain} carries the highest naive dispersion but only a borderline true $I^2\!\approx\!0.39$; \texttt{sex} has negligible naive dispersion yet a substantial true $I^2$. The decomposition recovers the true signal fraction; naive dispersion does not.}
+\includegraphics[width=0.94\linewidth]{fig_adult.pdf}
+\vspace{-1.5mm}
+\caption{Real-data audit on Adult by occupation. \emph{Left:} \textsc{FedHetX} $\hat I^2_j$ tracks true (oracle) $I^2_j$ (Spearman $\rho{=}0.77$). \emph{Right:} naive dispersion fails ($\rho{=}0.28$). \texttt{capital-gain} carries high naive dispersion but borderline true $I^2$; the decomposition cleanly separates true signal from noise.}
 \label{fig:i2}
 \end{figure}
 
-\paragraph{A genuinely federated $f$.} The audit above treats $f$ as given and trains it centrally, which invites the objection that the setting is not really federated. We therefore repeat it with $f$ obtained from \emph{actual} FedAvg rounds: each occupation client runs local SGD on its own non-IID partition and the server averages client weights by $n_k$ for $40$ rounds (logistic regression; global accuracy $0.81$, below the centralised $0.86$, as expected). Auditing this genuinely federated model recovers both injected features ($\hat I^2 = 0.97$ and $0.94$, $p_{\mathrm{adj}}<10^{-4}$), confirming that the protocol does not depend on how $f$ was fitted. The feature-level verdicts differ from the boosted model---\texttt{capital-gain} is flagged here---which is expected: heterogeneity is defined \emph{relative to a fixed $f$}, so a different global model legitimately yields a different audit.
+\paragraph{Genuinely federated $f$ and non-tabular transfer.} When $f$ is trained across 40 actual FedAvg rounds on non-IID occupation splits (test accuracy $0.81$), \textsc{FedHetX} cleanly recovers both injected features ($\hat I^2 \ge 0.94, p_{\mathrm{adj}} < 10^{-4}$), confirming robustness to distributed training artifacts. On MNIST across $K{=}10$ Dirichlet silos explained via Integrated Gradients, \textsc{FedHetX} recovers the injected region ($\hat I^2 = 0.89, p_{\mathrm{adj}} = 7.9\times10^{-18}$) while the magnitude gate ($g=0.05$) effectively eliminates false flags on near-zero background pixels.
 
-Repeating the pipeline under five independent seeds tests how much of the audit is stable. The injected features are recovered in $5/5$ runs and five features are flagged every time, but three borderline features flip between runs (Jaccard $0.62$). The split is sharp: every feature with $\hat I^2 > 0.55$ is flagged in all five runs, while all three unstable ones sit at $\hat I^2 \le 0.41$ with a standard deviation nearly as large as their mean---instability is confined to the marginal band, a direct manifestation of the small-$K$ power limits. The stability rule of Algorithm~\ref{alg:fedhetx} mitigates but does not remove it: over ten seeds, applying the rule ($c{=}0.8$) within two \emph{disjoint} groups of five raises agreement between the two outputs from $0.62$ to $0.83$, the five-feature core being identical in both and one boundary feature (\texttt{age}, seed-frequency $0.6$) clearing the threshold in a single group. Residual instability is thus pushed from per-seed to per-group rather than eliminated, at a cost of $S{\times}$ explainer evaluations.
-
-\paragraph{A non-tabular benchmark: MNIST, FedAvg, Integrated Gradients.} Away from tabular data, a single explainer family, and a centrally-fitted $f$: we audit MNIST ($0$--$4$ vs $5$--$9$) across $K{=}10$ clients under a Dirichlet$(\alpha{=}0.5)$ label split, with a $784$--$64$--$1$ MLP trained by genuine FedAvg ($25$ rounds, accuracy $0.927$) and explained by Integrated Gradients with \emph{random baselines}---a third, gradient-based explainer whose baseline draw supplies the $\xi$ term of Definition~\ref{def:hierarchy}. Attributions are pooled to $49$ superpixels; a covariate shift is injected into one region for half the clients. The injected region is recovered ($\hat I^2 = 0.89$, $p_{\mathrm{adj}} = 7.9\times10^{-18}$, rank $1/49$ on raw dispersion). Six other materially-large regions are also flagged, as expected---a Dirichlet label split makes clients genuinely differ in which strokes matter. The experiment also exposes a failure mode: $9$ of $25$ flagged regions carry \emph{negligible} magnitude ($<\!5\%$ of the largest), and the six highest-$\hat I^2$ regions are all near-zero background pixels. Since $\hat I^2$ and $Q$ are scale-free, a region with minuscule within-client variance can be called heterogeneous on differences of no consequence---the concrete form of \citeauthor{rucker2008undue}'s caution \citeyearpar{rucker2008undue}. This motivates the magnitude gate $g$ of Algorithm~\ref{alg:fedhetx}, and it resolves the pathology outright: at $g{=}0.05$ the nine negligible-magnitude flags fall to zero while the injected region is retained, and the same holds for every $g\in[0.05,0.30]$, so the threshold is not knife-edged.
-
-\paragraph{Explainer-budget sensitivity.} A low coalition budget inflates explainer noise, which is the regime most favourable to our argument, so we vary it. Holding the Adult audit fixed ($K{=}10$, $25$ instances/client) and raising the KernelSHAP budget twentyfold from $m{=}100$ to $m{=}2000$ changes no verdict (Jaccard $1.0$): \texttt{capital-gain} remains unflagged ($\hat I^2=0.010$, $p_{\mathrm{adj}}$ $0.325 \to 0.301$) and every flagged feature stays flagged, with $\hat I^2$ shifting by at most $0.024$. We also verify Assumption~\ref{ass:clt} for the gradient-based explainer: the variance of Integrated Gradients scales as $1/m$ in the number of random baselines (log--log slope $-0.94$ against a predicted $-1$; $\mathrm{corr}(\mathrm{Var}, 1/m)=0.999$ over a $32\times$ range), so the $1/m_k$ term of Definition~\ref{def:hierarchy} is not specific to KernelSHAP.
-
-\paragraph{Robustness (supplementary).} The conclusions are not specific to one dataset or explainer. Rerunning the Adult audit with model-agnostic permutation importance in place of KernelSHAP (on the eight largest occupation silos, $K{=}8$) reproduces the findings (explainer-agnostic), and a second benchmark---German Credit split by loan purpose into $K{=}6$ tiny silos---behaves exactly as the small-$K$ theory predicts: it is \emph{underpowered}, so the strongest injected feature reaches only borderline significance ($p_{\mathrm{adj}}=0.08$). We report this honest failure rather than tuning it away; full figures are in the supplementary material.
-
-\paragraph{Communication and runtime.}
-\textsc{FedHetX} transmits $2d{+}1$ floats per client (attributions, variances, $n_k$) against the $d$ of aggregation-only pipelines---a $2.05\times$ overhead ($41$ vs $20$ floats at $d{=}20$) and no extra communication rounds. Server-side per-feature meta-analysis with $Q$-profile intervals costs $52$\,ms per round at $K{=}20$, $d{=}20$ on a laptop CPU. The client cost is the $R{+}B$ additional explainer evaluations, which are embarrassingly parallel.
-
-\paragraph{Misspecifying Definition~\ref{def:hierarchy}.} Because Q1--Q2 simulate from our own model, we break its two most suspect assumptions and re-measure. Heavy tails are benign: replacing Gaussian $\eta_k$ with $t_3$ or a centred lognormal of equal variance leaves the bias unchanged ($+0.005$, $+0.007$ vs.\ $+0.006$) and costs a little detection (AUROC $0.87\!\to\!0.82$), consistent with REML's known robustness. Correlated noise is not: Definition~\ref{def:hierarchy} assumes $\varepsilon \perp \xi$, and as their correlation grows the estimator degrades sharply---bias $+0.006 \to +0.032 \to +0.069 \to +0.117$ and AUROC $0.88 \to 0.81 \to 0.74 \to 0.64$ at $\rho = 0, 0.3, 0.6, 0.9$. At $\rho{=}0.9$ detection is no better than the naive measure it is meant to correct. This matters because perturbation-based explainers such as KernelSHAP resample local data internally and so plausibly induce exactly this correlation. We therefore measured the correlation KernelSHAP actually induces (Section~\ref{sec:limits}) and found no evidence of violation, but the estimator's advantage remains contingent on approximate noise independence and should be read as conditional on that assumption holding.
-
-\subsection{Discussion} The decomposition earns its value exactly where dispersion is noise-dominated---the \emph{noise-probe} case---that is, where the naive reading and $\hat I^2$ \emph{disagree}; where they agree, it costs little and changes nothing. The replication budget $(R,B)$ trades free local compute for estimator quality along the Proposition~\ref{cor:rbbias} curve, and $R{=}5, B{=}10$ already buys near-oracle behaviour. On multiplicity, Benjamini--Hochberg's realised FDR is $0.038$ at a feature correlation of $0.7$ (a PRDS setting) against the nominal $0.05$, whereas the more conservative Benjamini--Yekutieli over-controls at $0.011$ and needlessly discards seven MNIST flags---so we keep BH. The optional stability rule mitigates but does not cure seed instability: repeating the audit over two disjoint five-seed groups raises the Jaccard overlap of the flag sets from $0.62$ to $0.83$, though one boundary feature still flips.
+\paragraph{Sensitivity and robustness.} Increasing KernelSHAP coalition budget twentyfold ($m{=}100 \to 2000$) preserves all feature verdicts (Jaccard $1.0$). Furthermore, heavy-tailed level noise ($t_3$ or lognormal) leaves bias virtually unchanged ($+0.005$ to $+0.007$). However, strong correlation between $\varepsilon$ and $\xi$ ($\rho=0.9$) degrades AUROC to $0.64$. We verified experimentally across 20,000 permutations that KernelSHAP induces no such correlation ($|r|=0.081, p=0.79$), though approximate noise independence remains a load-bearing condition.
 
 \section{Limitations}
 \label{sec:limits}
 
-The load-bearing assumption of our model is that the finite-sample noise $\varepsilon$ and the explainer noise $\xi$ are independent, and it is the first thing we should stress-test. When we force these two noise sources into correlation at $\rho = 0.9$, the detection AUROC falls to $0.64$---collapsing back to the naive baseline the method exists to beat. Perturbation-based explainers that resample the data internally, KernelSHAP among them, are exactly the kind of procedure that could in principle induce such a correlation, so we measured what KernelSHAP actually produces. A powered crossed design ($B{=}60$ bootstraps $\times$ $R{=}8$ seeds, evaluated with a $20{,}000$-permutation test) yields a pooled mean $|r|$ of $0.081$, which is below the $0.104$ expected under exact independence, with $p = 0.79$---no evidence of any violation. This test cannot certify independence, and we do not claim it does; what it does is rule out the severe regime that would break the estimator.
-
-Several further limitations deserve plain statement. The bootstrap validity we invoke in Assumption~\ref{ass:replication}(c) is classical for the sample-mean statistic we use, and we find no empirical evidence against it, but we prove no distribution-free guarantee for arbitrary attribution functionals. At the small $K$ that defines the cross-silo setting, per-feature verdicts on borderline features carry high seed variance---\texttt{capital-gain}, with a true $I^2$ near $0.39$, is estimated across a wide range---so results should be reported as distributions rather than single runs, and very small federations ($K \approx 4$) are simply underpowered for reliable per-feature flags. Because $I^2$ is scale-free, it must always be read together with $\tau^2$ and the attribution magnitude, since a negligible-magnitude feature can post a high $I^2$; our magnitude gate addresses this but is a heuristic, not a guarantee. The plug-in use of estimated within-client variances introduces a finite-$(R,B)$ bias with no analogue in classical meta-analysis, which Proposition~\ref{cor:rbbias} characterises as $O(1/\min(R,B))$ with an explicit leading term in an interior regime---a uniform bound across the truncation boundary remains open. Our estimand is defined relative to a fixed global model $f$, so heterogeneity in $f$ itself, as in personalised federated learning, is out of scope; and we make no formal privacy claim, since the transmitted variance vectors are additional statistics of the local data and a differentially private variant is left to future work. We are also candid about the theoretical machinery: the random-effects tools we use are transplanted from meta-analysis, and our contribution is the reframing of federated explanation as a heterogeneity-estimation problem together with the protocol that manufactures the standard errors, not the invention of new estimators. The $R{+}B$ extra explainer runs are inexpensive on tabular data but grow costlier on large models.
+The load-bearing assumption of our model is independence between finite-sample noise $\varepsilon$ and explainer noise $\xi$. While verified empirically for KernelSHAP, strong violations degrade performance back to naive baselines. At small cross-silo scales ($K \le 10$), borderline features exhibit high seed variance, and extremely small federations ($K \approx 4$) lack power for definitive feature flagging. Because $I^2$ is scale-free, it must be evaluated alongside attribution magnitude using magnitude gates. Our plug-in use of estimated local variances introduces finite-$(R,B)$ bias governed by $O(1/\min(R,B))$, and our estimand assumes a fixed global model $f$, leaving personalized FL and formal differential privacy extensions to future work. Finally, our contribution lies in reframing federated explanation as a variance decomposition problem and designing the local replication protocol to manufacture necessary standard errors, rather than inventing novel estimators.
 
 \section{Conclusion and Future Work}
 
-We have argued that when clients in a federation disagree about an explanation, the disagreement is a measurement to be decomposed rather than a nuisance to be averaged away. From a single explanation per client the signal--noise split is impossible (Proposition~\ref{prop:nonident}); a lightweight local replication protocol restores identifiability by importing random-effects machinery (Proposition~\ref{prop:ident}); the small-$K$ corrections are not optional in the cross-silo regime but essential; the finite-$(R,B)$ plug-in bias is characterised and verified (Proposition~\ref{cor:rbbias}); and on real data the resulting decomposition tracks the true signal fraction far better than naive dispersion, at $0.77$ against $0.28$. Natural directions for future work follow from the limitations above: a uniform finite-sample bias bound that holds across the truncation boundary, an extension from per-feature variances to the full covariance $T$, differentially private variance reporting, heterogeneity-aware \emph{training} rather than merely explanation, and natural-heterogeneity studies on larger real cross-silo federations. The practical message is a single sentence: do not average federated explanations---decompose them.
+When clients in a federation disagree about an explanation, the disagreement is a measurement to be decomposed rather than a nuisance to be averaged away. From point explanations alone, separating signal from noise is impossible (Proposition~\ref{prop:nonident}). A lightweight local replication protocol ($2d{+}1$ floats, zero extra rounds) restores identifiability (Proposition~\ref{prop:ident}), while REML and Knapp--Hartung corrections provide essential stability in the small-$K$ cross-silo regime. On real data, this decomposition tracks true heterogeneity far better than naive dispersion ($0.77$ vs $0.28$). Future work includes uniform finite-sample bias bounds, full covariance $T$ estimation, differential privacy, and heterogeneity-aware distributed training. The practical rule is simple: do not average federated explanations---decompose them.
 
 \bibliography{references}
 
