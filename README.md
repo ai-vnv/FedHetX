@@ -113,18 +113,9 @@ Across large-scale real-world tabular federations where clients correspond to di
 ## 🛠️ Repository Structure & Reproducibility Suite
 
 ```text
-├── code/
-│   ├── estimators.py             # Core REML, Cochran's Q, and Knapp-Hartung statistical estimators
-│   ├── adult_experiment.py       # Adult Census (K=10) natural heterogeneity benchmark across 5 seeds
-│   ├── bank_experiment.py        # Bank Marketing (K=11) large-scale natural shift and injected audit
-│   ├── femnist_experiment.py     # MNIST FedAvg CNN audit with Integrated Gradients
-│   ├── run_experiments.py        # Controlled K=20 Monte Carlo simulation suite and coverage tests
-│   ├── make_figures.py           # Automated figure generator producing crisp publication PDFs/PNGs
-│   └── requirements.txt          # Minimal Python dependencies
-├── figs/                         # High-resolution 300-DPI PNG and PDF figures used in the manuscript
-├── main.tex / main.pdf           # Full manuscript (AAAI 2027 dual-column format, exactly 6 pages compliant with AAAI constraints)
-├── supplementary.tex / .pdf      # Complete proofs of Propositions 1-3 and extended tabular audits
-└── references.bib                # Verified bibliography
+├── code/                         # Core statistical estimators, benchmarking pipelines, and requirements
+├── figs/                         # High-resolution publication PDFs and web-ready PNGs of all figures
+└── results/                      # Pre-computed JSON/NPY arrays from all empirical benchmark runs
 ```
 
 ### Quick Start Instruction Suite
@@ -132,9 +123,9 @@ Across large-scale real-world tabular federations where clients correspond to di
 All experiments are bit-reproducible across independent seeds. To regenerate the complete empirical suite and publication figures from scratch:
 
 ```bash
-# 1. Clone the repository and install dependencies
-git clone https://github.com/adeliusa486/FEDHTEX.git
-cd FEDHTEX
+# 1. Clone the anonymous repository or unpack the code zip and install dependencies
+git clone https://anonymous.4open.science/r/FEDHTEX-2D76/  # Or unpack code_and_data.zip
+cd FEDHTEX-2D76
 pip install -r code/requirements.txt
 
 # 2. Run the real-world tabular natural heterogeneity benchmarks
