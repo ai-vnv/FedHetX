@@ -163,25 +163,6 @@ For a model with d=20 features, this corresponds to transmitting exactly **41 fl
 
 ---
 
-## 📝 Citation
-
-This repository is currently under **double-blind peer review** for AAAI 2026. 
-
-If you reference this codebase or our statistical decomposition during the review period, please cite:
-
-```bibtex
-@inproceedings{anonymous2026federated,
-  title     = {Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement},
-  author    = {Anonymous Authors},
-  booktitle = {Submitted to the AAAI Conference on Artificial Intelligence (Under Review)},
-  year      = {2026}
-}
-```
-
-*Note: Full author attribution and exact BibTeX citation keys will be published upon de-anonymization following the conference review process.*
-
----
-
 ## 📄 License
 
 This repository is released under the **MIT License**. See the `LICENSE` file for details.
