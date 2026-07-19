@@ -3,9 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Framework: PyTorch | scikit-learn](https://img.shields.io/badge/Framework-PyTorch%20%7C%20scikit--learn-orange.svg)](https://pytorch.org/)
-[![Status: Submitted to AAAI 2026](https://img.shields.io/badge/Conference-AAAI%202026%20Submission-purple.svg)](https://aaai.org/)
+[![Status: Submitted to AAAI 2027](https://img.shields.io/badge/Conference-AAAI%202027%20Submission-purple.svg)](https://aaai.org/)
 
-Official research codebase and statistical library for **Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement**.
+Official research codebase and statistical library for **Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement** (Submitted to AAAI 2027).
 
 <p align="center">
   <img src="figs/fig_adult.png" width="850" alt="FedHetX Overview on Adult Census Income"/>
