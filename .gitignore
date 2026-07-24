@@ -26,3 +26,4 @@ Thumbs.db
 # anonymised build outputs (regenerate with code/make_anon_bundle.py)
 anon/
 fedhetx_anonymous_supplement.zip
+/Paper
