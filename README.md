@@ -79,23 +79,24 @@ for j in range(5):
 
 ## 📊 Comprehensive Empirical Benchmarks
 
-### 1. Deep Learning Vision Audit (`MNIST FedAvg CNN`)
-We trained a convolutional neural network across K=10 non-IID Dirichlet partitions (α=0.1) and decomposed `Integrated Gradients` attributions across 28 × 28 input pixels. When we injected a targeted 2× intensity shift into a specific spatial patch for half the federation:
+### 1. Deep Learning Vision Audit (`MNIST FedAvg MLP`)
+We trained a `784-64-1` MLP by genuine FedAvg (25 rounds, 0.927 accuracy) across K=10 non-IID Dirichlet partitions (α=0.5) over the digit classes, and decomposed `Integrated Gradients` attributions pooled to 49 (`7 × 7`) superpixels. When we injected a targeted 2× intensity shift into a specific superpixel region for half the federation:
 
 <p align="center">
   <img src="figs/fig_mnist.png" width="820" alt="MNIST FedAvg Integrated Gradients Audit"/>
   <br>
-  <em>Figure 3: Deep Learning Vision Audit. While naive cross-client dispersion highlights spurious edge and background pixels driven by limited local sample sizes (middle), FedHetX (I²) cleanly isolates the true injected heterogeneous region (right) with p = 7.9 × 10⁻¹⁸.</em>
+  <em>Figure 3: Deep Learning Vision Audit. While naive cross-client dispersion highlights spurious edge and background superpixels driven by limited local sample sizes (middle), FedHetX (I²) cleanly isolates the true injected heterogeneous region (right) with p = 7.9 × 10⁻¹⁸.</em>
 </p>
 
-### 2. Tabular Natural-Heterogeneity Benchmarks (`Adult Census` & `Bank Marketing`)
-Across large-scale real-world tabular federations where clients correspond to distinct occupations, `FedHetX` dramatically outperforms naive dispersion in tracking true underlying data differences:
+### 2. Tabular Natural-Heterogeneity Benchmarks (`Adult Census`)
+On real-world tabular federations where clients correspond to distinct occupations, `FedHetX` recovers the oracle attribution-heterogeneity ranking far better than naive dispersion:
 
 | Dataset | Federation Scale | Model & Explainer | Naive Dispersion vs. Oracle | FedHetX (I²) vs. Oracle | Performance Gain |
 | :--- | :---: | :--- | :---: | :---: | :--- |
 | **Adult Census Income** | K=10 Occupations | `HistGradientBoosting` + `KernelSHAP` | ρ = +0.280 | **ρ = +0.768** | **2.7× better tracking** |
-| **Bank Marketing** | K=11 Occupations | `HistGradientBoosting` + `KernelSHAP` | ρ = +0.181 | **ρ = +0.301** | **+66% better tracking** |
 | **Synthetic Federations** | K=20 Silos | Analytical Linear Model | AUROC 0.651 | **AUROC 0.878** | **+22.7 points AUROC** |
+
+> **Bank Marketing (`K=11`, a harder, mixed case — reported honestly.)** On Bank Marketing (`results/bank.json`), the two heterogeneity signals diverge. `FedHetX` tracks *input-space* client heterogeneity (Kruskal–Wallis H across silos) better than naive dispersion (Spearman ρ ≈ **0.29 vs 0.12**). However, on this dataset naive dispersion happens to align tightly with the oracle *attribution* spread (ρ ≈ **0.94** vs **−0.18** for FedHetX I²), so `FedHetX` does **not** improve oracle-attribution tracking here. We report this openly: it is a concrete instance of the paper's own caveat that I² is a scale-free relative index and must be read alongside attribution magnitude and τ². The full per-seed, per-feature numbers (natural and injected, 5 seeds each) are in `results/bank.json`.
 
 ---
 
@@ -120,7 +121,7 @@ Across large-scale real-world tabular federations where clients correspond to di
 
 ### Quick Start Instruction Suite
 
-All experiments are bit-reproducible across independent seeds. To regenerate the complete empirical suite and publication figures from scratch:
+All experiments are bit-reproducible across independent seeds. All commands below are run **from the repository root** (so that `from code.estimators import ...` resolves to this package). To regenerate the complete empirical suite and publication figures from scratch:
 
 ```bash
 # 1. Clone the anonymous repository or unpack the code zip and install dependencies
@@ -128,16 +129,21 @@ git clone https://anonymous.4open.science/r/FEDHTEX-2D76/  # Or unpack code_and_
 cd FEDHTEX-2D76
 pip install -r code/requirements.txt
 
-# 2. Run the real-world tabular natural heterogeneity benchmarks
-python code/adult_experiment.py
-python code/bank_experiment.py
+# 2. Run the real-world tabular benchmarks
+python code/adult_natural.py        # Adult, K=10 occupations, natural heterogeneity (Spearman rho vs oracle)
+python code/real_data_experiment.py # Adult, K=10, injected-shift recovery (paper Q3)
+python code/bank_experiment.py      # Bank Marketing, K=11 occupations
 
-# 3. Run the deep learning vision audit (FedAvg CNN + Integrated Gradients)
+# 3. Run the deep learning vision audit (FedAvg MLP + Integrated Gradients)
 python code/femnist_experiment.py
 
-# 4. Run the statistical calibration and phase diagram simulations
+# 4. Run the synthetic Monte-Carlo suite (paper Q1/Q2) and the deep battery (E4-E8)
 python code/run_experiments.py
+python code/deep_experiments.py
+
+# 5. Regenerate all publication figures from results/*.json
 python code/make_figures.py
+python code/make_figures2.py
 ```
 
 ---
