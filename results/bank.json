@@ -1,0 +1,1639 @@
+{
+  "config": {
+    "dataset": "bank-marketing",
+    "client_key": "V2(job)",
+    "K": 11,
+    "R": 3,
+    "B": 6,
+    "nsamples": 100,
+    "background": 30,
+    "per_client": 40,
+    "oracle_per": 120,
+    "oracle_R": 3,
+    "shift_features": [
+      "duration",
+      "balance"
+    ],
+    "shift_scale": 1.8,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wall_seconds": 1190.5,
+    "numpy": "1.26.4",
+    "shap": "0.44.0"
+  },
+  "natural": {
+    "acc": 0.9115375197560269,
+    "K": 11,
+    "tracking_mean": {
+      "I2_vs_oracle": -0.1769230769230769,
+      "naive_vs_oracle": 0.9373626373626373,
+      "I2_vs_kruskal": 0.2879120879120879,
+      "naive_vs_kruskal": 0.11538461538461538
+    },
+    "tracking_sd": {
+      "I2_vs_oracle": 0.1271785165642137,
+      "naive_vs_oracle": 0.039407518850639804,
+      "I2_vs_kruskal": 0.10170625021684909,
+      "naive_vs_kruskal": 0.06038958973201796
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "K": 11,
+        "acc": 0.9115375197560269,
+        "tracking": {
+          "I2_vs_oracle": -0.0879120879120879,
+          "naive_vs_oracle": 0.9560439560439561,
+          "I2_vs_kruskal": 0.40659340659340654,
+          "naive_vs_kruskal": 0.15934065934065936
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00013306442234418142,
+            "I2": 0.904516011449053,
+            "naive": 0.015063078406634301,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.013191816240961303,
+            "injected": false,
+            "p_adj": 7.120511672834526e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 9.009056574789881e-06,
+            "I2": 0.7435346624608787,
+            "naive": 0.0033151646307838264,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0023735624376416235,
+            "injected": false,
+            "p_adj": 7.590277345915677e-06,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "duration",
+            "tau2": 7.152471161237112e-05,
+            "I2": 0.2238046208544223,
+            "naive": 0.02036965547472161,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.013619965579728392,
+            "injected": false,
+            "p_adj": 0.15579994728397487,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "campaign",
+            "tau2": 5.462922348284203e-06,
+            "I2": 0.7391980733874085,
+            "naive": 0.00202947701365964,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.00169925771357505,
+            "injected": false,
+            "p_adj": 3.998780804767014e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 1.9232773357996154e-05,
+            "I2": 0.3527889447383363,
+            "naive": 0.0061614115768320295,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.005528784113128466,
+            "injected": false,
+            "p_adj": 0.13068547026895744,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "previous",
+            "tau2": 3.4328893011112203e-06,
+            "I2": 0.6846524103091264,
+            "naive": 0.0013959090659740568,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0007298130331096374,
+            "injected": false,
+            "p_adj": 0.0030123338707478114,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 7.1584280974937725e-06,
+            "I2": 0.8659775016357651,
+            "naive": 0.0029551142540424537,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.0035505972720833003,
+            "injected": false,
+            "p_adj": 3.439204056213232e-13,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 9.406318500105092e-06,
+            "I2": 0.8207806125406722,
+            "naive": 0.0033874686387082627,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.002743521842968488,
+            "injected": false,
+            "p_adj": 2.8965061961881357e-17,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9953437059597718,
+            "naive": 4.178154647963644e-05,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 6.072303176544668e-05,
+            "injected": false,
+            "p_adj": 0.3808418704837176,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "housing",
+            "tau2": 4.53552561962426e-05,
+            "I2": 0.8707721047353653,
+            "naive": 0.007706887920780818,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.006839951617959513,
+            "injected": false,
+            "p_adj": 4.521101373526861e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 5.850506761435541e-06,
+            "I2": 0.7110501234612876,
+            "naive": 0.0016511044418415636,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0015790232258276666,
+            "injected": false,
+            "p_adj": 0.1351935317776716,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "contact",
+            "tau2": 6.276338125089493e-06,
+            "I2": 0.47279199734389515,
+            "naive": 0.0035197549589036756,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.002437520920659845,
+            "injected": false,
+            "p_adj": 0.005212944069306532,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 5.3463543682369713e-05,
+            "I2": 0.7169371503610458,
+            "naive": 0.008984376373934878,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.006184993285991297,
+            "injected": false,
+            "p_adj": 1.5945353557954077e-05,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "K": 11,
+        "acc": 0.9115375197560269,
+        "tracking": {
+          "I2_vs_oracle": -0.35714285714285715,
+          "naive_vs_oracle": 0.9395604395604396,
+          "I2_vs_kruskal": 0.30769230769230765,
+          "naive_vs_kruskal": 0.15384615384615383
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00012664506845866413,
+            "I2": 0.8733994835553923,
+            "naive": 0.015601324300067455,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.016287404497660328,
+            "injected": false,
+            "p_adj": 1.187366570605764e-06,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 5.599468883042981e-06,
+            "I2": 0.5470180948944248,
+            "naive": 0.0020546840085361225,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0025750329232067603,
+            "injected": false,
+            "p_adj": 0.2959616367044856,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "duration",
+            "tau2": 0.000130640539198427,
+            "I2": 0.403469271942251,
+            "naive": 0.016799491435582226,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.009221186292918834,
+            "injected": false,
+            "p_adj": 0.07316162769510993,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "campaign",
+            "tau2": 5.579747240236308e-06,
+            "I2": 0.8245306782847973,
+            "naive": 0.0016124455794723316,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.0020983999823998116,
+            "injected": false,
+            "p_adj": 0.010038493305042771,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 4.1059499092119894e-05,
+            "I2": 0.37568894086082827,
+            "naive": 0.009738779080035313,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.009898494395893836,
+            "injected": false,
+            "p_adj": 0.04881573709100141,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 3.907927769628989e-06,
+            "I2": 0.7353756103992924,
+            "naive": 0.0010608579782004322,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.001231740457097011,
+            "injected": false,
+            "p_adj": 0.04881573709100141,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 4.673665961118189e-06,
+            "I2": 0.8450274466263614,
+            "naive": 0.0019315800058810762,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.001979551544038298,
+            "injected": false,
+            "p_adj": 0.0006328163966335926,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 8.880234877848387e-06,
+            "I2": 0.7337278395451963,
+            "naive": 0.0032913773003003612,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0037703436612266353,
+            "injected": false,
+            "p_adj": 4.440101199232967e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.989464881857907,
+            "naive": 0.0001796062446798633,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 7.851778223642758e-05,
+            "injected": false,
+            "p_adj": 6.0963457886810475e-25,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "housing",
+            "tau2": 2.997439180099013e-05,
+            "I2": 0.869218109063191,
+            "naive": 0.007126806897113829,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.008395464776485268,
+            "injected": false,
+            "p_adj": 1.3642595432930727e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 4.232689823457938e-06,
+            "I2": 0.851444846368994,
+            "naive": 0.002388391183648947,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0012697025601858033,
+            "injected": false,
+            "p_adj": 3.2290707270006117e-18,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 1.1591022253523739e-05,
+            "I2": 0.5691138229372802,
+            "naive": 0.003760333060710132,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.003536387191117051,
+            "injected": false,
+            "p_adj": 1.402225257834044e-06,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 3.841998693340695e-06,
+            "I2": 0.20378905474340747,
+            "naive": 0.004787117503883245,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.0051226281659623625,
+            "injected": false,
+            "p_adj": 0.16516765077164555,
+            "flag_fedhetx": false
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "K": 11,
+        "acc": 0.9115375197560269,
+        "tracking": {
+          "I2_vs_oracle": -0.027472527472527472,
+          "naive_vs_oracle": 0.9505494505494506,
+          "I2_vs_kruskal": 0.09890109890109891,
+          "naive_vs_kruskal": 0.10989010989010989
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.0001483647377265861,
+            "I2": 0.9167470113827052,
+            "naive": 0.013912056454244011,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.013462851731481368,
+            "injected": false,
+            "p_adj": 8.857833928801202e-23,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 8.646213686070623e-06,
+            "I2": 0.6562525410151955,
+            "naive": 0.004131162188928051,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0020893910336979944,
+            "injected": false,
+            "p_adj": 0.0015799896351411152,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "duration",
+            "tau2": 8.744315815003683e-05,
+            "I2": 0.3369562579553288,
+            "naive": 0.012884946638886926,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.010310053929176284,
+            "injected": false,
+            "p_adj": 0.052139140173929184,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "campaign",
+            "tau2": 4.295762162150957e-06,
+            "I2": 0.65115672118005,
+            "naive": 0.0018854470123967476,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.001629769547802514,
+            "injected": false,
+            "p_adj": 0.12622827244792376,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "pdays",
+            "tau2": 0.00018311607389109223,
+            "I2": 0.8769112721173223,
+            "naive": 0.013994550296630635,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.007819838880156377,
+            "injected": false,
+            "p_adj": 6.2258501607814405e-19,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 5.14262059779105e-06,
+            "I2": 0.8656841475101086,
+            "naive": 0.0015623498132200603,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0007971067507116672,
+            "injected": false,
+            "p_adj": 1.512145960239706e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 9.116049339625066e-06,
+            "I2": 0.9188222594261196,
+            "naive": 0.0033347921978925743,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.0032738584583721546,
+            "injected": false,
+            "p_adj": 1.301633714676494e-32,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 9.553724077604495e-06,
+            "I2": 0.7669438043873787,
+            "naive": 0.003413907819170833,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0026993846997908806,
+            "injected": false,
+            "p_adj": 5.118710253617207e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9677065273477659,
+            "naive": 0.00026757308652540816,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 4.150069557916135e-05,
+            "injected": false,
+            "p_adj": 0.16876609352144495,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "housing",
+            "tau2": 3.59454730965078e-05,
+            "I2": 0.895974848580771,
+            "naive": 0.005947792734339572,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.005619528633674385,
+            "injected": false,
+            "p_adj": 2.777424470240641e-47,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 4.668407654164601e-06,
+            "I2": 0.5668708851168887,
+            "naive": 0.0015180155863389715,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0013675573219213628,
+            "injected": false,
+            "p_adj": 0.015743552447393457,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 8.700152060812875e-06,
+            "I2": 0.48667465675623145,
+            "naive": 0.004144028036359338,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.003301655568155964,
+            "injected": false,
+            "p_adj": 2.4547460749083096e-05,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 5.584382830171376e-05,
+            "I2": 0.7917119854906427,
+            "naive": 0.009571780501944346,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.005174267989289621,
+            "injected": false,
+            "p_adj": 3.743958402147968e-09,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 3,
+        "K": 11,
+        "acc": 0.9115375197560269,
+        "tracking": {
+          "I2_vs_oracle": -0.2967032967032967,
+          "naive_vs_oracle": 0.9780219780219779,
+          "I2_vs_kruskal": 0.32417582417582413,
+          "naive_vs_kruskal": 0.15384615384615383
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00023379336356446032,
+            "I2": 0.94722877442547,
+            "naive": 0.016621814480853907,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.021127181622015448,
+            "injected": false,
+            "p_adj": 6.670018056066807e-31,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 4.548001084817832e-06,
+            "I2": 0.48380967159823207,
+            "naive": 0.002437650868904228,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0017998899325472957,
+            "injected": false,
+            "p_adj": 0.044308637792230106,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "duration",
+            "tau2": 8.124535095576662e-05,
+            "I2": 0.21487200391108863,
+            "naive": 0.016108397685784478,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.011136061488883981,
+            "injected": false,
+            "p_adj": 0.19899997073581574,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "campaign",
+            "tau2": 5.815183196860346e-06,
+            "I2": 0.7179900739886002,
+            "naive": 0.0026634659167697142,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.0020517227567402796,
+            "injected": false,
+            "p_adj": 1.832133382089063e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 0.0001058174076281237,
+            "I2": 0.6331105977230514,
+            "naive": 0.014038114929240463,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.01313841834827062,
+            "injected": false,
+            "p_adj": 0.0003307266942757676,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 3.992691875432746e-06,
+            "I2": 0.6884476680961445,
+            "naive": 0.0014525068540911376,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.000999558303022198,
+            "injected": false,
+            "p_adj": 0.16824490726043226,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "marital",
+            "tau2": 7.646165938711649e-06,
+            "I2": 0.811941438922831,
+            "naive": 0.003884911437092709,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.003675642608308953,
+            "injected": false,
+            "p_adj": 0.00019717691474977053,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 1.0940107185412068e-05,
+            "I2": 0.8242694483855919,
+            "naive": 0.00365322340786818,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0037729845136148616,
+            "injected": false,
+            "p_adj": 1.6484835869435303e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9850235731896347,
+            "naive": 0.00011209786812703415,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 9.257172646965878e-05,
+            "injected": false,
+            "p_adj": 0.0012467217242715825,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "housing",
+            "tau2": 4.986436877801438e-06,
+            "I2": 0.45504152102549844,
+            "naive": 0.005154763591243734,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.005249551969088327,
+            "injected": false,
+            "p_adj": 0.013719719863953738,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 4.2836599083521785e-06,
+            "I2": 0.664123970530675,
+            "naive": 0.0014810706345090721,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0018274858324879891,
+            "injected": false,
+            "p_adj": 0.013719719863953738,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 2.3094449110371877e-05,
+            "I2": 0.7160315215901909,
+            "naive": 0.005678005487605394,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.004353530460905567,
+            "injected": false,
+            "p_adj": 1.0338612321046611e-05,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 1.4175558351100458e-05,
+            "I2": 0.3911726922562241,
+            "naive": 0.006728576128412249,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.006566692136329251,
+            "injected": false,
+            "p_adj": 0.029212109319513284,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 4,
+        "K": 11,
+        "acc": 0.9115375197560269,
+        "tracking": {
+          "I2_vs_oracle": -0.11538461538461539,
+          "naive_vs_oracle": 0.8626373626373626,
+          "I2_vs_kruskal": 0.3021978021978022,
+          "naive_vs_kruskal": 0.0
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00021914628581661127,
+            "I2": 0.9181824866681888,
+            "naive": 0.017834695465446374,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.01834060112532384,
+            "injected": false,
+            "p_adj": 1.2895560685615419e-10,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 5.879894291630566e-06,
+            "I2": 0.5285477231980957,
+            "naive": 0.0021055055100418496,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.001802381478662273,
+            "injected": false,
+            "p_adj": 0.29247190564539327,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "duration",
+            "tau2": 0.00034413104756601256,
+            "I2": 0.6272552496295836,
+            "naive": 0.02182622068135414,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.00597878157732271,
+            "injected": false,
+            "p_adj": 0.000734815578189836,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "campaign",
+            "tau2": 5.345166315167735e-06,
+            "I2": 0.6172716570466077,
+            "naive": 0.003253776899617228,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.002072331293645407,
+            "injected": false,
+            "p_adj": 0.0012825793158218078,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 7.482341225048596e-05,
+            "I2": 0.5847997878797603,
+            "naive": 0.012152846662911327,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.00908419559879212,
+            "injected": false,
+            "p_adj": 1.6067591376079277e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 5.3787581106821935e-06,
+            "I2": 0.7809492558692813,
+            "naive": 0.0012445862246599538,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.000816174638320387,
+            "injected": false,
+            "p_adj": 0.015455939829546786,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 5.0277931907607e-06,
+            "I2": 0.7736871150213168,
+            "naive": 0.001973832083406916,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.0024948882727166073,
+            "injected": false,
+            "p_adj": 0.0002730623735026928,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 8.269417200619414e-06,
+            "I2": 0.802355995291892,
+            "naive": 0.0031761638229111824,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.002881515057890812,
+            "injected": false,
+            "p_adj": 2.6659021263443863e-11,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.855174577539756,
+            "naive": 0.00028031304138098715,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 0.00018197666922713877,
+            "injected": false,
+            "p_adj": 0.1196187945890001,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "housing",
+            "tau2": 1.8214353773533257e-05,
+            "I2": 0.7816347474412068,
+            "naive": 0.005127029032488367,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.005157609309096871,
+            "injected": false,
+            "p_adj": 3.7754260209858113e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 9.268674227519557e-06,
+            "I2": 0.7397190383633395,
+            "naive": 0.0033625925945628176,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.002301283735320916,
+            "injected": false,
+            "p_adj": 2.314828297450653e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 4.158527769389802e-06,
+            "I2": 0.20901370955604906,
+            "naive": 0.003023154237914164,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.0037517934868992755,
+            "injected": false,
+            "p_adj": 0.9148275926156688,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 1.0096562704921588e-05,
+            "I2": 0.28799153057388827,
+            "naive": 0.007223267143360174,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.006479632732911656,
+            "injected": false,
+            "p_adj": 0.07147600092548298,
+            "flag_fedhetx": false
+          }
+        ]
+      }
+    ]
+  },
+  "injected": {
+    "acc": 0.9092001869866215,
+    "K": 11,
+    "tracking_mean": {
+      "I2_vs_oracle": -0.1956043956043956,
+      "naive_vs_oracle": 0.9747252747252748,
+      "I2_vs_kruskal": 0.2879120879120879,
+      "naive_vs_kruskal": 0.1879120879120879
+    },
+    "tracking_sd": {
+      "I2_vs_oracle": 0.22116596103599603,
+      "naive_vs_oracle": 0.014158350249148499,
+      "I2_vs_kruskal": 0.09263416886025318,
+      "naive_vs_kruskal": 0.05465859391404786
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "K": 11,
+        "acc": 0.9092001869866215,
+        "tracking": {
+          "I2_vs_oracle": -0.2857142857142857,
+          "naive_vs_oracle": 0.9835164835164836,
+          "I2_vs_kruskal": 0.39560439560439564,
+          "naive_vs_kruskal": 0.23076923076923078
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.0002590690978874876,
+            "I2": 0.9186691022608243,
+            "naive": 0.020562862478858024,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.017551032903017728,
+            "injected": false,
+            "p_adj": 1.3198590157957827e-11,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 5.313253870566523e-06,
+            "I2": 0.7025911905148454,
+            "naive": 0.0025532538134329466,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0018639852742248237,
+            "injected": true,
+            "p_adj": 5.777033981576616e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "duration",
+            "tau2": 0.0001267015417063584,
+            "I2": 0.42185382723353604,
+            "naive": 0.016557083285756617,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.011262525198025208,
+            "injected": true,
+            "p_adj": 0.04836828453942949,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "campaign",
+            "tau2": 4.907226976928343e-06,
+            "I2": 0.7007619032233303,
+            "naive": 0.001959549223193693,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.0017671328556919537,
+            "injected": false,
+            "p_adj": 0.003115147661296153,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 3.983258644993325e-05,
+            "I2": 0.5387700970678994,
+            "naive": 0.007256646144071869,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.005947303212202418,
+            "injected": false,
+            "p_adj": 0.0026024027110377627,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 4.759850827834814e-06,
+            "I2": 0.8063415460457629,
+            "naive": 0.0011707944470963276,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0005819209731232938,
+            "injected": false,
+            "p_adj": 0.07710205802075268,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "marital",
+            "tau2": 7.0504923349362145e-06,
+            "I2": 0.800179082313105,
+            "naive": 0.0037305166761885185,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.0038682530180914527,
+            "injected": false,
+            "p_adj": 2.0971278422722755e-17,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 6.857850622953825e-06,
+            "I2": 0.8319129960017764,
+            "naive": 0.002273870009102057,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0016508504534783973,
+            "injected": false,
+            "p_adj": 1.102955009802808e-13,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9593908146923544,
+            "naive": 0.00010370543948686352,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 8.019898396418228e-05,
+            "injected": false,
+            "p_adj": 0.0006497837356200223,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "housing",
+            "tau2": 5.378137504228112e-05,
+            "I2": 0.8556363342128436,
+            "naive": 0.008624919267645066,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.007847993916615243,
+            "injected": false,
+            "p_adj": 1.2405093519136129e-10,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 4.373646351103609e-06,
+            "I2": 0.6689116777320943,
+            "naive": 0.0018950466844274462,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.00168098325277711,
+            "injected": false,
+            "p_adj": 0.0514578407985016,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "contact",
+            "tau2": 1.1084908674799729e-05,
+            "I2": 0.634461946654088,
+            "naive": 0.0036773206702151898,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.0023079221160799963,
+            "injected": false,
+            "p_adj": 0.0016797408153869993,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 4.021903258336611e-05,
+            "I2": 0.6404043296273575,
+            "naive": 0.00792112725226515,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.006609146795707374,
+            "injected": false,
+            "p_adj": 1.0115318574233466e-05,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "K": 11,
+        "acc": 0.9092001869866215,
+        "tracking": {
+          "I2_vs_oracle": -0.5549450549450549,
+          "naive_vs_oracle": 0.9945054945054945,
+          "I2_vs_kruskal": 0.18131868131868134,
+          "naive_vs_kruskal": 0.22527472527472525
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00010874471019216621,
+            "I2": 0.7901177898986932,
+            "naive": 0.018230568434712633,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.019781513628292086,
+            "injected": false,
+            "p_adj": 3.0221703889735995e-05,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 5.3568144483526884e-06,
+            "I2": 0.5754174268412794,
+            "naive": 0.002012293790979022,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.002674457951509008,
+            "injected": true,
+            "p_adj": 0.19263741186400216,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "duration",
+            "tau2": 0.0001058720110704373,
+            "I2": 0.402595139544878,
+            "naive": 0.014456056757418338,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.012065482839590871,
+            "injected": true,
+            "p_adj": 0.005754841291429737,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "campaign",
+            "tau2": 6.368933487589224e-06,
+            "I2": 0.7689101043683446,
+            "naive": 0.0017227059736752248,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.002108688793399352,
+            "injected": false,
+            "p_adj": 0.08419227277114456,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "pdays",
+            "tau2": 4.4255594245941295e-05,
+            "I2": 0.3942971473070721,
+            "naive": 0.010201136759555156,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.01047593854712823,
+            "injected": false,
+            "p_adj": 0.024390010927870638,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 3.3580487251714055e-06,
+            "I2": 0.751151777737861,
+            "naive": 0.0009833938309860752,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0012102993845969929,
+            "injected": false,
+            "p_adj": 0.10767490247349494,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "marital",
+            "tau2": 6.995693739978139e-06,
+            "I2": 0.8318151998454487,
+            "naive": 0.002921331472049348,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.0032558809812872603,
+            "injected": false,
+            "p_adj": 9.043469089583213e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 4.15391000989677e-06,
+            "I2": 0.6286266300858065,
+            "naive": 0.0023759243062432957,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.003101942393654048,
+            "injected": false,
+            "p_adj": 3.817622415916417e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.991299638938407,
+            "naive": 0.00010776557055278801,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 8.265250050747267e-05,
+            "injected": false,
+            "p_adj": 2.4489939229963813e-70,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "housing",
+            "tau2": 1.7123791394876425e-05,
+            "I2": 0.6732579093396679,
+            "naive": 0.007395253194632938,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.008976522138788013,
+            "injected": false,
+            "p_adj": 4.04180112943011e-05,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 6.516328285067124e-06,
+            "I2": 0.8754130713237894,
+            "naive": 0.001742526055391249,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.001518101314464475,
+            "injected": false,
+            "p_adj": 4.9467336243030035e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 1.248088410852939e-05,
+            "I2": 0.6045854304689321,
+            "naive": 0.003902007667765613,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.003781014017191278,
+            "injected": false,
+            "p_adj": 0.00071779762317463,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 1.1290278577795921e-05,
+            "I2": 0.43746898905071135,
+            "naive": 0.0060048949247060385,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.005825718331494492,
+            "injected": false,
+            "p_adj": 0.015995037030501282,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "K": 11,
+        "acc": 0.9092001869866215,
+        "tracking": {
+          "I2_vs_oracle": 0.04395604395604395,
+          "naive_vs_oracle": 0.9780219780219779,
+          "I2_vs_kruskal": 0.1758241758241758,
+          "naive_vs_kruskal": 0.17032967032967034
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.0002423230452057025,
+            "I2": 0.9264700893406118,
+            "naive": 0.01758244359335705,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.01593707251845465,
+            "injected": false,
+            "p_adj": 1.8164245212516978e-30,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 7.93867019831147e-06,
+            "I2": 0.7630269876219821,
+            "naive": 0.0031119981007275517,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0017636794227754236,
+            "injected": true,
+            "p_adj": 2.8400474902261974e-11,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "duration",
+            "tau2": 9.011930406191289e-05,
+            "I2": 0.4217765155304272,
+            "naive": 0.012036530707920245,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.007524909352630565,
+            "injected": true,
+            "p_adj": 0.008104718783264795,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "campaign",
+            "tau2": 6.464150049163661e-06,
+            "I2": 0.68904076691317,
+            "naive": 0.0017355355636666586,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.0014332360801419767,
+            "injected": false,
+            "p_adj": 0.36286239205005594,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "pdays",
+            "tau2": 0.00025829854432569114,
+            "I2": 0.8902216873883949,
+            "naive": 0.017574873006159928,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.008737736946920394,
+            "injected": false,
+            "p_adj": 3.294064698766977e-17,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 3.6732002677839862e-06,
+            "I2": 0.8733432193558235,
+            "naive": 0.0014204815282653626,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0007380558402575177,
+            "injected": false,
+            "p_adj": 4.963758148710255e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 2.141514840790147e-05,
+            "I2": 0.9540879980740263,
+            "naive": 0.004650668322772851,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.003886171451735626,
+            "injected": false,
+            "p_adj": 5.886461654920736e-28,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 6.636696699638744e-06,
+            "I2": 0.8303073219788405,
+            "naive": 0.0022369053508862723,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0011859886176104689,
+            "injected": false,
+            "p_adj": 3.097354281870374e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9595740798331082,
+            "naive": 0.0002503827217651379,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 6.53230398914036e-05,
+            "injected": false,
+            "p_adj": 0.22997855214302484,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "housing",
+            "tau2": 5.7778408184690246e-05,
+            "I2": 0.9272184662990257,
+            "naive": 0.00765347579702677,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.006514024571570626,
+            "injected": false,
+            "p_adj": 1.503332741440951e-60,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 6.653532935966323e-06,
+            "I2": 0.6660898620916119,
+            "naive": 0.0017607753856757485,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0011307464223433473,
+            "injected": false,
+            "p_adj": 0.00011024348712665772,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 1.4497186672097698e-05,
+            "I2": 0.7114948287135068,
+            "naive": 0.004205399984422476,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.003121815694013746,
+            "injected": false,
+            "p_adj": 1.6533010940721115e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 6.413017947027513e-05,
+            "I2": 0.7955601045106757,
+            "naive": 0.009701086697024552,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.005734866113991773,
+            "injected": false,
+            "p_adj": 1.536868902188551e-12,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 3,
+        "K": 11,
+        "acc": 0.9092001869866215,
+        "tracking": {
+          "I2_vs_oracle": 0.027472527472527472,
+          "naive_vs_oracle": 0.9615384615384615,
+          "I2_vs_kruskal": 0.3186813186813187,
+          "naive_vs_kruskal": 0.22527472527472525
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00045259273644970616,
+            "I2": 0.9388619698289566,
+            "naive": 0.023871319820528942,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.029912254012576245,
+            "injected": false,
+            "p_adj": 1.0916039781984766e-53,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 4.728474661668814e-06,
+            "I2": 0.5468899892259774,
+            "naive": 0.0019381796592267552,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0017836233193935834,
+            "injected": true,
+            "p_adj": 0.48649990311860325,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "duration",
+            "tau2": 1.640917313817892e-05,
+            "I2": 0.07613996832776024,
+            "naive": 0.013300541918362727,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.0048914643225650666,
+            "injected": true,
+            "p_adj": 0.48649990311860325,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "campaign",
+            "tau2": 3.4616294679605983e-06,
+            "I2": 0.5591724815417992,
+            "naive": 0.00226342009902074,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.002044425471574948,
+            "injected": false,
+            "p_adj": 0.02362407320441801,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 0.00016616482497458856,
+            "I2": 0.7123097063148848,
+            "naive": 0.017193102720586627,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.014866396844608845,
+            "injected": false,
+            "p_adj": 8.382450253357747e-06,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 5.936977068561044e-06,
+            "I2": 0.8112158777058258,
+            "naive": 0.001307575180688043,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0009018274285064106,
+            "injected": false,
+            "p_adj": 0.01734246809211322,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 2.3707772706177874e-05,
+            "I2": 0.9047572607573815,
+            "naive": 0.005743513841565513,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.005083601711541045,
+            "injected": false,
+            "p_adj": 3.678749793670985e-11,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 8.425619549667924e-06,
+            "I2": 0.8852558335920014,
+            "naive": 0.003206021022325255,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0026645146507993313,
+            "injected": false,
+            "p_adj": 2.0855734765353187e-21,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 3.8196601125010507e-07,
+            "I2": 0.9493276320062158,
+            "naive": 5.063394174787644e-05,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 0.00013693101341061956,
+            "injected": false,
+            "p_adj": 0.8168670393833277,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "housing",
+            "tau2": 1.7698202823588317e-05,
+            "I2": 0.7366167576437442,
+            "naive": 0.006773356316788492,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.0064466307593135045,
+            "injected": false,
+            "p_adj": 4.6310919035654007e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 5.3867133118126325e-06,
+            "I2": 0.6477724104395699,
+            "naive": 0.0015846866164324145,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0016202554581343641,
+            "injected": false,
+            "p_adj": 0.00013514341156538207,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 1.5387516271915115e-05,
+            "I2": 0.680895998658758,
+            "naive": 0.004877846721699368,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.0036410507345260293,
+            "injected": false,
+            "p_adj": 3.8213869625207985e-07,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 2.874710286208834e-05,
+            "I2": 0.6064374626706353,
+            "naive": 0.00673630377554861,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.007596745381188689,
+            "injected": false,
+            "p_adj": 7.900665905845846e-06,
+            "flag_fedhetx": true
+          }
+        ]
+      },
+      {
+        "seed": 4,
+        "K": 11,
+        "acc": 0.9092001869866215,
+        "tracking": {
+          "I2_vs_oracle": -0.2087912087912088,
+          "naive_vs_oracle": 0.9560439560439561,
+          "I2_vs_kruskal": 0.3681318681318681,
+          "naive_vs_kruskal": 0.0879120879120879
+        },
+        "features": [
+          {
+            "feature": "age",
+            "tau2": 0.00036623003855971775,
+            "I2": 0.9208614794253781,
+            "naive": 0.024085544747957453,
+            "kruskal_H": 7617.623850208492,
+            "oracle_theta_sd": 0.02528076651492085,
+            "injected": false,
+            "p_adj": 1.232354078831553e-10,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "balance",
+            "tau2": 3.7979242750132685e-06,
+            "I2": 0.5147566545814232,
+            "naive": 0.002318754067860654,
+            "kruskal_H": 547.073610383809,
+            "oracle_theta_sd": 0.0018333398817210334,
+            "injected": true,
+            "p_adj": 0.05815831361047885,
+            "flag_fedhetx": false
+          },
+          {
+            "feature": "duration",
+            "tau2": 0.00012361172713606743,
+            "I2": 0.46054503935940816,
+            "naive": 0.015620290289535712,
+            "kruskal_H": 113.92830238719374,
+            "oracle_theta_sd": 0.005887287396216399,
+            "injected": true,
+            "p_adj": 0.019655092498254964,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "campaign",
+            "tau2": 4.903952984253848e-06,
+            "I2": 0.6197762792357524,
+            "naive": 0.0031699873365927094,
+            "kruskal_H": 225.21255870002952,
+            "oracle_theta_sd": 0.0020871668725655186,
+            "injected": false,
+            "p_adj": 4.9963369083246566e-05,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "pdays",
+            "tau2": 7.830415036119161e-05,
+            "I2": 0.5865775353733418,
+            "naive": 0.012432304944534414,
+            "kruskal_H": 174.87551911046998,
+            "oracle_theta_sd": 0.009793996433986617,
+            "injected": false,
+            "p_adj": 4.606896302593495e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "previous",
+            "tau2": 4.888743022878317e-06,
+            "I2": 0.8339438988971465,
+            "naive": 0.0011865405570723351,
+            "kruskal_H": 210.28339647001474,
+            "oracle_theta_sd": 0.0008784230349395307,
+            "injected": false,
+            "p_adj": 0.0013849593117699667,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "marital",
+            "tau2": 5.638422937698124e-06,
+            "I2": 0.7792425355374744,
+            "naive": 0.003336092531261603,
+            "kruskal_H": 2591.830722047186,
+            "oracle_theta_sd": 0.003738095289393589,
+            "injected": false,
+            "p_adj": 5.942867339828579e-09,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "education",
+            "tau2": 3.799197233516203e-06,
+            "I2": 0.7238296657307708,
+            "naive": 0.002318961012144477,
+            "kruskal_H": 15355.82204822673,
+            "oracle_theta_sd": 0.0015522058475109291,
+            "injected": false,
+            "p_adj": 1.7726532675189974e-08,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "default",
+            "tau2": 5.487812774670815e-07,
+            "I2": 0.8755298031768491,
+            "naive": 0.0003975425562726897,
+            "kruskal_H": 58.105493540123916,
+            "oracle_theta_sd": 9.952956376267457e-05,
+            "injected": false,
+            "p_adj": 0.000140163776440764,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "housing",
+            "tau2": 3.4163049736446344e-05,
+            "I2": 0.846953942821829,
+            "naive": 0.0064557062364341755,
+            "kruskal_H": 3338.8186175480673,
+            "oracle_theta_sd": 0.0060790357881403715,
+            "injected": false,
+            "p_adj": 4.9396174250466255e-18,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "loan",
+            "tau2": 5.492781446594527e-06,
+            "I2": 0.6212370656355443,
+            "naive": 0.0025885800678609136,
+            "kruskal_H": 464.4724518314355,
+            "oracle_theta_sd": 0.0023384316088994766,
+            "injected": false,
+            "p_adj": 9.150102101546832e-06,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "contact",
+            "tau2": 8.792870446914976e-06,
+            "I2": 0.46512110879312313,
+            "naive": 0.004166051175702501,
+            "kruskal_H": 1260.7315228987354,
+            "oracle_theta_sd": 0.004481025327255138,
+            "injected": false,
+            "p_adj": 0.004810689071828175,
+            "flag_fedhetx": true
+          },
+          {
+            "feature": "poutcome",
+            "tau2": 1.4249453177230097e-05,
+            "I2": 0.3954092531988375,
+            "naive": 0.0075107109393574845,
+            "kruskal_H": 174.5980447217613,
+            "oracle_theta_sd": 0.006626617005398853,
+            "injected": false,
+            "p_adj": 0.023808435996917506,
+            "flag_fedhetx": true
+          }
+        ]
+      }
+    ],
+    "recovery": {
+      "balance": {
+        "flagged_fraction": 0.4,
+        "flagged_seeds": 2,
+        "n_seeds": 5,
+        "I2_mean": 0.6205364497571014
+      },
+      "duration": {
+        "flagged_fraction": 0.8,
+        "flagged_seeds": 4,
+        "n_seeds": 5,
+        "I2_mean": 0.35658209799920193
+      }
+    }
+  }
+}
