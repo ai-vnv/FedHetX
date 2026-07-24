@@ -155,31 +155,74 @@ def run_seed(seed=0, inject=True, per_client=40, background=30, nsamples=100, R=
         features=feats
     )
 
+def _agg_tracking(runs):
+    keys = ["I2_vs_oracle", "naive_vs_oracle", "I2_vs_kruskal", "naive_vs_kruskal"]
+    mean = {k: float(np.nanmean([r["tracking"][k] for r in runs])) for k in keys}
+    sd = {k: float(np.nanstd([r["tracking"][k] for r in runs])) for k in keys}
+    return mean, sd
+
+
+def _batch(inject, seeds, n_jobs):
+    runs = Parallel(n_jobs=n_jobs)(delayed(run_seed)(seed=s, inject=inject) for s in seeds)
+    mean, sd = _agg_tracking(runs)
+    out = dict(acc=float(runs[0]["acc"]), K=int(runs[0]["K"]),
+               tracking_mean=mean, tracking_sd=sd, runs=runs)
+    if inject:
+        # fraction of seeds in which each injected feature is flagged after BH
+        inj_names = sorted({f_["feature"] for r in runs for f_ in r["features"] if f_["injected"]})
+        rec = {}
+        for name in inj_names:
+            flags = [bool(next(f_ for f_ in r["features"] if f_["feature"] == name)["flag_fedhetx"]) for r in runs]
+            i2s = [float(next(f_ for f_ in r["features"] if f_["feature"] == name)["I2"]) for r in runs]
+            rec[name] = dict(flagged_fraction=float(np.mean(flags)),
+                             flagged_seeds=int(np.sum(flags)), n_seeds=len(flags),
+                             I2_mean=float(np.mean(i2s)))
+        out["recovery"] = rec
+    return out
+
+
 if __name__ == "__main__":
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    OUT = os.path.join(HERE, "..", "results", "bank.json")
+    N_SEEDS = 5
+    N_JOBS = min(N_SEEDS, os.cpu_count() or 1)
+    seeds = list(range(N_SEEDS))
+
     t0 = time.time()
-    print("=== Bank Marketing (K=11 Occupations) 5-Seed Parallel Experiment ===", flush=True)
-    # Run 5 seeds in parallel across cores
-    runs = Parallel(n_jobs=5)(delayed(run_seed)(seed=s, inject=True) for s in range(5))
+    print("=== Bank Marketing (K=11 Occupations) heterogeneity audit ===", flush=True)
+    print(f"Running {N_SEEDS} seeds x {{natural, injected}} on {N_JOBS} cores ...", flush=True)
+    natural = _batch(inject=False, seeds=seeds, n_jobs=N_JOBS)
+    print(f"  natural batch done ({time.time()-t0:.0f}s)", flush=True)
+    injected = _batch(inject=True, seeds=seeds, n_jobs=N_JOBS)
     dt = time.time() - t0
 
-    # Aggregate
-    I2_oracle = [r["tracking"]["I2_vs_oracle"] for r in runs]
-    naive_oracle = [r["tracking"]["naive_vs_oracle"] for r in runs]
-    I2_kruskal = [r["tracking"]["I2_vs_kruskal"] for r in runs]
-    naive_kruskal = [r["tracking"]["naive_vs_kruskal"] for r in runs]
+    result = dict(
+        config=dict(
+            dataset="bank-marketing", client_key="V2(job)", K=natural["K"],
+            R=3, B=6, nsamples=100, background=30, per_client=40,
+            oracle_per=120, oracle_R=3, shift_features=["duration", "balance"],
+            shift_scale=1.8, seeds=seeds, wall_seconds=round(dt, 1),
+            numpy="1.26.4", shap="0.44.0",
+        ),
+        natural=natural,
+        injected=injected,
+    )
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w") as fh:
+        json.dump(result, fh, indent=2)
 
-    print(f"\nCompleted across 5 seeds in {dt:.1f}s across 20 cores!")
-    print(f"Dataset: Bank Marketing (45k rows, K={runs[0]['K']} client silos)")
-    print(f"Pooled Model Accuracy: {runs[0]['acc']:.3f}\n")
-    print("Spearman Tracking across 5 seeds (mean +/- sd):")
-    print(f"  FedHetX I2 vs. Oracle Theta Spread   : {np.mean(I2_oracle):+.3f} +/- {np.std(I2_oracle):.3f}")
-    print(f"  Naive Disp. vs. Oracle Theta Spread  : {np.mean(naive_oracle):+.3f} +/- {np.std(naive_oracle):.3f}")
-    print(f"  FedHetX I2 vs. Kruskal-Wallis H      : {np.mean(I2_kruskal):+.3f} +/- {np.std(I2_kruskal):.3f}")
-    print(f"  Naive Disp. vs. Kruskal-Wallis H     : {np.mean(naive_kruskal):+.3f} +/- {np.std(naive_kruskal):.3f}")
+    def report(tag, batch):
+        m, s = batch["tracking_mean"], batch["tracking_sd"]
+        print(f"\n[{tag}] pooled model acc = {batch['acc']:.3f}, K = {batch['K']}")
+        print("  Spearman tracking across seeds (mean +/- sd):")
+        print(f"    FedHetX I2 vs. oracle theta spread : {m['I2_vs_oracle']:+.3f} +/- {s['I2_vs_oracle']:.3f}")
+        print(f"    Naive disp. vs. oracle theta spread: {m['naive_vs_oracle']:+.3f} +/- {s['naive_vs_oracle']:.3f}")
+        print(f"    FedHetX I2 vs. Kruskal-Wallis H    : {m['I2_vs_kruskal']:+.3f} +/- {s['I2_vs_kruskal']:.3f}")
+        print(f"    Naive disp. vs. Kruskal-Wallis H   : {m['naive_vs_kruskal']:+.3f} +/- {s['naive_vs_kruskal']:.3f}")
 
-    print("\nInjected Feature Recovery (Seed 0 example):")
-    for f_ in runs[0]["features"]:
-        if f_["injected"]:
-            print(f"  [INJECTED] {f_['feature']:10s} | I2: {f_['I2']:.3f} | p_adj: {f_['p_adj']:.2e} | Flagged: {f_['flag_fedhetx']}")
-        elif f_["flag_fedhetx"]:
-            print(f"  [FLAGGED ] {f_['feature']:10s} | I2: {f_['I2']:.3f} | p_adj: {f_['p_adj']:.2e}")
+    print(f"\nCompleted in {dt:.0f}s. Wrote {OUT}")
+    report("NATURAL", natural)
+    report("INJECTED", injected)
+    print("\n  Injected-feature recovery (fraction of seeds flagged after BH):")
+    for name, rec in injected["recovery"].items():
+        print(f"    {name:10s} | flagged {rec['flagged_seeds']}/{rec['n_seeds']} | mean I2 {rec['I2_mean']:.3f}")

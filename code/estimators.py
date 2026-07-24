@@ -227,6 +227,32 @@ def reml_profile_tau2_ci(y, v, alpha=0.05):
     return (lower, upper)
 
 
+def cochran_q(y, v):
+    """Convenience wrapper returning just (Q, p) from Cochran's heterogeneity test.
+
+    Thin alias over :func:`cochran_Q` (which also returns the degrees of freedom)
+    for callers that only want the statistic and its p-value.
+    """
+    Q, _df, p = cochran_Q(y, v)
+    return Q, p
+
+
+def compute_reml_i2(y, v):
+    """One-call REML variance decomposition for a single feature.
+
+    Given per-client point attributions ``y`` and their (estimated) within-client
+    variances ``v``, returns the REML between-client heterogeneity ``tau2``, the
+    typical within-client variance ``v_typ = mean(v)``, and the signal fraction
+    ``I2 = tau2 / (tau2 + v_typ)`` used throughout the paper.
+    """
+    y, v = _check(y, v)
+    tau2 = reml_tau2(y, v)
+    v_typ = float(np.mean(v))
+    denom = tau2 + v_typ
+    i2 = float(tau2 / denom) if denom > 0 else 0.0
+    return tau2, v_typ, i2
+
+
 ESTIMATORS = {
     "DL": dl_tau2,
     "PM": pm_tau2,
