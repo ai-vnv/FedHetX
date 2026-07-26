@@ -67,16 +67,19 @@ Most panels read pre-computed JSON, so `build.py` needs no heavy deps. Two of th
 station-06 cells were produced by fresh 5-seed runs and can be regenerated:
 
 ```bash
-# from code/ , in an env with numpy<2 + shap (KernelSHAP needs numpy 1.x):
+# from fedhetx/ , in an env with numpy<2 + shap (KernelSHAP needs numpy 1.x):
 python adult_kruskal.py     # -> results/adult_kruskal.json    (Adult input-space, ~4 min)
 python bank_oracle_i2.py    # -> results/oracle_i2_bank.json   (Bank signal-fraction, ~23 min)
 python heart_oracle_i2.py   # -> results/oracle_i2_heart.json  (Heart signal-fraction, ~14 min)
 ```
 
-Both parallelize across seeds (`N_SEEDS`, `N_JOBS` env vars) and run fastest
-thread-pinned (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`). They
-need numpy 1.26 + shap 0.44 (the modern numpy-2 default crashes shap); create a
-throwaway venv with `numpy==1.26.4 shap==0.44.0 scikit-learn scipy pandas joblib`.
+They all parallelize across seeds (`N_SEEDS`, `N_JOBS` env vars) and run fastest
+thread-pinned (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`),
+which stops five workers oversubscribing six cores. Install the pinned
+environment with `pip install -r ../fedhetx/requirements.txt` — numpy must stay
+`<2` and shap must be `0.44.0`, or the numbers will not match.
+
+Equivalently, from the repository root: `make grid`.
 
 ## Notes
 
