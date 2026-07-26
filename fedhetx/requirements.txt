@@ -1,0 +1,11 @@
+# Pins that reproduce the released artifacts in results/.
+# numpy must stay <2: shap's colour helpers call np.obj2sctype, removed in 2.0.
+# shap 0.44.0 is the version every results/*.json was produced under; later
+# 0.5x releases changed KernelExplainer internals and do not reproduce them.
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+pandas==2.1.4
+matplotlib==3.8.4
+shap==0.44.0
+joblib==1.4.2
