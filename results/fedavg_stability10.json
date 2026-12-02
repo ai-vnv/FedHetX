@@ -1,0 +1,602 @@
+{
+ "seeded_plant": {
+  "rows": [
+   {
+    "seed": 0,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 1,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Handlers-cleaners",
+     "Machine-op-inspct",
+     "Prof-specialty"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 2,
+    "shift_clients": [
+     "Craft-repair",
+     "Exec-managerial",
+     "Other-service",
+     "Prof-specialty",
+     "Sales"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "sex"
+    ],
+    "chi2": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 3,
+    "shift_clients": [
+     "Craft-repair",
+     "Exec-managerial",
+     "Farming-fishing",
+     "Prof-specialty",
+     "Sales"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 4,
+    "shift_clients": [
+     "Farming-fishing",
+     "Handlers-cleaners",
+     "Machine-op-inspct",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 5,
+    "shift_clients": [
+     "Farming-fishing",
+     "Other-service",
+     "Prof-specialty",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 6,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Farming-fishing",
+     "Handlers-cleaners",
+     "Sales"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 7,
+    "shift_clients": [
+     "Farming-fishing",
+     "Handlers-cleaners",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 8,
+    "shift_clients": [
+     "Craft-repair",
+     "Exec-managerial",
+     "Farming-fishing",
+     "Handlers-cleaners",
+     "Sales"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 9,
+    "shift_clients": [
+     "Craft-repair",
+     "Exec-managerial",
+     "Handlers-cleaners",
+     "Machine-op-inspct",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   }
+  ],
+  "cal": {
+   "all10": 0.375,
+   "mean_pairwise": 0.6900793650793651,
+   "freq": {
+    "age": 4,
+    "education-num": 10,
+    "hours-per-week": 10,
+    "capital-gain": 2,
+    "capital-loss": 1,
+    "workclass": 8,
+    "marital-status": 3,
+    "sex": 10
+   },
+   "n_splits": 126,
+   "split_mean": 0.8797619047619047,
+   "split_min": 0.6,
+   "split_identical": 0.5158730158730159
+  },
+  "chi2": {
+   "all10": 0.625,
+   "mean_pairwise": 0.7961640211640211,
+   "freq": {
+    "age": 7,
+    "education-num": 10,
+    "hours-per-week": 10,
+    "capital-gain": 5,
+    "capital-loss": 6,
+    "workclass": 10,
+    "marital-status": 10,
+    "sex": 10
+   },
+   "n_splits": 126,
+   "split_mean": 0.7492441421012848,
+   "split_min": 0.625,
+   "split_identical": 0.0
+  }
+ },
+ "fixed_plant": {
+  "rows": [
+   {
+    "seed": 0,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 1,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 2,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "sex"
+    ],
+    "chi2": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 3,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 4,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 5,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 6,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 7,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "marital-status",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 8,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   },
+   {
+    "seed": 9,
+    "shift_clients": [
+     "Adm-clerical",
+     "Exec-managerial",
+     "Other-service",
+     "Sales",
+     "Transport-moving"
+    ],
+    "cal": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "workclass",
+     "sex"
+    ],
+    "chi2": [
+     "age",
+     "education-num",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss",
+     "workclass",
+     "marital-status",
+     "sex"
+    ]
+   }
+  ],
+  "cal": {
+   "all10": 0.375,
+   "mean_pairwise": 0.702936507936508,
+   "freq": {
+    "age": 5,
+    "education-num": 10,
+    "hours-per-week": 10,
+    "capital-gain": 3,
+    "capital-loss": 1,
+    "workclass": 9,
+    "marital-status": 6,
+    "sex": 10
+   },
+   "n_splits": 126,
+   "split_mean": 0.8613756613756615,
+   "split_min": 0.6666666666666666,
+   "split_identical": 0.38095238095238093
+  },
+  "chi2": {
+   "all10": 0.625,
+   "mean_pairwise": 0.832010582010582,
+   "freq": {
+    "age": 9,
+    "education-num": 10,
+    "hours-per-week": 10,
+    "capital-gain": 5,
+    "capital-loss": 6,
+    "workclass": 10,
+    "marital-status": 10,
+    "sex": 10
+   },
+   "n_splits": 126,
+   "split_mean": 0.8990929705215421,
+   "split_min": 0.75,
+   "split_identical": 0.36507936507936506
+  }
+ }
+}

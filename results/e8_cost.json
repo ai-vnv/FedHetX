@@ -1,0 +1,15 @@
+{
+  "baseline_floats": 20,
+  "fedhetx_floats": 61,
+  "fedhetx_floats_uncalibrated": 41,
+  "overhead_ratio": 3.05,
+  "server_ms_per_round": 98.487229347229,
+  "calibration_s_per_feature": 0.047031593322753903,
+  "calibration_n_boot": 20000,
+  "config": {
+    "K": 20,
+    "d": 20,
+    "R": 5,
+    "B": 20
+  }
+}

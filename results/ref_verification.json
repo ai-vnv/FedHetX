@@ -1,0 +1,379 @@
+[
+  {
+    "key": "dersimonian1986meta",
+    "title": "Meta-analysis in Clinical Trials",
+    "doi": "10.1016/0197-2456(86)90046-2",
+    "source": "crossref",
+    "upstream_title": "Meta-analysis in clinical trials",
+    "upstream_year": "1986",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "cochran1954combination",
+    "title": "The Combination of Estimates from Different Experiments",
+    "doi": "10.2307/3001666",
+    "source": "crossref",
+    "upstream_title": "The Combination of Estimates from Different Experiments",
+    "upstream_year": "1954",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "higgins2002quantifying",
+    "title": "Quantifying Heterogeneity in a Meta-analysis",
+    "doi": "10.1002/sim.1186",
+    "source": "crossref",
+    "upstream_title": "Quantifying heterogeneity in a meta\u2010analysis",
+    "upstream_year": "2002",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "paule1982consensus",
+    "title": "Consensus Values and Weighting Factors",
+    "doi": "10.6028/jres.087.022",
+    "source": "crossref",
+    "upstream_title": "Consensus Values and Weighting Factors",
+    "upstream_year": "1982",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "knapp2003improved",
+    "title": "Improved Tests for a Random Effects Meta-regression with a Single Covariate",
+    "doi": "10.1002/sim.1482",
+    "source": "crossref",
+    "upstream_title": "Improved tests for a random effects meta\u2010regression with a single covariate",
+    "upstream_year": "2003",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "viechtbauer2005bias",
+    "title": "Bias and Efficiency of Meta-analytic Variance Estimators in the Random-Effects Model",
+    "doi": "10.3102/10769986030003261",
+    "source": "crossref",
+    "upstream_title": "Bias and Efficiency of Meta-Analytic Variance Estimators in the Random-Effects Model",
+    "upstream_year": "2005",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "inthout2014hartung",
+    "title": "The {Hartung--Knapp--Sidik--Jonkman} Method for Random Effects Meta-analysis Is Straightforward and Considerably Outperforms the Standard {DerSimonian--Laird} Method",
+    "doi": "10.1186/1471-2288-14-25",
+    "source": "crossref",
+    "upstream_title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+    "upstream_year": "2014",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "veroniki2016methods",
+    "title": "Methods to Estimate the Between-Study Variance and Its Uncertainty in Meta-analysis",
+    "doi": "10.1002/jrsm.1164",
+    "source": "crossref",
+    "upstream_title": "Methods to estimate the between\u2010study variance and its uncertainty in meta\u2010analysis",
+    "upstream_year": "2015",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2016, upstream: 2015)"
+  },
+  {
+    "key": "langan2019comparison",
+    "title": "A Comparison of Heterogeneity Variance Estimators in Simulated Random-Effects Meta-analyses",
+    "doi": "10.1002/jrsm.1316",
+    "source": "crossref",
+    "upstream_title": "A comparison of heterogeneity variance estimators in simulated random\u2010effects meta\u2010analyses",
+    "upstream_year": "2018",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2019, upstream: 2018)"
+  },
+  {
+    "key": "rucker2008undue",
+    "title": "Undue Reliance on {$I^2$} in Assessing Heterogeneity May Mislead",
+    "doi": "10.1186/1471-2288-8-79",
+    "source": "crossref",
+    "upstream_title": "Undue reliance on I\n2 in assessing heterogeneity may mislead",
+    "upstream_year": "2008",
+    "verdict": "REVIEW",
+    "detail": "first author differs (bib: 'r u cker', upstream: 'r\u00fccker')"
+  },
+  {
+    "key": "borenstein2009introduction",
+    "title": "Introduction to Meta-Analysis",
+    "doi": "10.1002/9780470743386",
+    "source": "crossref",
+    "upstream_title": "Introduction to Meta\u2010Analysis",
+    "upstream_year": "2009",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "mcmahan2017communication",
+    "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "arxiv_id": "http://arxiv.org/abs/1602.05629v4",
+    "source": "arxiv",
+    "upstream_title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "upstream_year": "2016",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2017, upstream: 2016)"
+  },
+  {
+    "key": "kairouz2021advances",
+    "title": "Advances and Open Problems in Federated Learning",
+    "doi": "10.1561/2200000083",
+    "source": "crossref",
+    "upstream_title": "Advances and Open Problems in Federated Learning",
+    "upstream_year": "2021",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "li2020federated",
+    "title": "Federated Optimization in Heterogeneous Networks",
+    "arxiv_id": "http://arxiv.org/abs/1812.06127v5",
+    "source": "arxiv",
+    "upstream_title": "Federated Optimization in Heterogeneous Networks",
+    "upstream_year": "2018",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2020, upstream: 2018)"
+  },
+  {
+    "key": "zhao2018federated",
+    "title": "Federated Learning with Non-{IID} Data",
+    "arxiv_id": "http://arxiv.org/abs/1806.00582v2",
+    "source": "arxiv",
+    "upstream_title": "Federated Learning with Non-IID Data",
+    "upstream_year": "2018",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "caldas2018leaf",
+    "title": "{LEAF}: A Benchmark for Federated Settings",
+    "arxiv_id": "http://arxiv.org/abs/1812.01097v3",
+    "source": "arxiv",
+    "upstream_title": "LEAF: A Benchmark for Federated Settings",
+    "upstream_year": "2018",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "lundberg2017unified",
+    "title": "A Unified Approach to Interpreting Model Predictions",
+    "arxiv_id": "http://arxiv.org/abs/1705.07874v2",
+    "source": "arxiv",
+    "upstream_title": "A Unified Approach to Interpreting Model Predictions",
+    "upstream_year": "2017",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "ribeiro2016should",
+    "title": "``{Why} Should {I} Trust You?'': Explaining the Predictions of Any Classifier",
+    "doi": "10.1145/2939672.2939778",
+    "source": "crossref",
+    "upstream_title": "\"Why Should I Trust You?\"",
+    "upstream_year": "2016",
+    "verdict": "REVIEW",
+    "detail": "title differs (upstream: '\"Why Should I Trust You?\"')"
+  },
+  {
+    "key": "sundararajan2017axiomatic",
+    "title": "Axiomatic Attribution for Deep Networks",
+    "arxiv_id": "http://arxiv.org/abs/1703.01365v2",
+    "source": "arxiv",
+    "upstream_title": "Axiomatic Attribution for Deep Networks",
+    "upstream_year": "2017",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "sundararajan2020many",
+    "title": "The Many {Shapley} Values for Model Explanation",
+    "arxiv_id": "http://arxiv.org/abs/1908.08474v2",
+    "source": "arxiv",
+    "upstream_title": "The many Shapley values for model explanation",
+    "upstream_year": "2019",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2020, upstream: 2019)"
+  },
+  {
+    "key": "covert2021improving",
+    "title": "Improving {KernelSHAP}: Practical {Shapley} Value Estimation Using Linear Regression",
+    "arxiv_id": "http://arxiv.org/abs/2012.01536v3",
+    "source": "arxiv",
+    "upstream_title": "Improving KernelSHAP: Practical Shapley Value Estimation via Linear Regression",
+    "upstream_year": "2020",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2021, upstream: 2020)"
+  },
+  {
+    "key": "slack2020fooling",
+    "title": "Fooling {LIME} and {SHAP}: Adversarial Attacks on Post Hoc Explanation Methods",
+    "doi": "10.1145/3375627.3375830",
+    "source": "crossref",
+    "upstream_title": "Fooling LIME and SHAP",
+    "upstream_year": "2020",
+    "verdict": "REVIEW",
+    "detail": "title differs (upstream: 'Fooling LIME and SHAP')"
+  },
+  {
+    "key": "krishna2022disagreement",
+    "title": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective",
+    "doi": "10.21203/rs.3.rs-2963888/v1",
+    "source": "crossref",
+    "upstream_title": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective",
+    "upstream_year": "2023",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2022, upstream: 2023)"
+  },
+  {
+    "key": "rodriguezbarroso2026trust",
+    "title": "From Privacy to Trust in the Agentic Era: A Taxonomy of Challenges in Trustworthy Federated Learning Through the Lens of Trust Report 2.0",
+    "doi": "10.1016/j.inffus.2026.104236",
+    "source": "crossref",
+    "upstream_title": "From privacy to trust in the agentic era: a taxonomy of challenges in trustworthy federated learning through the lens of trust report 2.0",
+    "upstream_year": "2026",
+    "verdict": "REVIEW",
+    "detail": "first author differs (bib: 'rodr i guez barroso', upstream: 'rodr\u00edguez barroso')"
+  },
+  {
+    "key": "lopezramos2024interplay",
+    "title": "Interplay between Federated Learning and Explainable Artificial Intelligence: a Scoping Review",
+    "arxiv_id": "http://arxiv.org/abs/2411.05874v2",
+    "source": "arxiv",
+    "upstream_title": "Interplay between Federated Learning and Explainable Artificial Intelligence: a Scoping Review",
+    "upstream_year": "2024",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "tursucular2026crossclient",
+    "title": "Federated Learning of Nonlinear Temporal Dynamics with Graph Attention-based Cross-Client Interpretability",
+    "arxiv_id": "http://arxiv.org/abs/2602.13485v2",
+    "source": "arxiv",
+    "upstream_title": "Federated Learning of Nonlinear Temporal Dynamics with Graph Attention-based Cross-Client Interpretability",
+    "upstream_year": "2026",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "kohavi1996scaling",
+    "title": "Scaling Up the Accuracy of Naive-{Bayes} Classifiers: A Decision-Tree Hybrid",
+    "doi": "10.4304/jcp.6.7.1325-1331",
+    "source": "crossref",
+    "upstream_title": "Scaling Up the Accuracy of Decision-Tree Classifiers: A Naive-Bayes Combination",
+    "upstream_year": "2011",
+    "verdict": "REVIEW",
+    "detail": "first author differs (bib: 'kohavi', upstream: 'jiang'); year differs (bib: 1996, upstream: 2011)"
+  },
+  {
+    "key": "lecun1998gradient",
+    "title": "Gradient-Based Learning Applied to Document Recognition",
+    "doi": "10.1109/5.726791",
+    "source": "crossref",
+    "upstream_title": "Gradient-based learning applied to document recognition",
+    "upstream_year": "1998",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "moro2014data",
+    "title": "A Data-Driven Approach to Predict the Success of Bank Telemarketing",
+    "doi": "10.1016/j.dss.2014.03.001",
+    "source": "crossref",
+    "upstream_title": "A data-driven approach to predict the success of bank telemarketing",
+    "upstream_year": "2014",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "detrano1989international",
+    "title": "International Application of a New Probability Algorithm for the Diagnosis of Coronary Artery Disease",
+    "doi": "10.1016/0002-9149(89)90524-9",
+    "source": "crossref",
+    "upstream_title": "International application of a new probability algorithm for the diagnosis of coronary artery disease",
+    "upstream_year": "1989",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "ucirepo",
+    "title": "The {UCI} Machine Learning Repository",
+    "source": null,
+    "verdict": "NO_MATCH",
+    "detail": "no authoritative record found"
+  },
+  {
+    "key": "ducange2026federated",
+    "title": "Federated {SHAP}: Privacy-Preserving and Consistent Post-hoc Explainability in Federated Learning",
+    "doi": "10.1007/s10994-025-06956-1",
+    "source": "crossref",
+    "upstream_title": "Federated SHAP: Privacy-Preserving and Consistent Post-hoc Explainability in Federated Learning",
+    "upstream_year": "2026",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "bonsignori2026interpreting",
+    "title": "Interpreting Federated Learning by Aggregating {SHAP} Explanations",
+    "doi": "10.1109/access.2026.3696009",
+    "source": "crossref",
+    "upstream_title": "Interpreting Federated Learning by Aggregating SHAP Explanations",
+    "upstream_year": "2026",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "corbucci2023explaining",
+    "title": "Explaining Black-Boxes in Federated Learning",
+    "doi": "10.1007/978-3-031-44067-0_8",
+    "source": "crossref",
+    "upstream_title": "Explaining Black-Boxes in\u00a0Federated Learning",
+    "upstream_year": "2023",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "bonsignori2025dpfastshap",
+    "title": "Differentially Private {FastSHAP} for Federated Learning Model Explainability",
+    "doi": "10.1109/ijcnn64981.2025.11227553",
+    "source": "crossref",
+    "upstream_title": "Differentially Private FastSHAP for Federated Learning Model Explainability",
+    "upstream_year": "2025",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "wang2019interpret",
+    "title": "Interpret Federated Learning with {Shapley} Values",
+    "arxiv_id": "http://arxiv.org/abs/1905.04519v1",
+    "source": "arxiv",
+    "upstream_title": "Interpret Federated Learning with Shapley Values",
+    "upstream_year": "2019",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "chen2023algorithms",
+    "title": "Algorithms to Estimate {Shapley} Value Feature Attributions",
+    "doi": "10.1038/s42256-023-00657-x",
+    "source": "crossref",
+    "upstream_title": "Algorithms to estimate Shapley value feature attributions",
+    "upstream_year": "2023",
+    "verdict": "OK",
+    "detail": "title, author and year all agree"
+  },
+  {
+    "key": "viechtbauer2007confidence",
+    "title": "Confidence Intervals for the Amount of Heterogeneity in Meta-analysis",
+    "doi": "10.1002/sim.2514",
+    "source": "crossref",
+    "upstream_title": "Confidence intervals for the amount of heterogeneity in meta\u2010analysis",
+    "upstream_year": "2006",
+    "verdict": "REVIEW",
+    "detail": "year differs (bib: 2007, upstream: 2006)"
+  }
+]

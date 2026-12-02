@@ -1,0 +1,1472 @@
+{
+  "config": {
+    "scales": [
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.2
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "R": 3,
+    "B": 6,
+    "dataset": "adult",
+    "explainer": "kernelshap"
+  },
+  "runs": [
+    {
+      "scale": 1.0,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.6692792401729137,
+          "p_adj_chi2": 2.0888200324743946e-15,
+          "p_adj_cal": 0.0063996800159992,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9357095111703179,
+          "p_adj_chi2": 2.0562949671263728e-20,
+          "p_adj_cal": 0.00199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.49924667723421284,
+          "p_adj_chi2": 0.021146506990657832,
+          "p_adj_cal": 0.22265553388997217,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.12494594677458304,
+          "p_adj_chi2": 0.21575640413634004,
+          "p_adj_cal": 0.48027598620068995,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.13027126096079553,
+          "p_adj_chi2": 0.21575640413634004,
+          "p_adj_cal": 0.48027598620068995,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.7998238150595841,
+          "p_adj_chi2": 2.266156989128453e-12,
+          "p_adj_cal": 0.009466193356998817,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.739075420329164,
+          "p_adj_chi2": 9.586319626844192e-05,
+          "p_adj_cal": 0.06339683015849208,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7148095044473235,
+          "p_adj_chi2": 0.0007261169200000696,
+          "p_adj_cal": 0.12055397230138494,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.11119785129982208,
+          "p_adj_chi2": 0.6618494308892836,
+          "p_adj_cal": 0.800209989500525,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.8628228251186406,
+          "p_adj_chi2": 3.5676762097314295e-07,
+          "p_adj_cal": 0.023732146725997032,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.5983171576530325,
+          "p_adj_chi2": 0.00026482125741532884,
+          "p_adj_cal": 0.06687665616719164,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.033487640824998444,
+          "p_adj_chi2": 0.5450932370067954,
+          "p_adj_cal": 0.7809895219524738,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5794538094435324,
+          "p_adj_chi2": 0.00015491349395343454,
+          "p_adj_cal": 0.06687665616719164,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.7254731579305662,
+          "p_adj_chi2": 3.616165231853466e-08,
+          "p_adj_cal": 0.023732146725997032,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.8178745905553807,
+          "p_adj_chi2": 5.066237985158907e-20,
+          "p_adj_cal": 0.0031998400079996,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.8346747014872986,
+          "p_adj_chi2": 0.0637286854060609,
+          "p_adj_cal": 0.3553155675549556,
+          "flag_chi2": false,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.6407357381903651,
+          "p_adj_chi2": 0.002274083393642534,
+          "p_adj_cal": 0.12991350432478377,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.6207815230524695,
+          "p_adj_chi2": 0.00019606825372558932,
+          "p_adj_cal": 0.07329633518324084,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.7257479912666968,
+          "p_adj_chi2": 3.6953280759466546e-08,
+          "p_adj_cal": 0.030998450077496124,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.18338577652054272,
+          "p_adj_chi2": 0.1280031847689303,
+          "p_adj_cal": 0.4122651010306627,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.04549490217858123,
+          "p_adj_chi2": 0.1847057359347445,
+          "p_adj_cal": 0.456027198640068,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.5382675192756795,
+          "p_adj_chi2": 4.043531403273976e-07,
+          "p_adj_cal": 0.043464493441994566,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7918929222628146,
+          "p_adj_chi2": 4.509923240232886e-21,
+          "p_adj_cal": 0.0023998800059997,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7870635093156346,
+          "p_adj_chi2": 0.003935948597909798,
+          "p_adj_cal": 0.14019299035048247,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.2,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.656353963484416,
+          "p_adj_chi2": 3.17610404805062e-06,
+          "p_adj_cal": 0.038531406762995185,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.8995890119156644,
+          "p_adj_chi2": 3.2585620780455035e-20,
+          "p_adj_cal": 0.00279986000699965,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.6517112080512272,
+          "p_adj_chi2": 3.938748097392028e-05,
+          "p_adj_cal": 0.05449727513624319,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.06565361422220525,
+          "p_adj_chi2": 0.28844784643345805,
+          "p_adj_cal": 0.5385230738463077,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.086072170340531,
+          "p_adj_chi2": 0.28584810598841487,
+          "p_adj_cal": 0.5385230738463077,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.7250651879260555,
+          "p_adj_chi2": 3.252248507093567e-11,
+          "p_adj_cal": 0.02279886005699715,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7104496683374382,
+          "p_adj_chi2": 0.00028317980164989164,
+          "p_adj_cal": 0.07383630818459078,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7193538527943674,
+          "p_adj_chi2": 0.0001834919440803029,
+          "p_adj_cal": 0.07806276352849024,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.2,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.19144399896522873,
+          "p_adj_chi2": 0.23054713169627541,
+          "p_adj_cal": 0.5184883612962209,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.8601449320495557,
+          "p_adj_chi2": 3.5503949362208585e-08,
+          "p_adj_cal": 0.014699265036748163,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.857338641877616,
+          "p_adj_chi2": 2.6205318936737162e-20,
+          "p_adj_cal": 0.00359982000899955,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.036649972222880446,
+          "p_adj_chi2": 0.4926121618035215,
+          "p_adj_cal": 0.6915154242287885,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5935696098031596,
+          "p_adj_chi2": 1.3955787383617536e-05,
+          "p_adj_cal": 0.04047797610119494,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.7133697070608321,
+          "p_adj_chi2": 7.064785404262937e-09,
+          "p_adj_cal": 0.014532606702998184,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.8010978595929472,
+          "p_adj_chi2": 1.3223702409911259e-11,
+          "p_adj_cal": 0.007799610019499025,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7897608376122952,
+          "p_adj_chi2": 0.00038637515964101677,
+          "p_adj_cal": 0.07532956685499058,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.2,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.8713619887206503,
+          "p_adj_chi2": 5.9935018505009e-16,
+          "p_adj_cal": 0.0039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.8258015051369306,
+          "p_adj_chi2": 6.79923069459009e-09,
+          "p_adj_cal": 0.024932086728996883,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.2448202175915705,
+          "p_adj_chi2": 0.1120116325655382,
+          "p_adj_cal": 0.36518174091295436,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.3644225734724424,
+          "p_adj_chi2": 0.022017545163649923,
+          "p_adj_cal": 0.23665483392497041,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.24702892448420727,
+          "p_adj_chi2": 0.08104261434567954,
+          "p_adj_cal": 0.35009678087524193,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.48908407379172447,
+          "p_adj_chi2": 0.0008634626904888215,
+          "p_adj_cal": 0.11943402829858507,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.8037001283729949,
+          "p_adj_chi2": 4.296401719405541e-16,
+          "p_adj_cal": 0.0039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7581358026042744,
+          "p_adj_chi2": 4.016804230794688e-05,
+          "p_adj_cal": 0.07689615519224038,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.4,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.7826834024885659,
+          "p_adj_chi2": 3.11852760669829e-11,
+          "p_adj_cal": 0.007066313350999116,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9452948056003055,
+          "p_adj_chi2": 1.4636600779728963e-41,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.9100940368729842,
+          "p_adj_chi2": 1.0897774547792215e-26,
+          "p_adj_cal": 0.000999950002499875,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.024990327344604858,
+          "p_adj_chi2": 0.2943588133328264,
+          "p_adj_cal": 0.5432728363581821,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.08855848701693692,
+          "p_adj_chi2": 0.2648311788312629,
+          "p_adj_cal": 0.5432728363581821,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6397455936051515,
+          "p_adj_chi2": 6.579258326458012e-13,
+          "p_adj_cal": 0.007499625018749062,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7460063609012869,
+          "p_adj_chi2": 4.6447299400213475e-05,
+          "p_adj_cal": 0.04013132676699498,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7041292579665986,
+          "p_adj_chi2": 1.4520418260136995e-07,
+          "p_adj_cal": 0.02631868406579671,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 1.4,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.3341722449219801,
+          "p_adj_chi2": 0.047592094774320984,
+          "p_adj_cal": 0.2735863206839658,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9453750829187463,
+          "p_adj_chi2": 1.0664522484625837e-31,
+          "p_adj_cal": 0.000599970001499925,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.9495524073464687,
+          "p_adj_chi2": 2.0855008325639024e-81,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.022474084597708006,
+          "p_adj_chi2": 0.5524818341176527,
+          "p_adj_cal": 0.7292635368231588,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5761665043046175,
+          "p_adj_chi2": 4.3778556440557e-06,
+          "p_adj_cal": 0.03287835608219589,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6830428996311159,
+          "p_adj_chi2": 1.2745902734550568e-06,
+          "p_adj_cal": 0.02589870506474676,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7941425612629633,
+          "p_adj_chi2": 3.781593775662705e-09,
+          "p_adj_cal": 0.011466093361998567,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.8198240656084101,
+          "p_adj_chi2": 0.00010913589396999294,
+          "p_adj_cal": 0.062463543489492186,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.4,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.8912797709450475,
+          "p_adj_chi2": 2.128821431572085e-18,
+          "p_adj_cal": 0.002599870006499675,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9505370406262267,
+          "p_adj_chi2": 3.531054894274005e-47,
+          "p_adj_cal": 0.0007999600019999,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.6584018590122286,
+          "p_adj_chi2": 0.00011648996279948062,
+          "p_adj_cal": 0.053863973467993265,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.5318184526492274,
+          "p_adj_chi2": 0.00010228766296964601,
+          "p_adj_cal": 0.053863973467993265,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.26332465457468013,
+          "p_adj_chi2": 0.07400049826506827,
+          "p_adj_cal": 0.3106344682765862,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.3553680215973205,
+          "p_adj_chi2": 0.012185525953383044,
+          "p_adj_cal": 0.17901962044754907,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.8262537226217351,
+          "p_adj_chi2": 9.441993839185385e-16,
+          "p_adj_cal": 0.003333166674999583,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7934743838127157,
+          "p_adj_chi2": 6.877177500063034e-06,
+          "p_adj_cal": 0.0527973601319934,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.6,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.8229298349334925,
+          "p_adj_chi2": 6.8178167242759975e-15,
+          "p_adj_cal": 0.00279986000699965,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9542007248987112,
+          "p_adj_chi2": 5.129805364163339e-56,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.9202639897183925,
+          "p_adj_chi2": 4.143667892481648e-34,
+          "p_adj_cal": 0.000599970001499925,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.018112846760521727,
+          "p_adj_chi2": 0.29973792986856107,
+          "p_adj_cal": 0.5479226038698065,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.0849566732153841,
+          "p_adj_chi2": 0.29973792986856107,
+          "p_adj_cal": 0.5479226038698065,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.5676842309599245,
+          "p_adj_chi2": 1.0198145140197116e-12,
+          "p_adj_cal": 0.007699615019249037,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7482555999751422,
+          "p_adj_chi2": 8.377499972059022e-05,
+          "p_adj_cal": 0.0471976401179941,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7196511524136671,
+          "p_adj_chi2": 3.132489605705664e-07,
+          "p_adj_cal": 0.02807859607019649,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 1.6,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.5191283386125782,
+          "p_adj_chi2": 0.00436110533069556,
+          "p_adj_cal": 0.1198797202996993,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9569028068841368,
+          "p_adj_chi2": 2.26725865562434e-50,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.9409276907981219,
+          "p_adj_chi2": 1.0968137531032445e-64,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.013118684311376014,
+          "p_adj_chi2": 0.5890537518657554,
+          "p_adj_cal": 0.752312384380781,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5629570896302958,
+          "p_adj_chi2": 4.309908822269204e-06,
+          "p_adj_cal": 0.03263836808159592,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6837334743710373,
+          "p_adj_chi2": 8.115924627010154e-07,
+          "p_adj_cal": 0.02679866006699665,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.764126553151855,
+          "p_adj_chi2": 1.1109348780498174e-07,
+          "p_adj_cal": 0.019065713380997617,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.8025207904168332,
+          "p_adj_chi2": 8.532544562721142e-05,
+          "p_adj_cal": 0.061396930153492325,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.6,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.9128587575906032,
+          "p_adj_chi2": 6.597316103856801e-27,
+          "p_adj_cal": 0.00119994000299985,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9631697969088617,
+          "p_adj_chi2": 3.286183046091643e-63,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.5677984574501008,
+          "p_adj_chi2": 0.0010552807612666103,
+          "p_adj_cal": 0.11052780694298618,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.5747421503713964,
+          "p_adj_chi2": 8.023014886987148e-06,
+          "p_adj_cal": 0.04329783510824459,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.2706898839286969,
+          "p_adj_chi2": 0.07273533462522658,
+          "p_adj_cal": 0.30758462076896154,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.3839525216717484,
+          "p_adj_chi2": 0.004022798813233585,
+          "p_adj_cal": 0.1324505203311263,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.827007782463983,
+          "p_adj_chi2": 9.096552687663556e-15,
+          "p_adj_cal": 0.003466493341999567,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7548685336170196,
+          "p_adj_chi2": 8.405596150098517e-05,
+          "p_adj_cal": 0.07887605619719014,
+          "flag_chi2": true,
+          "flag_cal": false
+        }
+      ]
+    },
+    {
+      "scale": 1.8,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.8802756371865027,
+          "p_adj_chi2": 4.5695050549336234e-29,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9607238514628147,
+          "p_adj_chi2": 5.1941579276566346e-67,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.883579778194818,
+          "p_adj_chi2": 1.226901485096439e-23,
+          "p_adj_cal": 0.0007999600019999,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.010201590267777358,
+          "p_adj_chi2": 0.3247066647686033,
+          "p_adj_cal": 0.5673716314184291,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.08049262527746684,
+          "p_adj_chi2": 0.3247066647686033,
+          "p_adj_cal": 0.5673716314184291,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6596308668182632,
+          "p_adj_chi2": 6.756451407202574e-12,
+          "p_adj_cal": 0.007299635018249088,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7144844558034182,
+          "p_adj_chi2": 9.349252564617643e-05,
+          "p_adj_cal": 0.050730796793493654,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7131839484438273,
+          "p_adj_chi2": 4.086932400316025e-06,
+          "p_adj_cal": 0.03815809209539523,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 1.8,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.7256490816829472,
+          "p_adj_chi2": 8.48513220699575e-06,
+          "p_adj_cal": 0.024998750062496872,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.964740782057747,
+          "p_adj_chi2": 5.6987617428330615e-86,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.888023713765846,
+          "p_adj_chi2": 8.746781681015811e-29,
+          "p_adj_cal": 0.0007999600019999,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.012252273226040944,
+          "p_adj_chi2": 0.710035656160912,
+          "p_adj_cal": 0.8286085695715214,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5570992978493423,
+          "p_adj_chi2": 2.320924366108731e-06,
+          "p_adj_cal": 0.024998750062496872,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6867650260618596,
+          "p_adj_chi2": 7.5658699954997e-08,
+          "p_adj_cal": 0.018899055047247638,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7349584067068569,
+          "p_adj_chi2": 7.5658699954997e-08,
+          "p_adj_cal": 0.018899055047247638,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7243588671680139,
+          "p_adj_chi2": 1.1594587609458768e-05,
+          "p_adj_cal": 0.03456970008642425,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 1.8,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.9234655022956607,
+          "p_adj_chi2": 1.0225373994500447e-30,
+          "p_adj_cal": 0.0007999600019999,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.964911077804488,
+          "p_adj_chi2": 1.5710171189918824e-67,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.22770220645320155,
+          "p_adj_chi2": 0.9732474618352888,
+          "p_adj_cal": 0.9843507824608769,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.598767240791498,
+          "p_adj_chi2": 1.2677125643663297e-06,
+          "p_adj_cal": 0.027198640067996598,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.2720550278561605,
+          "p_adj_chi2": 0.08657739864854244,
+          "p_adj_cal": 0.35695358089238394,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.571153591856634,
+          "p_adj_chi2": 3.601445601980428e-05,
+          "p_adj_cal": 0.048597570121493926,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7929153568075737,
+          "p_adj_chi2": 1.7335644889317877e-14,
+          "p_adj_cal": 0.0029331866739996334,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.8086396046301179,
+          "p_adj_chi2": 4.545702205238166e-10,
+          "p_adj_cal": 0.012499375031248438,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 2.2,
+      "seed": 0,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.895607746312545,
+          "p_adj_chi2": 1.4833739188225003e-37,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.960554138960243,
+          "p_adj_chi2": 4.340087837991233e-67,
+          "p_adj_cal": 0.000199990000499975,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.8077145939323628,
+          "p_adj_chi2": 3.4050905962455054e-15,
+          "p_adj_cal": 0.0039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.010046238540036827,
+          "p_adj_chi2": 0.3631724758587293,
+          "p_adj_cal": 0.5980700964951753,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.08161954343718437,
+          "p_adj_chi2": 0.3017101127412901,
+          "p_adj_cal": 0.5965416014913539,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.6590278302399839,
+          "p_adj_chi2": 1.1321875720921728e-12,
+          "p_adj_cal": 0.006999650017499125,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7427399400166673,
+          "p_adj_chi2": 6.572732508043303e-06,
+          "p_adj_cal": 0.028131926736996483,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7532676475246035,
+          "p_adj_chi2": 3.883671833967662e-09,
+          "p_adj_cal": 0.015439228038598072,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 2.2,
+      "seed": 1,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.7457826720861552,
+          "p_adj_chi2": 4.211499669040846e-06,
+          "p_adj_cal": 0.021541780053854452,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9704743095999497,
+          "p_adj_chi2": 3.518626999827153e-96,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.8240628043379868,
+          "p_adj_chi2": 2.4836558943332965e-17,
+          "p_adj_cal": 0.002999850007499625,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.01218401633534044,
+          "p_adj_chi2": 0.6687015864104975,
+          "p_adj_cal": 0.8029098545072746,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.5665872611989234,
+          "p_adj_chi2": 2.1544650407145613e-06,
+          "p_adj_cal": 0.021541780053854452,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.683141071504299,
+          "p_adj_chi2": 7.2140668760836934e-12,
+          "p_adj_cal": 0.007866273352999017,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7353996946205426,
+          "p_adj_chi2": 2.2342060581765922e-07,
+          "p_adj_cal": 0.017699115044247787,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.753867590332718,
+          "p_adj_chi2": 8.011912428328884e-07,
+          "p_adj_cal": 0.021541780053854452,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    },
+    {
+      "scale": 2.2,
+      "seed": 2,
+      "features": [
+        {
+          "feature": "age",
+          "injected": false,
+          "I2": 0.9427090077107221,
+          "p_adj_chi2": 1.6801787202773239e-34,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "education-num",
+          "injected": true,
+          "I2": 0.9678740033767327,
+          "p_adj_chi2": 2.377540308808466e-72,
+          "p_adj_cal": 0.00039998000099995,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "hours-per-week",
+          "injected": true,
+          "I2": 0.3459379134439965,
+          "p_adj_chi2": 0.07643436787637431,
+          "p_adj_cal": 0.3158842057897105,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "capital-gain",
+          "injected": false,
+          "I2": 0.6054338675872657,
+          "p_adj_chi2": 2.640521284108329e-07,
+          "p_adj_cal": 0.022718864056797163,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "capital-loss",
+          "injected": false,
+          "I2": 0.3268207933712151,
+          "p_adj_chi2": 0.05851694880465323,
+          "p_adj_cal": 0.3072989207682473,
+          "flag_chi2": false,
+          "flag_cal": false
+        },
+        {
+          "feature": "workclass",
+          "injected": false,
+          "I2": 0.5730273490282037,
+          "p_adj_chi2": 6.353255017741169e-05,
+          "p_adj_cal": 0.054863923470493146,
+          "flag_chi2": true,
+          "flag_cal": false
+        },
+        {
+          "feature": "marital-status",
+          "injected": false,
+          "I2": 0.7855249322570781,
+          "p_adj_chi2": 7.995150390327474e-14,
+          "p_adj_cal": 0.0043997800109994495,
+          "flag_chi2": true,
+          "flag_cal": true
+        },
+        {
+          "feature": "sex",
+          "injected": false,
+          "I2": 0.7487670222616423,
+          "p_adj_chi2": 1.115992221758027e-08,
+          "p_adj_cal": 0.022718864056797163,
+          "flag_chi2": true,
+          "flag_cal": true
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "scale": 1.0,
+      "n_runs": 3,
+      "detect_rate_injected": 0.5,
+      "flag_rate_noninjected": 0.3333333333333333,
+      "mean_I2_injected": 0.7071042809158951
+    },
+    {
+      "scale": 1.2,
+      "n_runs": 3,
+      "detect_rate_injected": 0.6666666666666666,
+      "flag_rate_noninjected": 0.38888888888888884,
+      "mean_I2_injected": 0.7232342527704274
+    },
+    {
+      "scale": 1.4,
+      "n_runs": 3,
+      "detect_rate_injected": 0.8333333333333334,
+      "flag_rate_noninjected": 0.49999999999999994,
+      "mean_I2_injected": 0.8932092053961601
+    },
+    {
+      "scale": 1.6,
+      "n_runs": 3,
+      "detect_rate_injected": 0.8333333333333334,
+      "flag_rate_noninjected": 0.5555555555555555,
+      "mean_I2_injected": 0.8838772444430543
+    },
+    {
+      "scale": 1.8,
+      "n_runs": 3,
+      "detect_rate_injected": 0.8333333333333334,
+      "flag_rate_noninjected": 0.7222222222222223,
+      "mean_I2_injected": 0.8149469016231525
+    },
+    {
+      "scale": 2.2,
+      "n_runs": 3,
+      "detect_rate_injected": 0.8333333333333334,
+      "flag_rate_noninjected": 0.7222222222222222,
+      "mean_I2_injected": 0.812769627275212
+    }
+  ],
+  "wall_seconds": 2138.9016950130463
+}

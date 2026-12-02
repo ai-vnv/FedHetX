@@ -1,0 +1,36 @@
+[
+  {
+    "dataset": "adult_real.json",
+    "m": 8,
+    "bh_flags": 6,
+    "by_flags": 6,
+    "lost_under_by": []
+  },
+  {
+    "dataset": "mnist_fedavg_ig.json",
+    "m": 49,
+    "bh_flags": 25,
+    "by_flags": 18,
+    "lost_under_by": [
+      5,
+      15,
+      20,
+      22,
+      27,
+      33,
+      41
+    ]
+  },
+  {
+    "rho_feature": 0.0,
+    "alpha": 0.05,
+    "realised_fdr_bh": 0.0375952380952381,
+    "realised_fdr_by": 0.006412698412698412
+  },
+  {
+    "rho_feature": 0.7,
+    "alpha": 0.05,
+    "realised_fdr_bh": 0.038421292759528054,
+    "realised_fdr_by": 0.010846560846560847
+  }
+]

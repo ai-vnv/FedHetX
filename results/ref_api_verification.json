@@ -1,0 +1,164 @@
+[
+  {
+    "key": "?",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": null
+  },
+  {
+    "key": "dersimonian1986meta",
+    "status": "OK",
+    "doi": "10.1016/0197-2456(86)90046-2",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "cochran1954combination",
+    "status": "OK",
+    "doi": "10.2307/3001666",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "higgins2002quantifying",
+    "status": "OK",
+    "doi": "10.1002/sim.1186",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "paule1982consensus",
+    "status": "OK",
+    "doi": "10.6028/jres.087.022",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "knapp2003improved",
+    "status": "OK",
+    "doi": "10.1002/sim.1482",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "viechtbauer2005bias",
+    "status": "OK",
+    "doi": "10.3102/10769986030003261",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "inthout2014hartung",
+    "status": "OK",
+    "doi": "10.1186/1471-2288-14-25",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "veroniki2016methods",
+    "status": "OK",
+    "doi": "10.1002/jrsm.1164",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "langan2019comparison",
+    "status": "OK",
+    "doi": "10.1002/jrsm.1316",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "rucker2008undue",
+    "status": "REVIEW",
+    "doi": "10.1186/1471-2288-8-79",
+    "info": "title:OK author:CHECK(r\"ucker|r\u00fccker) year:OK [crossref]"
+  },
+  {
+    "key": "borenstein2009introduction",
+    "status": "OK",
+    "doi": "10.1002/9780470743386",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "mcmahan2017communication",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Communication-Efficient Learning of Deep Networks from Decentralized Data"
+  },
+  {
+    "key": "kairouz2021advances",
+    "status": "OK",
+    "doi": "10.1561/2200000083",
+    "info": "title:OK author:OK year:OK [crossref]"
+  },
+  {
+    "key": "li2020federated",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Federated Optimization in Heterogeneous Networks"
+  },
+  {
+    "key": "zhao2018federated",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Federated Learning with Non-{IID} Data"
+  },
+  {
+    "key": "caldas2018leaf",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "{LEAF}: A Benchmark for Federated Settings"
+  },
+  {
+    "key": "lundberg2017unified",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "A Unified Approach to Interpreting Model Predictions"
+  },
+  {
+    "key": "ribeiro2016should",
+    "status": "REVIEW",
+    "doi": "10.1145/2939672.2939778",
+    "info": "title:CHECK(0.45) author:OK year:OK [crossref]"
+  },
+  {
+    "key": "sundararajan2017axiomatic",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Axiomatic Attribution for Deep Networks"
+  },
+  {
+    "key": "sundararajan2020many",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "The Many {Shapley} Values for Model Explanation"
+  },
+  {
+    "key": "covert2021improving",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Improving {KernelSHAP}: Practical {Shapley} Value Estimation Using Linear Regression"
+  },
+  {
+    "key": "slack2020fooling",
+    "status": "REVIEW",
+    "doi": "10.1145/3375627.3375830",
+    "info": "title:CHECK(0.36) author:OK year:OK [crossref]"
+  },
+  {
+    "key": "krishna2022disagreement",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective"
+  },
+  {
+    "key": "rodriguezbarroso2026trust",
+    "status": "REVIEW",
+    "doi": "10.1016/j.inffus.2026.104236",
+    "info": "title:OK author:CHECK(rodr'iguez-barroso|rodr\u00edguez-barroso) year:OK [crossref]"
+  },
+  {
+    "key": "lopezramos2024interplay",
+    "status": "OK",
+    "doi": "10.48550/arXiv.2411.05874",
+    "info": "title:OK author:OK year:OK [datacite]"
+  },
+  {
+    "key": "tursucular2026crossclient",
+    "status": "NO_DOI",
+    "doi": "",
+    "info": "Federated Learning of Nonlinear Temporal Dynamics with Graph Attention-based Cross-Client Interpretability"
+  }
+]

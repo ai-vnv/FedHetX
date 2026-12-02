@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "m": 100,
+      "flags": [
+        "age",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex",
+        "workclass"
+      ],
+      "runtime_s": 62.7454195022583,
+      "I2": {
+        "age": 0.814,
+        "education-num": 0.969,
+        "hours-per-week": 0.783,
+        "capital-gain": 0.005,
+        "capital-loss": 0.275,
+        "workclass": 0.53,
+        "marital-status": 0.718,
+        "sex": 0.502
+      },
+      "p_adj": {
+        "age": 0.0,
+        "education-num": 0.0,
+        "hours-per-week": 0.0,
+        "capital-gain": 0.0891,
+        "capital-loss": 0.0891,
+        "workclass": 0.0009,
+        "marital-status": 0.0,
+        "sex": 0.004
+      }
+    },
+    {
+      "m": 500,
+      "flags": [
+        "age",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex",
+        "workclass"
+      ],
+      "runtime_s": 138.36179661750793,
+      "I2": {
+        "age": 0.823,
+        "education-num": 0.97,
+        "hours-per-week": 0.788,
+        "capital-gain": 0.008,
+        "capital-loss": 0.247,
+        "workclass": 0.564,
+        "marital-status": 0.735,
+        "sex": 0.463
+      },
+      "p_adj": {
+        "age": 0.0,
+        "education-num": 0.0,
+        "hours-per-week": 0.0,
+        "capital-gain": 0.1204,
+        "capital-loss": 0.1204,
+        "workclass": 0.0023,
+        "marital-status": 0.0,
+        "sex": 0.004
+      }
+    },
+    {
+      "m": 2000,
+      "flags": [
+        "age",
+        "education-num",
+        "hours-per-week",
+        "marital-status",
+        "sex",
+        "workclass"
+      ],
+      "runtime_s": 140.1205096244812,
+      "I2": {
+        "age": 0.823,
+        "education-num": 0.97,
+        "hours-per-week": 0.788,
+        "capital-gain": 0.008,
+        "capital-loss": 0.247,
+        "workclass": 0.564,
+        "marital-status": 0.735,
+        "sex": 0.463
+      },
+      "p_adj": {
+        "age": 0.0,
+        "education-num": 0.0,
+        "hours-per-week": 0.0,
+        "capital-gain": 0.1204,
+        "capital-loss": 0.1204,
+        "workclass": 0.0023,
+        "marital-status": 0.0,
+        "sex": 0.004
+      }
+    }
+  ],
+  "jaccard": 1.0,
+  "i2_shift": {
+    "age": 0.009,
+    "education-num": 0.001,
+    "hours-per-week": 0.005,
+    "capital-gain": 0.003,
+    "capital-loss": 0.028,
+    "workclass": 0.034,
+    "marital-status": 0.017,
+    "sex": 0.039
+  },
+  "max_i2_shift": 0.039,
+  "max_i2_shift_feature": "sex",
+  "arm": "matched"
+}

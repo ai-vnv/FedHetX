@@ -1,0 +1,67 @@
+{
+  "config": {
+    "client": "Prof-specialty",
+    "B": 14,
+    "R": 8,
+    "m": 100,
+    "per_client": 25
+  },
+  "features": [
+    {
+      "feature": "age",
+      "corr_absEps_xiSd": 0.08596767628218799,
+      "hetero_ratio": 3.282720170494746,
+      "xi_sd_mean": 0.000901100679670601,
+      "eps_sd": 0.009205601822744939
+    },
+    {
+      "feature": "education-num",
+      "corr_absEps_xiSd": -0.30354871021361707,
+      "hetero_ratio": 2.1492778696953843,
+      "xi_sd_mean": 0.0010462265681971778,
+      "eps_sd": 0.01584934810397135
+    },
+    {
+      "feature": "hours-per-week",
+      "corr_absEps_xiSd": 0.1488201709218458,
+      "hetero_ratio": 2.9782617644012417,
+      "xi_sd_mean": 0.0008831801849945033,
+      "eps_sd": 0.005318398233671045
+    },
+    {
+      "feature": "capital-gain",
+      "corr_absEps_xiSd": 0.2711879594602288,
+      "hetero_ratio": 2.9550298292143173,
+      "xi_sd_mean": 0.0011029206638028042,
+      "eps_sd": 0.04124005303980632
+    },
+    {
+      "feature": "capital-loss",
+      "corr_absEps_xiSd": -0.020559205245790114,
+      "hetero_ratio": 3.8582211107009052,
+      "xi_sd_mean": 0.0007777768568001198,
+      "eps_sd": 0.013809253527128045
+    },
+    {
+      "feature": "workclass",
+      "corr_absEps_xiSd": 0.1103613130024268,
+      "hetero_ratio": 2.3287275085159633,
+      "xi_sd_mean": 0.0006794087564723154,
+      "eps_sd": 0.0017605560177481043
+    },
+    {
+      "feature": "marital-status",
+      "corr_absEps_xiSd": -0.5005395952919247,
+      "hetero_ratio": 2.3151654259913528,
+      "xi_sd_mean": 0.0008746294719183303,
+      "eps_sd": 0.014231190770100793
+    },
+    {
+      "feature": "sex",
+      "corr_absEps_xiSd": 0.26470234481352667,
+      "hetero_ratio": 2.742705388296174,
+      "xi_sd_mean": 0.0007321901340292525,
+      "eps_sd": 0.0011386224290282471
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "config": {
+    "per_client": 200,
+    "R": 3,
+    "nsamples": 100,
+    "background": 30,
+    "seed": 0
+  },
+  "clients": [
+    {
+      "client": "Prof-specialty",
+      "n": 6172,
+      "explained": 200,
+      "theta_cg": 0.10870832994858885,
+      "noise_sd_cg": 0.0005955321173080955,
+      "frac_nonzero_cg": 0.13480233311730394,
+      "theta_all": {
+        "age": 0.07131832868848866,
+        "education-num": 0.12997218145156217,
+        "hours-per-week": 0.03589394872589918,
+        "capital-gain": 0.10870832994858885,
+        "capital-loss": 0.028191058559811032,
+        "workclass": 0.009214407683704864,
+        "marital-status": 0.1356731376790665,
+        "sex": 0.007857623397196154
+      }
+    },
+    {
+      "client": "Craft-repair",
+      "n": 6112,
+      "explained": 200,
+      "theta_cg": 0.07350700101756558,
+      "noise_sd_cg": 0.00013857285715056523,
+      "frac_nonzero_cg": 0.07820680628272252,
+      "theta_all": {
+        "age": 0.05461650655589778,
+        "education-num": 0.04647599238672478,
+        "hours-per-week": 0.02309243228493384,
+        "capital-gain": 0.07350700101756558,
+        "capital-loss": 0.013486980118987232,
+        "workclass": 0.006831515434478015,
+        "marital-status": 0.11188416071990086,
+        "sex": 0.005092313998137157
+      }
+    },
+    {
+      "client": "Exec-managerial",
+      "n": 6086,
+      "explained": 200,
+      "theta_cg": 0.09793707678124865,
+      "noise_sd_cg": 8.545298272756276e-05,
+      "frac_nonzero_cg": 0.13309234308248438,
+      "theta_all": {
+        "age": 0.06146016960560575,
+        "education-num": 0.07752696079549391,
+        "hours-per-week": 0.03509598689136737,
+        "capital-gain": 0.09793707678124865,
+        "capital-loss": 0.02521781938420688,
+        "workclass": 0.009849796052226181,
+        "marital-status": 0.13303714566986513,
+        "sex": 0.007152273999581547
+      }
+    },
+    {
+      "client": "Adm-clerical",
+      "n": 5611,
+      "explained": 200,
+      "theta_cg": 0.048378358461388264,
+      "noise_sd_cg": 0.00016072782149910628,
+      "frac_nonzero_cg": 0.06112992336481911,
+      "theta_all": {
+        "age": 0.04771967676634593,
+        "education-num": 0.03707758134210895,
+        "hours-per-week": 0.01750691496543563,
+        "capital-gain": 0.048378358461388264,
+        "capital-loss": 0.010687104990836005,
+        "workclass": 0.00740976844232884,
+        "marital-status": 0.10595368631782154,
+        "sex": 0.0062962597925773035
+      }
+    },
+    {
+      "client": "Sales",
+      "n": 5504,
+      "explained": 200,
+      "theta_cg": 0.0690176661890926,
+      "noise_sd_cg": 0.00015040068095371033,
+      "frac_nonzero_cg": 0.08539244186046512,
+      "theta_all": {
+        "age": 0.05822757892176924,
+        "education-num": 0.05623488276888406,
+        "hours-per-week": 0.03251127066607729,
+        "capital-gain": 0.0690176661890926,
+        "capital-loss": 0.022842878558228034,
+        "workclass": 0.0077427571637504675,
+        "marital-status": 0.11883077523443443,
+        "sex": 0.006437934092727679
+      }
+    },
+    {
+      "client": "Other-service",
+      "n": 4923,
+      "explained": 200,
+      "theta_cg": 0.04625961313652107,
+      "noise_sd_cg": 9.055524381393673e-05,
+      "frac_nonzero_cg": 0.03534430225472273,
+      "theta_all": {
+        "age": 0.042376570330112294,
+        "education-num": 0.03503717109542715,
+        "hours-per-week": 0.023749505570147645,
+        "capital-gain": 0.04625961313652107,
+        "capital-loss": 0.009908604699910036,
+        "workclass": 0.00329654032823078,
+        "marital-status": 0.0864477429622636,
+        "sex": 0.0048078820600417444
+      }
+    },
+    {
+      "client": "Machine-op-inspct",
+      "n": 3022,
+      "explained": 200,
+      "theta_cg": 0.04871943136462684,
+      "noise_sd_cg": 0.00031068858435906655,
+      "frac_nonzero_cg": 0.0628722700198544,
+      "theta_all": {
+        "age": 0.047016366019542476,
+        "education-num": 0.04388953496307003,
+        "hours-per-week": 0.015662652015570763,
+        "capital-gain": 0.04871943136462684,
+        "capital-loss": 0.018615023412489988,
+        "workclass": 0.002851732044793731,
+        "marital-status": 0.10057686832511437,
+        "sex": 0.005212741428360079
+      }
+    },
+    {
+      "client": "Transport-moving",
+      "n": 2355,
+      "explained": 200,
+      "theta_cg": 0.0630795595503623,
+      "noise_sd_cg": 0.0003526790056832024,
+      "frac_nonzero_cg": 0.06666666666666667,
+      "theta_all": {
+        "age": 0.05814422139020031,
+        "education-num": 0.048540227978104304,
+        "hours-per-week": 0.02974127656602972,
+        "capital-gain": 0.0630795595503623,
+        "capital-loss": 0.018280453111152225,
+        "workclass": 0.0059355507686562016,
+        "marital-status": 0.1135844440963869,
+        "sex": 0.0056252500304869715
+      }
+    },
+    {
+      "client": "Handlers-cleaners",
+      "n": 2072,
+      "explained": 200,
+      "theta_cg": 0.045217447899312556,
+      "noise_sd_cg": 5.0500610294544855e-05,
+      "frac_nonzero_cg": 0.04391891891891892,
+      "theta_all": {
+        "age": 0.04302257234724563,
+        "education-num": 0.037853573603763256,
+        "hours-per-week": 0.01890149979660637,
+        "capital-gain": 0.045217447899312556,
+        "capital-loss": 0.014466794322465828,
+        "workclass": 0.0022717776968665996,
+        "marital-status": 0.08296471217886496,
+        "sex": 0.004326010312988443
+      }
+    },
+    {
+      "client": "Farming-fishing",
+      "n": 1490,
+      "explained": 200,
+      "theta_cg": 0.07092744450537743,
+      "noise_sd_cg": 0.00013072884917170652,
+      "frac_nonzero_cg": 0.0691275167785235,
+      "theta_all": {
+        "age": 0.04771483209441458,
+        "education-num": 0.05015000144252352,
+        "hours-per-week": 0.033856355473853426,
+        "capital-gain": 0.07092744450537743,
+        "capital-loss": 0.018368098721700407,
+        "workclass": 0.01706752834880578,
+        "marital-status": 0.10006964919986612,
+        "sex": 0.0058510335335013606
+      }
+    }
+  ],
+  "summary": {
+    "theta_cg_min": 0.045217447899312556,
+    "theta_cg_max": 0.10870832994858885,
+    "theta_cg_ratio": 2.404123518661511,
+    "between_client_sd": 0.02200801682378619,
+    "typical_noise_sd": 8.341947500659104e-05,
+    "snr": 263.82348752551275,
+    "I2_population_approx": 0.9999856327686234,
+    "corr_theta_fracnonzero": 0.9566092602347371
+  }
+}

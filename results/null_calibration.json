@@ -1,0 +1,166 @@
+{
+  "alpha": 0.05,
+  "n_boot": 2000,
+  "size": [
+    {
+      "R": 5,
+      "B": 20,
+      "K": 5,
+      "reps": 1000,
+      "size_chi2": 0.094,
+      "size_calibrated": 0.063,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 5,
+      "B": 20,
+      "K": 10,
+      "reps": 1000,
+      "size_chi2": 0.129,
+      "size_calibrated": 0.07,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 5,
+      "B": 20,
+      "K": 20,
+      "reps": 1000,
+      "size_chi2": 0.21,
+      "size_calibrated": 0.095,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 5,
+      "B": 20,
+      "K": 50,
+      "reps": 1000,
+      "size_chi2": 0.275,
+      "size_calibrated": 0.087,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 3,
+      "B": 6,
+      "K": 5,
+      "reps": 1000,
+      "size_chi2": 0.158,
+      "size_calibrated": 0.064,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 3,
+      "B": 6,
+      "K": 10,
+      "reps": 1000,
+      "size_chi2": 0.249,
+      "size_calibrated": 0.071,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 3,
+      "B": 6,
+      "K": 20,
+      "reps": 1000,
+      "size_chi2": 0.369,
+      "size_calibrated": 0.068,
+      "binomial_se": 0.006892024376045111
+    },
+    {
+      "R": 3,
+      "B": 6,
+      "K": 50,
+      "reps": 1000,
+      "size_chi2": 0.601,
+      "size_calibrated": 0.061,
+      "binomial_se": 0.006892024376045111
+    }
+  ],
+  "misspecification": [
+    {
+      "law": "gauss",
+      "K": 20,
+      "R": 5,
+      "B": 20,
+      "reps": 1000,
+      "size_chi2": 0.172,
+      "size_calibrated": 0.084
+    },
+    {
+      "law": "t3",
+      "K": 20,
+      "R": 5,
+      "B": 20,
+      "reps": 1000,
+      "size_chi2": 0.246,
+      "size_calibrated": 0.18
+    },
+    {
+      "law": "lognormal",
+      "K": 20,
+      "R": 5,
+      "B": 20,
+      "reps": 1000,
+      "size_chi2": 0.275,
+      "size_calibrated": 0.238
+    }
+  ],
+  "fdr": {
+    "chi2": {
+      "fdr": 0.21846224146224144,
+      "fdr_se": 0.010668161119917462,
+      "power": 0.6411111111111112,
+      "power_se": 0.012081853889848108,
+      "precision": 0.7815377585377585,
+      "mean_flags": 5.173333333333333
+    },
+    "calibrated": {
+      "fdr": 0.06584126984126984,
+      "fdr_se": 0.00866987100868855,
+      "power": 0.33944444444444444,
+      "power_se": 0.012893158615895881,
+      "precision": 0.9341587301587302,
+      "mean_flags": 2.26
+    },
+    "config": {
+      "K": 20,
+      "d": 20,
+      "n_hetero": 6,
+      "tau2_level": 0.05,
+      "reps": 300,
+      "R": 5,
+      "B": 20,
+      "alpha": 0.05,
+      "n_boot": 2000
+    }
+  },
+  "fdr_shared_sizes": {
+    "chi2": {
+      "fdr": 0.22053896103896103,
+      "fdr_se": 0.010501224791487353,
+      "power": 0.6388888888888888,
+      "power_se": 0.013649793860274356,
+      "precision": 0.779461038961039,
+      "mean_flags": 5.1033333333333335
+    },
+    "calibrated": {
+      "fdr": 0.06678174603174603,
+      "fdr_se": 0.009297206797920666,
+      "power": 0.3516666666666667,
+      "power_se": 0.014265667150864665,
+      "precision": 0.933218253968254,
+      "mean_flags": 2.3366666666666664
+    },
+    "config": {
+      "K": 20,
+      "d": 20,
+      "n_hetero": 6,
+      "tau2_level": 0.05,
+      "reps": 300,
+      "R": 5,
+      "B": 20,
+      "alpha": 0.05,
+      "n_boot": 2000
+    }
+  },
+  "wall_seconds": 167.2014980316162
+}
