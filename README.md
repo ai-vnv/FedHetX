@@ -55,10 +55,23 @@ Because the server only observes the sum when clients report a single point esti
 
 ```mermaid
 flowchart LR
-    C["Client k<br/>R explainer reseeds<br/>B local bootstraps"] -->|"3d + 1 floats<br/>(φ̂ₖ, σ̂ₖ, ω̂ₖ, nₖ)"| S["Server Meta-Analysis<br/>REML τ² & signal fraction I²"]
-    S --> Q["Calibrated Null<br/>Parametric Bootstrap Q + BH"]
-    Q --> R["JSON Artifacts<br/>results/*.json"]
-    R --> D["Offline Companion<br/>dashboard/index.html"]
+    subgraph Client["Client k: Local Replication"]
+        C1["R explainer reseeds"]
+        C2["B local bootstraps"]
+    end
+    subgraph Server["Server: Meta-Analysis"]
+        S1["REML tau2 and signal fraction I2"]
+        S2["Calibrated Q test and BH flags"]
+    end
+    subgraph Artifacts["Reproducible Outputs"]
+        O1["JSON outputs in results"]
+        O2["Offline companion dashboard"]
+    end
+    C1 -->|"3d + 1 floats"| S1
+    C2 -->|"variance split"| S1
+    S1 --> S2
+    S2 --> O1
+    O1 --> O2
 ```
 
 From the transmitted variance split $(\hat{\sigma}_k, \hat{\omega}_k)$, the server estimates $\hat{v}_k$, solves for $\tau_j^2$ via REML, and computes the signal fraction:
