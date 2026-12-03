@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="FedHetX Footer Banner">
+  <defs>
+    <clipPath id="footClip">
+      <rect x="2" y="2" width="1196" height="96" rx="14" ry="14" />
+    </clipPath>
+    <linearGradient id="footBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="footAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="footTracer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="1" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#footClip)">
+    <rect x="0" y="0" width="1200" height="100" fill="url(#footBg)" />
+    <rect x="0" y="0" width="1200" height="3" fill="url(#footAccent)" opacity="0.85" />
+    <rect x="-240" y="0" width="240" height="3" fill="url(#footTracer)">
+      <animate attributeName="x" from="-240" to="1200" dur="5s" repeatCount="indefinite" />
+    </rect>
+
+    <text x="600" y="44" text-anchor="middle" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">FedHetX · Separating Signal from Noise in Federated Feature Attributions</text>
+    <text x="600" y="72" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="500">AAAI 2027 Main Technical Track  ·  MIT License  ·  16/16 Unit Tests Passing  ·  Offline Dashboard Included</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="98" rx="14" ry="14" fill="none" stroke="#1E293B" stroke-width="2" />
+</svg>
