@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 28" width="184" height="28" role="img" aria-label="English README">
+  <defs>
+    <linearGradient id="enAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <clipPath id="enClip">
+      <rect x="0" y="0" width="184" height="28" rx="4" ry="4" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#enClip)">
+    <rect x="0" y="0" width="52" height="28" fill="#1E293B" />
+    <rect x="52" y="0" width="132" height="28" fill="url(#enAccent)" />
+    <text x="26" y="18" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700">EN</text>
+    <text x="118" y="18" text-anchor="middle" fill="#0B1020" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="800">English README</text>
+  </g>
+</svg>

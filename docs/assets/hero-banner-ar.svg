@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="FedHetX: فصل الإشارة عن الضوضاء في إسنادات السمات الاتحادية">
+  <defs>
+    <clipPath id="cardClipAr">
+      <rect x="2" y="2" width="1196" height="296" rx="16" ry="16" />
+    </clipPath>
+    <linearGradient id="bgGradAr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B1324" />
+    </linearGradient>
+    <linearGradient id="accentBarAr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="tracerGradAr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="1" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="glowRightAr" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.20" />
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowLeftAr" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="gridPatternAr" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#172033" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#cardClipAr)">
+    <rect x="0" y="0" width="1200" height="300" fill="url(#bgGradAr)" />
+    <rect x="0" y="0" width="1200" height="300" fill="url(#gridPatternAr)" opacity="0.7" />
+    <circle cx="1068" cy="108" r="165" fill="url(#glowRightAr)" />
+    <circle cx="160" cy="70" r="220" fill="url(#glowLeftAr)" />
+
+    <rect x="0" y="0" width="1200" height="3" fill="url(#accentBarAr)" opacity="0.85" />
+    <rect x="-260" y="0" width="260" height="3" fill="url(#tracerGradAr)">
+      <animate attributeName="x" from="1200" to="-260" dur="4.5s" repeatCount="indefinite" />
+    </rect>
+    <rect x="0" y="297" width="1200" height="3" fill="url(#accentBarAr)" opacity="0.45" />
+
+    <!-- Right Animated Federated Meta-Analysis Emblem (RTL symmetry) -->
+    <g transform="translate(1072, 102)">
+      <circle cx="0" cy="0" r="68" fill="none" stroke="#22D3EE" stroke-width="1" opacity="0.22">
+        <animate attributeName="r" values="66;72;66" dur="4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.18;0.38;0.18" dur="4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="58" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="43" fill="none" stroke="#818CF8" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="18s" repeatCount="indefinite" />
+      </circle>
+
+      <line x1="-26" y1="20" x2="0" y2="-4" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.55" />
+      <line x1="26" y1="20" x2="0" y2="-4" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.55" />
+      <line x1="0" y1="-32" x2="0" y2="-4" stroke="#A78BFA" stroke-width="1.5" stroke-opacity="0.55" />
+
+      <circle r="2.6" fill="#22D3EE">
+        <animateMotion path="M -26 20 L 0 -4" dur="2.0s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;1;0" dur="2.0s" repeatCount="indefinite" />
+      </circle>
+      <circle r="2.6" fill="#10B981">
+        <animateMotion path="M 26 20 L 0 -4" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="2.6" fill="#A78BFA">
+        <animateMotion path="M 0 -32 L 0 -4" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+      </circle>
+
+      <circle cx="-26" cy="20" r="6.5" fill="#0F172A" stroke="#22D3EE" stroke-width="2" />
+      <circle cx="26" cy="20" r="6.5" fill="#0F172A" stroke="#10B981" stroke-width="2" />
+      <circle cx="0" cy="-32" r="6.5" fill="#0F172A" stroke="#A78BFA" stroke-width="2" />
+
+      <circle cx="0" cy="-4" r="13" fill="#111827" stroke="#F8FAFC" stroke-width="1.8" />
+      <rect x="-6.5" y="-9.5" width="3.5" height="11" rx="1" fill="#10B981" />
+      <rect x="-1.5" y="-6.5" width="3.5" height="8" rx="1" fill="#22D3EE" />
+      <rect x="3.5" y="-3.5" width="3.5" height="5" rx="1" fill="#F59E0B" />
+    </g>
+
+    <!-- Top-Right Live Status Pill -->
+    <g transform="translate(556, 30)">
+      <rect x="0" y="0" width="416" height="26" rx="13" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <circle cx="400" cy="13" r="4" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <text x="386" y="17.5" text-anchor="start" fill="#E2E8F0" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11.5" font-weight="600" direction="rtl" unicode-bidi="isolate">المسار التقني الرئيسي AAAI-27 · دون جولات اتصال إضافية</text>
+    </g>
+
+    <!-- Top-Left Mathematical Decomposition Pill (LTR) -->
+    <g transform="translate(40, 30)">
+      <rect x="0" y="0" width="322" height="26" rx="13" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <text x="161" y="17" text-anchor="middle" fill="#38BDF8" font-family="'Segoe UI', 'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="600">φ<tspan dy="2.5" font-size="8.5">k,j</tspan><tspan dy="-2.5"> = θ</tspan><tspan dy="2.5" font-size="8.5">j</tspan><tspan dy="-2.5"> + η</tspan><tspan dy="2.5" font-size="8.5">k,j</tspan><tspan dy="-2.5"> + ε</tspan><tspan dy="2.5" font-size="8.5">k,j</tspan><tspan dy="-2.5"> + ξ</tspan><tspan dy="2.5" font-size="8.5">k,j</tspan></text>
+    </g>
+
+    <!-- Title & Subtitle (RTL aligned right edge at x=972) -->
+    <text x="972" y="106" text-anchor="end" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="-1">FedHetX</text>
+    <line x1="744" y1="70" x2="744" y2="112" stroke="#334155" stroke-width="2" />
+    <text x="726" y="100" text-anchor="start" fill="#22D3EE" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="20" font-weight="700" direction="rtl" unicode-bidi="isolate">مُدقِّق عدم التجانس التفسيري في التعلّم الاتحادي</text>
+
+    <text x="972" y="139" text-anchor="start" fill="#CBD5E1" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="16" direction="rtl" unicode-bidi="isolate">التفسيرات الاتحادية تحليلٌ تلوي: فصل الإشارة الحقيقية عن الضوضاء في تباين العملاء</text>
+    <text x="972" y="165" text-anchor="start" fill="#94A3B8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="13" font-weight="500" direction="rtl" unicode-bidi="isolate">حزمة بحثية قابلة لإعادة الإنتاج بالمعالج المركزي (MIT)  |  Adeel Ahmad · Ali Akarma · Mansur Arief</text>
+
+    <!-- Bottom 4 Verified Metric Cards (RTL order: Right -> Left) -->
+    <!-- Card 1 (Rightmost): Synthetic Recovery -->
+    <g transform="translate(895, 194)">
+      <rect x="0" y="0" width="265" height="80" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <rect x="261" y="10" width="4" height="60" rx="2" fill="#10B981" />
+      <text x="247" y="23" text-anchor="start" fill="#94A3B8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11" font-weight="700" direction="rtl" unicode-bidi="isolate">الاسترجاع الاصطناعي (Q1)</text>
+      <text x="247" y="49" text-anchor="end" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800">0.878 AUROC</text>
+      <text x="247" y="68" text-anchor="start" fill="#34D399" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11.5" font-weight="600" direction="rtl" unicode-bidi="isolate">انحياز REML: 0.007 مقابل 0.152</text>
+    </g>
+
+    <!-- Card 2: Communication Split -->
+    <g transform="translate(610, 194)">
+      <rect x="0" y="0" width="265" height="80" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <rect x="261" y="10" width="4" height="60" rx="2" fill="#22D3EE" />
+      <text x="247" y="23" text-anchor="start" fill="#94A3B8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11" font-weight="700" direction="rtl" unicode-bidi="isolate">حمولة الاتصال الأحادية</text>
+      <text x="247" y="49" text-anchor="end" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="800">3d + 1</text>
+      <text x="172" y="49" text-anchor="start" fill="#F8FAFC" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="19" font-weight="700" direction="rtl" unicode-bidi="isolate">قيمة عشرية</text>
+      <text x="247" y="68" text-anchor="start" fill="#38BDF8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11.5" font-weight="600" direction="rtl" unicode-bidi="isolate">61 مقابل 20 · 98.5 مللي ث للخادم</text>
+    </g>
+
+    <!-- Card 3: Calibrated Null Size -->
+    <g transform="translate(325, 194)">
+      <rect x="0" y="0" width="265" height="80" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <rect x="261" y="10" width="4" height="60" rx="2" fill="#A78BFA" />
+      <text x="247" y="23" text-anchor="start" fill="#94A3B8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11" font-weight="700" direction="rtl" unicode-bidi="isolate">حجم الاختبار الصفري المُعايَر</text>
+      <text x="247" y="49" text-anchor="end" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800">6.1% – 7.1%</text>
+      <text x="247" y="68" text-anchor="start" fill="#C4B5FD" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11.5" font-weight="600" direction="rtl" unicode-bidi="isolate">الاسمي 5% مقابل 60.1% لـ χ² (3,6)</text>
+    </g>
+
+    <!-- Card 4 (Leftmost): Adult Tracking -->
+    <g transform="translate(40, 194)">
+      <rect x="0" y="0" width="265" height="80" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <rect x="261" y="10" width="4" height="60" rx="2" fill="#F59E0B" />
+      <text x="247" y="23" text-anchor="start" fill="#94A3B8" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11" font-weight="700" direction="rtl" unicode-bidi="isolate">تتبّع إشارة Adult (معامل ρ)</text>
+      <text x="247" y="49" text-anchor="start" fill="#F8FAFC" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="21" font-weight="800" direction="rtl" unicode-bidi="isolate">0.62 مقابل 0.15</text>
+      <text x="247" y="68" text-anchor="start" fill="#FBBF24" font-family="'Segoe UI', 'Tahoma', system-ui, sans-serif" font-size="11.5" font-weight="600" direction="rtl" unicode-bidi="isolate">مرجع I² عبر 10 بذور (تفوق 10/10)</text>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="298" rx="16" ry="16" fill="none" stroke="#1E293B" stroke-width="2" />
+</svg>

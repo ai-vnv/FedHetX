@@ -9,6 +9,11 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](fedhetx/ENVIRONMENT.md)
 [![Tests: 16 Passing](https://img.shields.io/badge/Pytest-16_Passing-10B981?style=for-the-badge&logo=pytest&logoColor=white)](#library-usage)
 [![Dashboard: Offline](https://img.shields.io/badge/Dashboard-~81_KB_Offline-22D3EE?style=for-the-badge&logo=html5&logoColor=white)](#quick-inspection)
+[![النسخة العربية](docs/assets/btn-arabic.svg)](README.ar.md)
+
+<br />
+
+🌐 **Language / اللغة:** **English** • [**العربية**](README.ar.md)
 
 <br />
 
@@ -489,6 +494,8 @@ python -m pytest -q fedhetx/test_estimators.py fedhetx/test_calibration.py
 ├── supplementary.pdf       # Camera-ready proofs and extended experiments
 ├── conftest.py             # Adds fedhetx/ to sys.path for root-level pytest discovery
 ├── Makefile                # One-command reproduction targets (test, synthetic, calib, real, grid, figures)
+├── README.md               # English documentation (this file)
+├── README.ar.md            # Native Arabic documentation (النسخة العربية)
 └── LICENSE                 # MIT License
 ```
 
